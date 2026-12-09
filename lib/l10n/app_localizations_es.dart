@@ -21,16 +21,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get updatingWeather => 'Cargando clima…';
 
   @override
-  String get locationServicesDisabled =>
-      'El servicio de localización se encuentra desactivado. Activelo en ajustes.';
+  String get locationServicesDisabled => 'El servicio de localización se encuentra desactivado. Activelo en ajustes.';
 
   @override
-  String get locationPermissionDenied =>
-      'Permiso de localización negado. Activelo para usar la auto localización.';
+  String get locationPermissionDenied => 'Permiso de localización negado. Activelo para usar la auto localización.';
 
   @override
-  String get unableToFetchLocation =>
-      'No se pudo obtener el clima de la ubicación. Intente más tarde.';
+  String get unableToFetchLocation => 'No se pudo obtener el clima de la ubicación. Intente más tarde.';
 
   @override
   String failedToLoadWeather(String error) {
@@ -72,7 +69,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String highLowTemp(String high, String low) {
-    return 'Max$high° · · · · · Min $low°';
+    return 'Max $high° · · · · · Min $low°';
   }
 
   @override
@@ -124,34 +121,28 @@ class AppLocalizationsEs extends AppLocalizations {
   String get adviceStorm => 'Evita salir, riesgo de rayos.';
 
   @override
-  String get adviceClear =>
-      'Mucha luz solar afuera. Se recomienda usar lentes de sol y sombrero.';
+  String get adviceClear => 'Mucha luz solar afuera. Se recomienda usar lentes de sol y sombrero.';
 
   @override
   String get adviceClearNight => 'Cielos despejados está noche.';
 
   @override
-  String get adviceCloud =>
-      'Nubes ligeras, clima perfecto para salir a caminar.';
+  String get adviceCloud => 'Nubes ligeras, clima perfecto para salir a caminar.';
 
   @override
   String get adviceDefault => 'Mantente cómodo y revisa en unas horas mas.';
 
   @override
-  String get futureAdviceRain =>
-      'Probabilidad de lluvia en ~ 3 horas. Mantén un paraguas cercas.';
+  String get futureAdviceRain => 'Probabilidad de lluvia en ~ 3 horas. Mantén un paraguas cercas.';
 
   @override
-  String get futureAdviceSnow =>
-      'Probabilidad de nevada más tarde, planea tus viajes con un extra de tiempo.';
+  String get futureAdviceSnow => 'Probabilidad de nevada más tarde, planea tus viajes con un extra de tiempo.';
 
   @override
-  String get futureAdviceStorm =>
-      'Posible tormenta en las próximas horas. Termina tus actividades al aire libre pronto.';
+  String get futureAdviceStorm => 'Posible tormenta en las próximas horas. Termina tus actividades al aire libre pronto.';
 
   @override
-  String get futureAdviceClear =>
-      'Las próximas horas permanecerán sin cambios, hace buen tiempo para salir.';
+  String get futureAdviceClear => 'Las próximas horas permanecerán sin cambios, hace buen tiempo para salir.';
 
   @override
   String get today => 'Hoy';
@@ -252,8 +243,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get openSourceLicenses => 'Licencias Open-Source';
 
   @override
-  String get viewLicensesForOpenSourcePackages =>
-      'Ver licencias de paquetes open-source';
+  String get viewLicensesForOpenSourcePackages => 'Ver licencias de paquetes open-source';
 
   @override
   String usedInWeatherFastVersion(String version) {
@@ -267,28 +257,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get forceRefreshWidgets => 'Forzar actualización de widgets';
 
   @override
-  String get reloadWidgetDataWarning =>
-      'Recargar datos del widget (USA SPARINGLY!!!)';
+  String get reloadWidgetDataWarning => 'Recargar datos del widget (USA SPARINGLY!!!)';
 
   @override
-  String get testRatingBottomSheet =>
-      'Hoja de resumen de la calificación de la prueba';
+  String get testRatingBottomSheet => 'Hoja de resumen de la calificación de la prueba';
 
   @override
-  String get simulateSuccessfulWeatherFetchTrigger =>
-      'Simular trigger de obtención exitosa del clima';
+  String get simulateSuccessfulWeatherFetchTrigger => 'Simular trigger de obtención exitosa del clima';
 
   @override
-  String get resetRatingPreferences =>
-      'Reiniciar preferencias de calificaciones';
+  String get resetRatingPreferences => 'Reiniciar preferencias de calificaciones';
 
   @override
-  String get resetShownCountAndTimestamps =>
-      'Reiniciar cuenta y marcas de tiempo';
+  String get resetShownCountAndTimestamps => 'Reiniciar cuenta y marcas de tiempo';
 
   @override
-  String get ratingPreferencesReset =>
-      'Reiniciar preferencias de calificaciones';
+  String get ratingPreferencesReset => 'Reiniciar preferencias de calificaciones';
 
   @override
   String get support => 'Soporte';
@@ -297,15 +281,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get systemStatus => 'Estatus del sistema';
 
   @override
-  String get checkOperationalStatusOfServices =>
-      'Revisar el estatus operacional de los servicios';
+  String get checkOperationalStatusOfServices => 'Revisar el estatus operacional de los servicios';
 
   @override
   String get helpAndFeedback => 'Ayuda y retroalimentación';
 
   @override
-  String get getHelpOrSendFeedback =>
-      'Obtener ayuda y enviar retroalimentación';
+  String get getHelpOrSendFeedback => 'Obtener ayuda y enviar retroalimentación';
 
   @override
   String versionBuildNumber(String version, String buildNumber) {
@@ -331,8 +313,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get loadingNotificationTitle => 'Cargando pantalla de notificación...';
 
   @override
-  String get loadingNotificationDesc =>
-      'Cargando descripción de notificación...';
+  String get loadingNotificationDesc => 'Cargando descripción de notificación...';
 
   @override
   String failedToLoadNotifications(String error) {
@@ -378,15 +359,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get weatherData => 'Datos del Clima:';
 
   @override
-  String get livePrecipitationRainviewer =>
-      'RainViewer proporciona capas de radar de precipitación en tiempo real.';
+  String get livePrecipitationRainviewer => 'RainViewer proporciona capas de radar de precipitación en tiempo real.';
 
   @override
   String get attribution => 'Atribución:';
 
   @override
-  String get attributionText =>
-      '© Mapbox, © Colaboradores de OpenStreetMap, © RainViewer.';
+  String get attributionText => '© Mapbox, © Colaboradores de OpenStreetMap, © RainViewer.';
 
   @override
   String get weatherMap => 'Mapa Meteorológico';
@@ -398,8 +377,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get enjoyingWeatherFast => '¿Disfrutas de WeatherFast?';
 
   @override
-  String get rateAppDescription =>
-      'Si te gusta nuestra aplicación, tómate un momento para valorarla en la Play Store. ¡Tu apoyo es muy importante para nosotros!';
+  String get rateAppDescription => 'Si te gusta nuestra aplicación, tómate un momento para valorarla en la Play Store. ¡Tu apoyo es muy importante para nosotros!';
 
   @override
   String get rateNow => 'Valora Ahora';
@@ -412,16 +390,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String neaAttribution(String date) {
-    return 'Contiene información de pronósticos meteorológicos de 2 horas, pronósticos meteorológicos de 24 horas, pronósticos meteorológicos de 4 días, temperatura del aire en Singapur, precipitaciones en Singapur, humedad relativa en Singapur, humedad relativa en Singapur, velocidad del viento en Singapur e índice de estándares de contaminantes (PSI) consultados el $date de la Agencia Nacional de Medio Ambiente, que se pone a disposición bajo los términos de la  · ';
+    return 'Contiene información de pronósticos meteorológicos de 2 horas, pronósticos meteorológicos de 24 horas, pronósticos meteorológicos de 4 días, temperatura del aire en Singapur, precipitaciones en Singapur, humedad relativa en Singapur, humedad relativa en Singapur, velocidad del viento en Singapur e índice de estándares de contaminantes (PSI) consultados el $date de la Agencia Nacional de Medio Ambiente, que se pone a disposición bajo los términos de la ';
   }
 
   @override
-  String get sgOpenDataLicence =>
-      'Licencia de Datos Abiertos de Singapore versión 1.0';
+  String get sgOpenDataLicence => 'Licencia de Datos Abiertos de Singapore versión 1.0';
 
   @override
-  String get weatherDataProvidedByOM =>
-      'Datos meteorológicos proporcionados por Open-Meteo';
+  String get weatherDataProvidedByOM => 'Datos meteorológicos proporcionados por Open-Meteo';
 
   @override
   String get neaWebsite => 'Sitio web de NEA';
@@ -439,7 +415,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get terms => 'Términos';
 
   @override
-  String get loadingClearWeather => 'Claro';
+  String get loadingClearWeather => 'Despejado';
 
   @override
   String get loadingTempF => '72°F';
@@ -448,12 +424,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tapToViewInteractiveRadar => 'Toca para ver el radar interactivo';
 
   @override
-  String get weatherMapsUnavailableOnWeb =>
-      'Mapas Meteorológicos no Disponibles en la Web';
+  String get weatherMapsUnavailableOnWeb => 'Mapas Meteorológicos no Disponibles en la Web';
 
   @override
-  String get interactiveWeatherRadarDescription =>
-      'El radar meteorológico interactivo y los mapas de alta resolución están optimizados para la experiencia móvil.';
+  String get interactiveWeatherRadarDescription => 'El radar meteorológico interactivo y los mapas de alta resolución están optimizados para la experiencia móvil.';
 
   @override
   String get getItOnPlayStore => 'Consíguelo en Play Store';
@@ -547,128 +521,106 @@ class AppLocalizationsEs extends AppLocalizations {
   String get performanceMode => 'Modo de rendimiento';
 
   @override
-  String get disableExtraVisualEffects =>
-      'Desactivar efectos visuales adicionales';
+  String get disableExtraVisualEffects => 'Desactivar efectos visuales adicionales';
 
   @override
   String get bestTimesTitle => 'Los mejores momentos';
 
   @override
-  String get insightsActivityLimitOutdoorTitle =>
-      'Limitar el esfuerzo al aire libre';
+  String get insightsActivityLimitOutdoorTitle => 'Limitar el esfuerzo al aire libre';
 
   @override
-  String get insightsActivityLimitOutdoorDesc =>
-      'La calidad del aire es mala; se recomienda optar por actividades ligeras o en interiores';
+  String get insightsActivityLimitOutdoorDesc => 'La calidad del aire es mala; se recomienda optar por actividades ligeras o en interiores';
 
   @override
   String get insightsActivityIndoorTitle => 'Actividades de interior';
 
   @override
-  String get insightsActivityIndoorDesc =>
-      'Visita museos, cafeterías o disfruta del entretenimiento bajo techo';
+  String get insightsActivityIndoorDesc => 'Visita museos, cafeterías o disfruta del entretenimiento bajo techo';
 
   @override
   String get insightsActivityCyclingTitle => 'Perfecto para el ciclismo';
 
   @override
-  String get insightsActivityCyclingDesc =>
-      'Un tiempo estupendo para dar un paseo en bicicleta: temperaturas suaves y cielos despejados';
+  String get insightsActivityCyclingDesc => 'Un tiempo estupendo para dar un paseo en bicicleta: temperaturas suaves y cielos despejados';
 
   @override
   String get insightsActivityOutdoorSportsTitle => 'Deportes al aire libre';
 
   @override
-  String get insightsActivityOutdoorSportsDesc =>
-      'Condiciones ideales para actividades y deportes al aire libre';
+  String get insightsActivityOutdoorSportsDesc => 'Condiciones ideales para actividades y deportes al aire libre';
 
   @override
   String get insightsActivityBeachTitle => 'Día de playa';
 
   @override
-  String get insightsActivityBeachDesc =>
-      '¡Clima perfecto para la playa! ¡No olvides el protector solar!';
+  String get insightsActivityBeachDesc => '¡Clima perfecto para la playa! ¡No olvides el protector solar!';
 
   @override
   String get insightsActivityHikingTitle => 'Clima para hacer senderismo';
 
   @override
-  String get insightsActivityHikingDesc =>
-      'Fresco y cómodo para un paseo por la naturaleza';
+  String get insightsActivityHikingDesc => 'Fresco y cómodo para un paseo por la naturaleza';
 
   @override
   String get insightsActivityGeneralTitle => 'Actividades generales';
 
   @override
-  String get insightsActivityGeneralDesc =>
-      'Clima moderado: planifique en consecuencia';
+  String get insightsActivityGeneralDesc => 'Clima moderado: planifique en consecuencia';
 
   @override
-  String get insightsHealthAirQualityTitle =>
-      'Alerta sobre la calidad del aire';
+  String get insightsHealthAirQualityTitle => 'Alerta sobre la calidad del aire';
 
   @override
-  String get insightsHealthAirQualityDesc =>
-      'Considere usar mascarilla al aire libre y limite la actividad física intensa hasta que mejore la calidad del aire.';
+  String get insightsHealthAirQualityDesc => 'Considere usar mascarilla al aire libre y limite la actividad física intensa hasta que mejore la calidad del aire.';
 
   @override
   String get insightsHealthUVTitle => 'Protección UV fundamental';
 
   @override
-  String get insightsHealthUVDesc =>
-      'Aplícate protector solar con FPS 30+ cada 2 horas. Usa gafas de sol y sombrero.';
+  String get insightsHealthUVDesc => 'Aplícate protector solar con FPS 30+ cada 2 horas. Usa gafas de sol y sombrero.';
 
   @override
   String get insightsHealthHeatTitle => 'Mantente hidratado';
 
   @override
-  String get insightsHealthHeatDesc =>
-      'Beba agua con regularidad. Evite la exposición prolongada al sol entre las 12:00 y las 5:00.';
+  String get insightsHealthHeatDesc => 'Beba agua con regularidad. Evite la exposición prolongada al sol entre las 12:00 y las 5:00.';
 
   @override
   String get insightsHealthColdTitle => 'Alerta de clima frío';
 
   @override
-  String get insightsHealthColdDesc =>
-      'Esté atento a la congelación. Vístase con varias capas de ropa y cúbrase las extremidades.';
+  String get insightsHealthColdDesc => 'Esté atento a la congelación. Vístase con varias capas de ropa y cúbrase las extremidades.';
 
   @override
   String get insightsHealthWindTitle => 'Aviso sobre vientos fuertes';
 
   @override
-  String get insightsHealthWindDesc =>
-      'Asegure los objetos sueltos. Tenga precaución al conducir.';
+  String get insightsHealthWindDesc => 'Asegure los objetos sueltos. Tenga precaución al conducir.';
 
   @override
   String get insightsHealthOptimalTitle => 'Condiciones óptimas';
 
   @override
-  String get insightsHealthOptimalDesc =>
-      'Clima perfecto para la actividad física y para disfrutar del aire libre.';
+  String get insightsHealthOptimalDesc => 'Clima perfecto para la actividad física y para disfrutar del aire libre.';
 
   @override
-  String get insightsClothingHot =>
-      'Ropa ligera y transpirable. Se recomienda llevar sombrero y gafas de sol.';
+  String get insightsClothingHot => 'Ropa ligera y transpirable. Se recomienda llevar sombrero y gafas de sol.';
 
   @override
-  String get insightsClothingWarm =>
-      'Ropa cómoda para el verano. Capas ligeras para la mañana y la noche.';
+  String get insightsClothingWarm => 'Ropa cómoda para el verano. Capas ligeras para la mañana y la noche.';
 
   @override
-  String get insightsClothingMild =>
-      'Se recomienda llevar manga larga o una chaqueta ligera.';
+  String get insightsClothingMild => 'Se recomienda llevar manga larga o una chaqueta ligera.';
 
   @override
-  String get insightsClothingCool =>
-      'Se necesita chaqueta o suéter. Se recomienda usar pantalones largos.';
+  String get insightsClothingCool => 'Se necesita chaqueta o suéter. Se recomienda usar pantalones largos.';
 
   @override
-  String get insightsClothingCold =>
-      'Una chaqueta abrigada es imprescindible. Vístete por capas para mayor comodidad.';
+  String get insightsClothingCold => 'Una chaqueta abrigada es imprescindible. Vístete por capas para mayor comodidad.';
 
   @override
-  String get insightsClothingFreeze =>
-      'Se requiere abrigo grueso de invierno, guantes y ropa de abrigo.';
+  String get insightsClothingFreeze => 'Se requiere abrigo grueso de invierno, guantes y ropa de abrigo.';
 
   @override
   String get insightsClothingRainSuffix => ' Lleva ropa impermeable.';
@@ -683,12 +635,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get insightsHourlyEvening => 'La Noche';
 
   @override
-  String get insightsHourlyMorningChilly =>
-      'Comienzo frío: se necesita una capa de ropa adicional';
+  String get insightsHourlyMorningChilly => 'Comienzo frío: se necesita una capa de ropa adicional';
 
   @override
-  String get insightsHourlyMorningComfort =>
-      'Temperaturas agradables por la mañana';
+  String get insightsHourlyMorningComfort => 'Temperaturas agradables por la mañana';
 
   @override
   String get insightsHourlyAfternoonHot => 'Máximo calor: busque sombra';
@@ -697,15 +647,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get insightsHourlyAfternoonPleasant => 'Se espera una tarde agradable';
 
   @override
-  String get insightsHourlyEveningCool =>
-      'Noche fresca; Recomendación lleve una chaqueta';
+  String get insightsHourlyEveningCool => 'Noche fresca; Recomendación lleve una chaqueta';
 
   @override
   String get insightsHourlyEveningMild => 'Noche fresca; lleve una chaqueta';
 
   @override
-  String get insightsWeekLimitedData =>
-      'Datos de pronóstico limitados disponibles';
+  String get insightsWeekLimitedData => 'Datos de pronóstico limitados disponibles';
 
   @override
   String get insightsWeekDataUnavailable => 'Datos de previsión no disponibles';
@@ -716,8 +664,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get insightsWeekStable =>
-      'Se prevén condiciones estables con temperaturas constantes. ';
+  String get insightsWeekStable => 'Se prevén condiciones estables con temperaturas constantes. ';
 
   @override
   String get insightsWeekWarm => 'Generalmente cálido durante toda la semana.';
@@ -729,19 +676,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get insightsWeekModerate => 'Predominan las temperaturas moderadas.';
 
   @override
-  String get insightsBestTimeSingapore =>
-      'Mejor horario: de 7 a 9 de la mañana y de 5 a 8 de la tarde';
+  String get insightsBestTimeSingapore => 'Mejor horario: de 7 a 9 de la mañana y de 5 a 8 de la tarde';
 
   @override
-  String get insightsBestTimeSingaporeDesc =>
-      'Condiciones óptimas para actividades al aire libre en Singapur';
+  String get insightsBestTimeSingaporeDesc => 'Condiciones óptimas para actividades al aire libre en Singapur';
 
   @override
   String get insightsBestTimeNoData => 'No hay datos';
 
   @override
-  String get insightsBestTimeNoDataDesc =>
-      'No se pueden determinar los mejores momentos';
+  String get insightsBestTimeNoDataDesc => 'No se pueden determinar los mejores momentos';
 
   @override
   String get insightsBestTimeLimited => 'Datos limitados';
@@ -755,8 +699,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get insightsBestTimeDesc =>
-      'Condiciones óptimas para actividades al aire libre';
+  String get insightsBestTimeDesc => 'Condiciones óptimas para actividades al aire libre';
 
   @override
   String insightsTimeAM(String hour) {
@@ -784,29 +727,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get insightsRecCold => '🧊 Abrígate bien: se avecina frío';
 
   @override
-  String get insightsRecWind =>
-      '💨 Asegure los objetos sueltos: vientos fuertes';
+  String get insightsRecWind => '💨 Asegure los objetos sueltos: vientos fuertes';
 
   @override
   String get insightsRecUV => '🛡️ Alta protección UV: protege tu piel';
 
   @override
-  String get insightsRecAir =>
-      '😷 La calidad del aire es mala; limite el esfuerzo físico al aire libre';
+  String get insightsRecAir => '😷 La calidad del aire es mala; limite el esfuerzo físico al aire libre';
 
   @override
   String get insightsRecWarming => '📈 Tendencia de calor: vístete por capas';
 
   @override
-  String get insightsRecCooling =>
-      '📉 Se avecina una tendencia de enfriamiento';
+  String get insightsRecCooling => '📉 Se avecina una tendencia de enfriamiento';
 
   @override
   String get insightsRecPleasant => '✨ Se espera buen tiempo';
 
   @override
-  String get insightsSummaryAllClear =>
-      '¡Todo listo! ¡Se avecinan excelentes condiciones!';
+  String get insightsSummaryAllClear => '¡Todo listo! ¡Se avecinan excelentes condiciones!';
 
   @override
   String get insightsSummaryRain => 'Se avecina un día lluvioso: prepárense';
@@ -824,8 +763,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get insightsSummaryUV => 'Fuerte radiación UV: protégete';
 
   @override
-  String get insightsSummaryAir =>
-      'La calidad del aire es mala; tómelo con calma al salir';
+  String get insightsSummaryAir => 'La calidad del aire es mala; tómelo con calma al salir';
 
   @override
   String get insightsSummaryVariable => 'Se esperan condiciones variables';
@@ -837,8 +775,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tomorrowsEvents => 'Eventos de mañana';
 
   @override
-  String get weatherChoreographerSubtitle =>
-      'Consulta el pronóstico del tiempo para los eventos de tu calendario';
+  String get weatherChoreographerSubtitle => 'Consulta el pronóstico del tiempo para los eventos de tu calendario';
 
   @override
   String get calendarSettingsTitle => 'Sincronización del calendario';
@@ -847,38 +784,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get calendarSettingsSubtitle => 'Sincronización del calendario';
 
   @override
-  String get calendarSettingsDescription =>
-      'Cuando está activada, WeatherFast escanea los calendarios seleccionados en busca de eventos con una ubicación específica. A continuación, muestra información meteorológica personalizada justo debajo de la tarjeta principal del tiempo para esas ubicaciones.\n\nNota de privacidad: WeatherFast nunca envía datos del calendario fuera de tu dispositivo; todo el procesamiento se realiza completamente en tu dispositivo.';
+  String get calendarSettingsDescription => 'Cuando está activada, WeatherFast escanea los calendarios seleccionados en busca de eventos con una ubicación específica. A continuación, muestra información meteorológica personalizada justo debajo de la tarjeta principal del tiempo para esas ubicaciones.\n\nNota de privacidad: WeatherFast nunca envía datos del calendario fuera de tu dispositivo; todo el procesamiento se realiza completamente en tu dispositivo.';
 
   @override
-  String get enableChoreographer =>
-      'Habilitar la sincronización del calendario';
+  String get enableChoreographer => 'Habilitar la sincronización del calendario';
 
   @override
-  String get showWeatherForCalendarEvents =>
-      'Mostrar el pronóstico del tiempo para los eventos del calendario';
+  String get showWeatherForCalendarEvents => 'Mostrar el pronóstico del tiempo para los eventos del calendario';
 
   @override
   String get selectCalendars => 'Seleccionar calendarios';
 
   @override
-  String get noCalendarsFound =>
-      'No se encontraron calendarios o se denegó el permiso.';
+  String get noCalendarsFound => 'No se encontraron calendarios o se denegó el permiso.';
 
   @override
   String get unnamedCalendar => 'Calendario sin nombre';
 
   @override
-  String get newWeatherChoreographer =>
-      'Novedad: Sincronización del calendario';
+  String get newWeatherChoreographer => 'Novedad: Sincronización del calendario';
 
   @override
-  String get weatherChoreographerPromoDescription =>
-      'Ahora WeatherFast puede sincronizarse con tu calendario para mostrarte los pronósticos meteorológicos de tus próximos eventos directamente en la pantalla de inicio.';
+  String get weatherChoreographerPromoDescription => 'Ahora WeatherFast puede sincronizarse con tu calendario para mostrarte los pronósticos meteorológicos de tus próximos eventos directamente en la pantalla de inicio.';
 
   @override
-  String get weatherChoreographerPromoPrivacy =>
-      'Nota sobre privacidad: Todos los datos del calendario se procesan de forma segura en su dispositivo y nunca se envían a ningún servidor.';
+  String get weatherChoreographerPromoPrivacy => 'Nota sobre privacidad: Todos los datos del calendario se procesan de forma segura en su dispositivo y nunca se envían a ningún servidor.';
 
   @override
   String get notNow => 'Ahora no';
@@ -890,12 +820,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get resetCalendarPromo => 'Promoción de reinicio del calendario';
 
   @override
-  String get resetCalendarPromoSubtitle =>
-      'Restablecer el estado mostrado de la hoja inferior de Sincronización del calendario';
+  String get resetCalendarPromoSubtitle => 'Restablecer el estado mostrado de la hoja inferior de Sincronización del calendario';
 
   @override
-  String get calendarPromoReset =>
-      'Restablecimiento de las preferencias de promoción del calendario';
+  String get calendarPromoReset => 'Restablecimiento de las preferencias de promoción del calendario';
 
   @override
   String get eventDetails => 'Detalles del evento';
@@ -909,8 +837,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get loadingWeather => 'Cargando detalles meteorológicos...';
 
   @override
-  String get noWeatherAvailable =>
-      'Actualmente no se dispone de información meteorológica para esta ubicación.';
+  String get noWeatherAvailable => 'Actualmente no se dispone de información meteorológica para esta ubicación.';
 
   @override
   String get meetingEnvironment => 'Entorno de reunión';
@@ -925,8 +852,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get smartRecommendations => 'Recomendaciones inteligentes';
 
   @override
-  String get recCommuteRain =>
-      'Se pronostican lluvias. ¡No olvides llevar un paraguas o un impermeable para tu trayecto!';
+  String get recCommuteRain => 'Se pronostican lluvias. ¡No olvides llevar un paraguas o un impermeable para tu trayecto!';
 
   @override
   String recCommuteHot(int temp) {
@@ -939,16 +865,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get recIndoorAllClear =>
-      '🏢 Como la reunión se celebra en interiores, estarás cómodo y protegido de las inclemencias del tiempo. ¡Disfruta de la reunión!';
+  String get recIndoorAllClear => '🏢 Como la reunión se celebra en interiores, estarás cómodo y protegido de las inclemencias del tiempo. ¡Disfruta de la reunión!';
 
   @override
-  String get recIndoorCommuteHeader =>
-      '🏢 Protegido en interiores: Una vez dentro, estarás protegido de las inclemencias del tiempo. Para tu trayecto diario:\n';
+  String get recIndoorCommuteHeader => '🏢 Protegido en interiores: Una vez dentro, estarás protegido de las inclemencias del tiempo. Para tu trayecto diario:\n';
 
   @override
-  String get recOutdoorRain =>
-      '⚠️ ¡Se esperan lluvias! Recomendamos encarecidamente traer un paraguas o trasladar la reunión a un lugar cubierto.';
+  String get recOutdoorRain => '⚠️ ¡Se esperan lluvias! Recomendamos encarecidamente traer un paraguas o trasladar la reunión a un lugar cubierto.';
 
   @override
   String recOutdoorHot(int temp) {
@@ -961,13 +884,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String recOutdoorWindy(String wind) {
+  String recOutdoorWindy(int wind) {
     return '💨 Se esperan vientos fuertes (hasta $wind km/h). Asegure bien cualquier papel o material suelto.';
   }
 
   @override
-  String get recOutdoorAllClear =>
-      '🌳 ¡Clima perfecto para una reunión al aire libre! Disfruta del clima agradable y del aire fresco.';
+  String get recOutdoorAllClear => '🌳 ¡Clima perfecto para una reunión al aire libre! Disfruta del clima agradable y del aire fresco.';
 
   @override
   String get recOutdoorHeader => '🌳 Aviso para exteriores:\n';
@@ -996,138 +918,124 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get weatherAlerts => 'Weather Alerts';
+  String get weatherAlerts => 'Alertas de Clima';
 
   @override
-  String get weatherAlertsSubtitle =>
-      'Beta • Notifications may not work as expected';
+  String get weatherAlertsSubtitle => 'Beta • Las notificaciones pueden no funcionar como deberían';
 
   @override
-  String get weatherAlertsBetaNotice =>
-      'Notifications is a beta feature and may not work as expected.';
+  String get weatherAlertsBetaNotice => 'Las notificaciones son una función beta y podrían no funcionar como deberían.';
 
   @override
-  String get enableAlertsForLocation => 'Enable Alerts for this Location';
+  String get enableAlertsForLocation => 'Activar alertas para esta ubicación';
 
   @override
-  String get enableAlertsForLocationDesc =>
-      'Receive notifications based on weather conditions here';
+  String get enableAlertsForLocationDesc => 'Recibir notificaciones basadas en el clima aquí';
 
   @override
-  String get floodAndSevere => 'Severe Weather & Floods';
+  String get floodAndSevere => 'Clima Severo e Inundaciones';
 
   @override
-  String get floodAlertsTitle => 'Flood & Flash Flood Warnings';
+  String get floodAlertsTitle => 'Avisos de Inundación e Inundación repentina';
 
   @override
-  String get floodAlertsDesc =>
-      'Immediate warnings for water-level and flash flood risks';
+  String get floodAlertsDesc => 'Aviso inmediato por riesgos de nivel del mar y riesgo de inundación';
 
   @override
-  String get severeStormsTitle => 'Thunderstorms & Severe Storms';
+  String get severeStormsTitle => 'Tormentas eléctricas y Tormentas Severas';
 
   @override
-  String get severeStormsDesc =>
-      'Alerts for lightning, heavy thundery showers, and squalls';
+  String get severeStormsDesc => 'Alertas por rayos, fuertes chubascos tormentosos y rachas de viento';
 
   @override
-  String get highWindTitle => 'High Wind Warnings';
+  String get highWindTitle => 'Alertas por Vientos Fuertes';
 
   @override
-  String highWindDesc(String speed) {
-    return 'Alert when sustained wind speed exceeds $speed';
+  String highWindDesc(int speed) {
+    return 'Alertar cuando la velocidad sostenida del viento supere $speed';
   }
 
   @override
-  String get rainAlertsTitle => 'Impending Rain Alerts';
+  String get rainAlertsTitle => 'Alertas de lluvia inminente';
 
   @override
-  String get rainAlertsDesc => 'Get notified before rain starts in your area';
+  String get rainAlertsDesc => 'Recibe una notificación antes de que empiece a llover en tu zona';
 
   @override
-  String get rainChanceThresholdTitle => 'Rain Probability Threshold';
+  String get rainChanceThresholdTitle => 'Umbral de probabilidad de lluvia';
 
   @override
-  String get temperatureAndSun => 'Temperature & Sun';
+  String get temperatureAndSun => 'Temperatura y Sol';
 
   @override
-  String get extremeHeatTitle => 'Extreme Heat Advisory';
+  String get extremeHeatTitle => 'Aviso de Calor Extremo';
 
   @override
-  String extremeHeatDesc(String temp) {
-    return 'Alert when temperatures rise above $temp';
+  String extremeHeatDesc(int temp) {
+    return 'Avisar cuando las temperaturas superen $temp';
   }
 
   @override
-  String get coldSnapTitle => 'Cold Temperature Warning';
+  String get coldSnapTitle => 'Advertencia de Bajas Temperaturas';
 
   @override
-  String coldSnapDesc(String temp) {
-    return 'Alert when temperatures drop below $temp';
+  String coldSnapDesc(int temp) {
+    return 'Alerta cuando las temperaturas bajen de $temp';
   }
 
   @override
-  String get uvAlertTitle => 'High UV Index Warning';
+  String get uvAlertTitle => 'Advertencia de índice UV alto';
 
   @override
-  String uvAlertDesc(String uv) {
-    return 'Alert when UV index reaches $uv or higher';
+  String uvAlertDesc(int uv) {
+    return 'Avisar cuando el índice UV alcance $uv o más';
   }
 
   @override
-  String get airQualityTitle => 'Air Quality Advisories';
+  String get airQualityTitle => 'Avisos sobre la calidad del aire';
 
   @override
-  String get airQualityDesc =>
-      'Alert when air quality (AQI / PSI) reaches unhealthy levels';
+  String get airQualityDesc => 'Recibir una alerta cuando la calidad del aire (AQI / PSI) alcance niveles poco saludables';
 
   @override
-  String get dailyBriefingTitle => 'Daily Forecast Briefing';
+  String get dailyBriefingTitle => 'Resumen del pronóstico diario';
 
   @override
-  String get dailyBriefingDesc =>
-      'Receive a morning summary of today\'s weather forecast';
+  String get dailyBriefingDesc => 'Recibe un resumen matutino del pronóstico meteorológico de hoy';
 
   @override
-  String get briefingTime => 'Briefing Time';
+  String get briefingTime => 'Hora del Resumen';
 
   @override
-  String get quietHours => 'Quiet Hours';
+  String get quietHours => 'Horas de silencio';
 
   @override
-  String get quietHoursDesc =>
-      'Mute non-critical alerts between scheduled hours';
+  String get quietHoursDesc => 'Silenciar las alertas no críticas entre las horas programadas';
 
   @override
-  String get sendTestAlert => 'Send Test Alert';
+  String get sendTestAlert => 'Enviar Alerta de Prueba';
 
   @override
-  String get testAlertSent =>
-      'Test notification sent! Check your notification shade.';
+  String get testAlertSent => 'Notificación de prueba enviada! Revisa tus notificaciones.';
 
   @override
-  String get onboardingAlertsTitle => 'Weather Alerts & Advisories';
+  String get onboardingAlertsTitle => 'Alertas de Clima y Consejos';
 
   @override
-  String get onboardingAlertsDesc =>
-      'Stay ahead of changing weather with real-time flash flood warnings, impending rain alerts, and customizable notifications for each of your locations.';
+  String get onboardingAlertsDesc => 'Anticípese a los cambios meteorológicos con alertas de inundaciones repentinas en tiempo real, avisos de lluvia inminente y notificaciones personalizables para cada una de sus ubicaciones.';
 
   @override
-  String get onboardingAlertsFeature1 =>
-      'Flash flood advisories & severe storm warnings';
+  String get onboardingAlertsFeature1 => 'Avisos de inundaciones repentinas y alertas de tormentas severas';
 
   @override
-  String get onboardingAlertsFeature2 =>
-      'Timely rain alerts before you step outside';
+  String get onboardingAlertsFeature2 => 'Reciba alertas de lluvia oportunas antes de salir a la calle';
 
   @override
-  String get onboardingAlertsFeature3 =>
-      'Separate, custom alert settings for every location';
+  String get onboardingAlertsFeature3 => 'Configuración de alertas personalizada e independiente para cada ubicación';
 
   @override
-  String get onboardingAlertsPrivacy =>
-      'Weather and flood data are evaluated securely on your device.';
+  String get onboardingAlertsPrivacy => 'Los datos meteorológicos y de inundaciones se analizan de forma segura en su dispositivo.';
 
   @override
-  String get enableWeatherAlerts => 'Enable Weather Alerts';
+  String get enableWeatherAlerts => 'Habilitar alertas meteorológicas';
 }

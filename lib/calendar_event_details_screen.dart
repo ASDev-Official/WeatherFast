@@ -637,7 +637,7 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
       // If wind is available and high
       final windVal = _hourlyInsights.isNotEmpty ? (_hourlyInsights[0]['wind_kph'] as num?)?.toDouble() : null;
       if (windVal != null && windVal > 25) {
-        outdoorSuggestions.add(l10n.recOutdoorWindy(windVal.toStringAsFixed(0)));
+        outdoorSuggestions.add(l10n.recOutdoorWindy(windVal.toStringAsFixed(0) as int));
       }
       
       if (outdoorSuggestions.isEmpty) {

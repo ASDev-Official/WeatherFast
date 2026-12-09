@@ -21,16 +21,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get updatingWeather => 'Hava durumu güncelleniyor…';
 
   @override
-  String get locationServicesDisabled =>
-      'Konum hizmeti devre dışı. Lütfen ayarlardan konum hizmetini açın.';
+  String get locationServicesDisabled => 'Konum hizmeti devre dışı. Lütfen ayarlardan konum hizmetini açın.';
 
   @override
-  String get locationPermissionDenied =>
-      'Konum izni verilmedi. Otomatik konumlandırma için etkinleştirin.';
+  String get locationPermissionDenied => 'Konum izni verilmedi. Otomatik konumlandırma için etkinleştirin.';
 
   @override
-  String get unableToFetchLocation =>
-      'Konum hava bilgisi alınamadı. Lütfen tekrar deneyin.';
+  String get unableToFetchLocation => 'Konum hava bilgisi alınamadı. Lütfen tekrar deneyin.';
 
   @override
   String failedToLoadWeather(String error) {
@@ -133,24 +130,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get adviceCloud => 'Hafif bulutlu bir gün, tam yürüyüş havası.';
 
   @override
-  String get adviceDefault =>
-      'Keyfinize bakın, birkaç saat sonra tekrar kontrol edin.';
+  String get adviceDefault => 'Keyfinize bakın, birkaç saat sonra tekrar kontrol edin.';
 
   @override
-  String get futureAdviceRain =>
-      '~3 saat içinde yağmur beklentisi. Yanınızda şemsiye bulundurun.';
+  String get futureAdviceRain => '~3 saat içinde yağmur beklentisi. Yanınızda şemsiye bulundurun.';
 
   @override
-  String get futureAdviceSnow =>
-      'İlerleyen vakitlerde kar bekleniyor; yolculuğunuza ek süre ayırın.';
+  String get futureAdviceSnow => 'İlerleyen vakitlerde kar bekleniyor; yolculuğunuza ek süre ayırın.';
 
   @override
-  String get futureAdviceStorm =>
-      'Fırtına yaklaşıyor. Dışarıdaki işlerinizi hemen bitirin.';
+  String get futureAdviceStorm => 'Fırtına yaklaşıyor. Dışarıdaki işlerinizi hemen bitirin.';
 
   @override
-  String get futureAdviceClear =>
-      'Hava birkaç saat daha sabit, tam dışarı çıkmalık.';
+  String get futureAdviceClear => 'Hava birkaç saat daha sabit, tam dışarı çıkmalık.';
 
   @override
   String get today => 'Bugün';
@@ -251,8 +243,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get openSourceLicenses => 'Açık Kaynak Lisansları';
 
   @override
-  String get viewLicensesForOpenSourcePackages =>
-      'Açık kaynak lisanslarını görüntüle';
+  String get viewLicensesForOpenSourcePackages => 'Açık kaynak lisanslarını görüntüle';
 
   @override
   String usedInWeatherFastVersion(String version) {
@@ -266,22 +257,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get forceRefreshWidgets => 'Widget\'ları yenilemeye zorla';
 
   @override
-  String get reloadWidgetDataWarning =>
-      'Widget verilerini yeniden yükleyin (GEREKMEDİKÇE KULLANMAYIN!!!)';
+  String get reloadWidgetDataWarning => 'Widget verilerini yeniden yükleyin (GEREKMEDİKÇE KULLANMAYIN!!!)';
 
   @override
   String get testRatingBottomSheet => 'Değerlendirme Panelini Test Et';
 
   @override
-  String get simulateSuccessfulWeatherFetchTrigger =>
-      'Hava durumu başarıyla çekildi tetiklemesini simüle et';
+  String get simulateSuccessfulWeatherFetchTrigger => 'Hava durumu başarıyla çekildi tetiklemesini simüle et';
 
   @override
   String get resetRatingPreferences => 'Değerlendirme Tercihlerini Sıfırla';
 
   @override
-  String get resetShownCountAndTimestamps =>
-      'Gösterim sayısını ve zaman damgalarını sıfırla';
+  String get resetShownCountAndTimestamps => 'Gösterim sayısını ve zaman damgalarını sıfırla';
 
   @override
   String get ratingPreferencesReset => 'Değerlendirme tercihleri sıfırlandı';
@@ -293,8 +281,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get systemStatus => 'Sistem Durumu';
 
   @override
-  String get checkOperationalStatusOfServices =>
-      'Hizmetlerin çalışma durumunu kontrol edin';
+  String get checkOperationalStatusOfServices => 'Hizmetlerin çalışma durumunu kontrol edin';
 
   @override
   String get helpAndFeedback => 'Yardım & Geri bildirim';
@@ -366,22 +353,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mapLayers => 'Harita Katmanları:';
 
   @override
-  String get baseMapsMapbox =>
-      'Temel haritalar Mapbox tarafından sağlanmaktadır.';
+  String get baseMapsMapbox => 'Temel haritalar Mapbox tarafından sağlanmaktadır.';
 
   @override
   String get weatherData => 'Hava Durumu Verisi:';
 
   @override
-  String get livePrecipitationRainviewer =>
-      'Canlı yağış radarı RainViewer tarafından sağlanmaktadır.';
+  String get livePrecipitationRainviewer => 'Canlı yağış radarı RainViewer tarafından sağlanmaktadır.';
 
   @override
   String get attribution => 'Atıflar:';
 
   @override
-  String get attributionText =>
-      '© Mapbox, © OpenStreetMap contributors, © RainViewer.';
+  String get attributionText => '© Mapbox, © OpenStreetMap contributors, © RainViewer.';
 
   @override
   String get weatherMap => 'Hava Durumu Haritası';
@@ -393,8 +377,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get enjoyingWeatherFast => 'WeatherFast\'ı beğendiniz mi?';
 
   @override
-  String get rateAppDescription =>
-      'Uygulamamızı beğendiyseniz, lütfen bir dakikanızı ayırıp Play Store\'da puan verin. Desteğiniz bizim için çok değerli!';
+  String get rateAppDescription => 'Uygulamamızı beğendiyseniz, lütfen bir dakikanızı ayırıp Play Store\'da puan verin. Desteğiniz bizim için çok değerli!';
 
   @override
   String get rateNow => 'Şimdi Puan Verin';
@@ -414,8 +397,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sgOpenDataLicence => 'Singapur Açık Veri Lisansı sürüm 1.0';
 
   @override
-  String get weatherDataProvidedByOM =>
-      'Hava durumu verileri Open-Meteo tarafından sağlanmaktadır';
+  String get weatherDataProvidedByOM => 'Hava durumu verileri Open-Meteo tarafından sağlanmaktadır';
 
   @override
   String get neaWebsite => 'NEA Websitesi';
@@ -439,16 +421,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get loadingTempF => '72°F';
 
   @override
-  String get tapToViewInteractiveRadar =>
-      'Etkileşimli radarı görüntülemek için dokunun';
+  String get tapToViewInteractiveRadar => 'Etkileşimli radarı görüntülemek için dokunun';
 
   @override
-  String get weatherMapsUnavailableOnWeb =>
-      'Web Hava Durumu Haritası Kullanılamıyor';
+  String get weatherMapsUnavailableOnWeb => 'Web Hava Durumu Haritası Kullanılamıyor';
 
   @override
-  String get interactiveWeatherRadarDescription =>
-      'Etkileşimli hava durumu radarı ve yüksek çözünürlüklü haritalar, mobil deneyimimiz için optimize edilmiştir.';
+  String get interactiveWeatherRadarDescription => 'Etkileşimli hava durumu radarı ve yüksek çözünürlüklü haritalar, mobil deneyimimiz için optimize edilmiştir.';
 
   @override
   String get getItOnPlayStore => 'Play Store\'dan indirin';
@@ -494,8 +473,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get helpLocalizeWeatherFast =>
-      'WeatherFast yerelleştirmesine katkıda bulunun';
+  String get helpLocalizeWeatherFast => 'WeatherFast yerelleştirmesine katkıda bulunun';
 
   @override
   String get ok => 'Tamam';
@@ -549,47 +527,40 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bestTimesTitle => 'En Uygun Saatler';
 
   @override
-  String get insightsActivityLimitOutdoorTitle =>
-      'Açık Havada Kendinizi Zorlamayın';
+  String get insightsActivityLimitOutdoorTitle => 'Açık Havada Kendinizi Zorlamayın';
 
   @override
-  String get insightsActivityLimitOutdoorDesc =>
-      'Düşük hava kalitesi: Kapalı alanları ve hafif aktiviteleri tercih edin';
+  String get insightsActivityLimitOutdoorDesc => 'Düşük hava kalitesi: Kapalı alanları ve hafif aktiviteleri tercih edin';
 
   @override
   String get insightsActivityIndoorTitle => 'Kapalı Alan Aktiviteleri';
 
   @override
-  String get insightsActivityIndoorDesc =>
-      'Müzeleri gezebilir, kafelerde veya kapalı mekanlarda vakit geçirebilirsiniz';
+  String get insightsActivityIndoorDesc => 'Müzeleri gezebilir, kafelerde veya kapalı mekanlarda vakit geçirebilirsiniz';
 
   @override
   String get insightsActivityCyclingTitle => 'Tam Bisiklet Havası';
 
   @override
-  String get insightsActivityCyclingDesc =>
-      'Bisiklet sürmek için harika, ılık hava ve açık gökyüzü';
+  String get insightsActivityCyclingDesc => 'Bisiklet sürmek için harika, ılık hava ve açık gökyüzü';
 
   @override
   String get insightsActivityOutdoorSportsTitle => 'Açık Hava Sporları';
 
   @override
-  String get insightsActivityOutdoorSportsDesc =>
-      'Açık hava aktiviteleri ve spor için uygun hava';
+  String get insightsActivityOutdoorSportsDesc => 'Açık hava aktiviteleri ve spor için uygun hava';
 
   @override
   String get insightsActivityBeachTitle => 'Sahil Günü';
 
   @override
-  String get insightsActivityBeachDesc =>
-      'Tam plaj havası; güneş kremini unutma!';
+  String get insightsActivityBeachDesc => 'Tam plaj havası; güneş kremini unutma!';
 
   @override
   String get insightsActivityHikingTitle => 'Doğa Yürüyüşü';
 
   @override
-  String get insightsActivityHikingDesc =>
-      'Doğa yürüyüşü için serin ve keyifli bir hava';
+  String get insightsActivityHikingDesc => 'Doğa yürüyüşü için serin ve keyifli bir hava';
 
   @override
   String get insightsActivityGeneralTitle => 'Genel Aktiviteler';
@@ -601,67 +572,55 @@ class AppLocalizationsTr extends AppLocalizations {
   String get insightsHealthAirQualityTitle => 'Hava Kalitesi Uyarısı';
 
   @override
-  String get insightsHealthAirQualityDesc =>
-      'Maske takın ve hava düzelene kadar yoğun aktiviteleri kısıtlayın.';
+  String get insightsHealthAirQualityDesc => 'Maske takın ve hava düzelene kadar yoğun aktiviteleri kısıtlayın.';
 
   @override
   String get insightsHealthUVTitle => 'Yüksek UV Riski';
 
   @override
-  String get insightsHealthUVDesc =>
-      '2 saatte bir SPF 30+ güneş kremi uygulayın. Şapka ve güneş gözlüğü kullanın.';
+  String get insightsHealthUVDesc => '2 saatte bir SPF 30+ güneş kremi uygulayın. Şapka ve güneş gözlüğü kullanın.';
 
   @override
   String get insightsHealthHeatTitle => 'Bol Su İçin';
 
   @override
-  String get insightsHealthHeatDesc =>
-      'Düzenli su tüketin. 11:00-15:00 arası güneşe çıkmamaya özen gösterin.';
+  String get insightsHealthHeatDesc => 'Düzenli su tüketin. 11:00-15:00 arası güneşe çıkmamaya özen gösterin.';
 
   @override
   String get insightsHealthColdTitle => 'Soğuk Hava Uyarısı';
 
   @override
-  String get insightsHealthColdDesc =>
-      'Donma riskine dikkat! Sıkı giyinin, el ve ayaklarınızı açıkta bırakmayın.';
+  String get insightsHealthColdDesc => 'Donma riskine dikkat! Sıkı giyinin, el ve ayaklarınızı açıkta bırakmayın.';
 
   @override
   String get insightsHealthWindTitle => 'Rüzgar Uyarısı';
 
   @override
-  String get insightsHealthWindDesc =>
-      'Uçabilecek eşyaları sabitleyin. Araç sürerken dikkatli olun.';
+  String get insightsHealthWindDesc => 'Uçabilecek eşyaları sabitleyin. Araç sürerken dikkatli olun.';
 
   @override
   String get insightsHealthOptimalTitle => 'En Uygun Hava';
 
   @override
-  String get insightsHealthOptimalDesc =>
-      'Spor yapmak ve dışarıda vakit geçirmek için harika bir hava.';
+  String get insightsHealthOptimalDesc => 'Spor yapmak ve dışarıda vakit geçirmek için harika bir hava.';
 
   @override
-  String get insightsClothingHot =>
-      'Hafif, nefes alan giysiler giyin. Şapka ve gözlük önerilir.';
+  String get insightsClothingHot => 'Hafif, nefes alan giysiler giyin. Şapka ve gözlük önerilir.';
 
   @override
-  String get insightsClothingWarm =>
-      'Rahat yazlıklar giyin; sabah ve akşam için yanınıza ince bir şeyler alın.';
+  String get insightsClothingWarm => 'Rahat yazlıklar giyin; sabah ve akşam için yanınıza ince bir şeyler alın.';
 
   @override
-  String get insightsClothingMild =>
-      'Uzun kollu ya da ince bir ceket iyi gider.';
+  String get insightsClothingMild => 'Uzun kollu ya da ince bir ceket iyi gider.';
 
   @override
-  String get insightsClothingCool =>
-      'Yanına ceket veya kazak al, altına da pantolon giysen iyi olur.';
+  String get insightsClothingCool => 'Yanına ceket veya kazak al, altına da pantolon giysen iyi olur.';
 
   @override
-  String get insightsClothingCold =>
-      'Kalın bir ceket şart, rahat etmek için sıkı giyin.';
+  String get insightsClothingCold => 'Kalın bir ceket şart, rahat etmek için sıkı giyin.';
 
   @override
-  String get insightsClothingFreeze =>
-      'Kışlık mont, eldiven ve sıcak tutacak kıyafetler şart; iyice giyin.';
+  String get insightsClothingFreeze => 'Kışlık mont, eldiven ve sıcak tutacak kıyafetler şart; iyice giyin.';
 
   @override
   String get insightsClothingRainSuffix => ' Su geçirmez eşyalarını unutma.';
@@ -676,23 +635,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get insightsHourlyEvening => 'Akşam';
 
   @override
-  String get insightsHourlyMorningChilly =>
-      'Sabah serinliği: Ekstra kıyafet al';
+  String get insightsHourlyMorningChilly => 'Sabah serinliği: Ekstra kıyafet al';
 
   @override
-  String get insightsHourlyMorningComfort =>
-      'Güne tatlı bir serinlikle başlıyoruz';
+  String get insightsHourlyMorningComfort => 'Güne tatlı bir serinlikle başlıyoruz';
 
   @override
   String get insightsHourlyAfternoonHot => 'Güneş tam tepede: Gölgeye kaçın';
 
   @override
-  String get insightsHourlyAfternoonPleasant =>
-      'Öğleden sonra keyifli bir hava bekleniyor';
+  String get insightsHourlyAfternoonPleasant => 'Öğleden sonra keyifli bir hava bekleniyor';
 
   @override
-  String get insightsHourlyEveningCool =>
-      'Akşam hava serin, yanına bir ceket al';
+  String get insightsHourlyEveningCool => 'Akşam hava serin, yanına bir ceket al';
 
   @override
   String get insightsHourlyEveningMild => 'Ilık bir akşam havası';
@@ -709,8 +664,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get insightsWeekStable =>
-      'Hava sıcaklıklarında ani bir değişim beklenmiyor. ';
+  String get insightsWeekStable => 'Hava sıcaklıklarında ani bir değişim beklenmiyor. ';
 
   @override
   String get insightsWeekWarm => 'Genel olarak sıcak bir hafta bekleniyor.';
@@ -722,12 +676,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get insightsWeekModerate => 'Ilıman hava etkisini sürdürüyor.';
 
   @override
-  String get insightsBestTimeSingapore =>
-      'En İyi Saatler: 07:00 - 09:00 ve 17:00 - 20:00';
+  String get insightsBestTimeSingapore => 'En İyi Saatler: 07:00 - 09:00 ve 17:00 - 20:00';
 
   @override
-  String get insightsBestTimeSingaporeDesc =>
-      'Singapur\'da dışarıda vakit geçirmek için harika bir hava var';
+  String get insightsBestTimeSingaporeDesc => 'Singapur\'da dışarıda vakit geçirmek için harika bir hava var';
 
   @override
   String get insightsBestTimeNoData => 'Veri yok';
@@ -747,8 +699,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get insightsBestTimeDesc =>
-      'Dışarıda vakit geçirmek için harika bir hava';
+  String get insightsBestTimeDesc => 'Dışarıda vakit geçirmek için harika bir hava';
 
   @override
   String insightsTimeAM(String hour) {
@@ -776,19 +727,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get insightsRecCold => '🧊 Soğuk hava geliyor, sıkı giyinin';
 
   @override
-  String get insightsRecWind =>
-      '💨 Şiddetli rüzgar uyarısı: Eşyaları sabitleyin';
+  String get insightsRecWind => '💨 Şiddetli rüzgar uyarısı: Eşyaları sabitleyin';
 
   @override
   String get insightsRecUV => '🛡️ Yüksek UV: Koruyucu önlem alın';
 
   @override
-  String get insightsRecAir =>
-      '😷 Kötü hava kalitesi: Kendinizi fazla yormayın';
+  String get insightsRecAir => '😷 Kötü hava kalitesi: Kendinizi fazla yormayın';
 
   @override
-  String get insightsRecWarming =>
-      '📈 Hava ısınıyor; gün içindeki değişimlere göre giyin';
+  String get insightsRecWarming => '📈 Hava ısınıyor; gün içindeki değişimlere göre giyin';
 
   @override
   String get insightsRecCooling => '📉 Havalar soğuyor';
@@ -797,8 +745,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get insightsRecPleasant => '✨ Keyifli bir hava bekleniyor';
 
   @override
-  String get insightsSummaryAllClear =>
-      'Her şey yolunda, önümüzde harika bir hava var!';
+  String get insightsSummaryAllClear => 'Her şey yolunda, önümüzde harika bir hava var!';
 
   @override
   String get insightsSummaryRain => 'Yağmur geliyor, hazırlıklı olun';
@@ -828,8 +775,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tomorrowsEvents => 'Tomorrow\'s Events';
 
   @override
-  String get weatherChoreographerSubtitle =>
-      'Show weather for your calendar events';
+  String get weatherChoreographerSubtitle => 'Show weather for your calendar events';
 
   @override
   String get calendarSettingsTitle => 'Calendar Sync';
@@ -838,8 +784,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get calendarSettingsSubtitle => 'Calendar Sync';
 
   @override
-  String get calendarSettingsDescription =>
-      'When enabled, WeatherFast will scan your selected calendars for events that have a location specified. It will then display tailored weather insights right below the main weather card for those locations.\n\nPrivacy Note: No calendar data is ever sent outside your device from WeatherFast, and all processing happens completely on device.';
+  String get calendarSettingsDescription => 'When enabled, WeatherFast will scan your selected calendars for events that have a location specified. It will then display tailored weather insights right below the main weather card for those locations.\n\nPrivacy Note: No calendar data is ever sent outside your device from WeatherFast, and all processing happens completely on device.';
 
   @override
   String get enableChoreographer => 'Enable Calendar Sync';
@@ -860,12 +805,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get newWeatherChoreographer => 'New: Calendar Sync';
 
   @override
-  String get weatherChoreographerPromoDescription =>
-      'WeatherFast can now sync with your calendar to show you weather forecasts for your upcoming events right on the home screen.';
+  String get weatherChoreographerPromoDescription => 'WeatherFast can now sync with your calendar to show you weather forecasts for your upcoming events right on the home screen.';
 
   @override
-  String get weatherChoreographerPromoPrivacy =>
-      'Privacy Note: All calendar data is processed securely on your device and never sent to any servers.';
+  String get weatherChoreographerPromoPrivacy => 'Privacy Note: All calendar data is processed securely on your device and never sent to any servers.';
 
   @override
   String get notNow => 'Not Now';
@@ -877,8 +820,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get resetCalendarPromo => 'Reset Calendar Promo';
 
   @override
-  String get resetCalendarPromoSubtitle =>
-      'Reset the shown state of the Calendar Sync bottom sheet';
+  String get resetCalendarPromoSubtitle => 'Reset the shown state of the Calendar Sync bottom sheet';
 
   @override
   String get calendarPromoReset => 'Calendar promo preferences reset';
@@ -895,8 +837,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get loadingWeather => 'Loading weather details...';
 
   @override
-  String get noWeatherAvailable =>
-      'Weather details currently unavailable for this location.';
+  String get noWeatherAvailable => 'Weather details currently unavailable for this location.';
 
   @override
   String get meetingEnvironment => 'Meeting Environment';
@@ -911,8 +852,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get smartRecommendations => 'Smart Recommendations';
 
   @override
-  String get recCommuteRain =>
-      'Rain is forecast. Don\'t forget an umbrella or raincoat for your commute!';
+  String get recCommuteRain => 'Rain is forecast. Don\'t forget an umbrella or raincoat for your commute!';
 
   @override
   String recCommuteHot(int temp) {
@@ -925,16 +865,13 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get recIndoorAllClear =>
-      '🏢 Since your meeting is indoors, you\'ll be comfortable and protected from the elements. Enjoy your meeting!';
+  String get recIndoorAllClear => '🏢 Since your meeting is indoors, you\'ll be comfortable and protected from the elements. Enjoy your meeting!';
 
   @override
-  String get recIndoorCommuteHeader =>
-      '🏢 Protected Indoors: Once inside, you\'ll be shielded from the weather. For your commute:\n';
+  String get recIndoorCommuteHeader => '🏢 Protected Indoors: Once inside, you\'ll be shielded from the weather. For your commute:\n';
 
   @override
-  String get recOutdoorRain =>
-      '⚠️ Rain is expected! We strongly recommend bringing an umbrella or moving the meeting indoors/under shelter.';
+  String get recOutdoorRain => '⚠️ Rain is expected! We strongly recommend bringing an umbrella or moving the meeting indoors/under shelter.';
 
   @override
   String recOutdoorHot(int temp) {
@@ -947,13 +884,12 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String recOutdoorWindy(String wind) {
+  String recOutdoorWindy(int wind) {
     return '💨 Expect gusty winds (up to $wind km/h). Secure any loose papers or materials.';
   }
 
   @override
-  String get recOutdoorAllClear =>
-      '🌳 Perfect weather for an outdoor meeting! Enjoy the pleasant condition and fresh air.';
+  String get recOutdoorAllClear => '🌳 Perfect weather for an outdoor meeting! Enjoy the pleasant condition and fresh air.';
 
   @override
   String get recOutdoorHeader => '🌳 Outdoor Notice:\n';
@@ -985,19 +921,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get weatherAlerts => 'Weather Alerts';
 
   @override
-  String get weatherAlertsSubtitle =>
-      'Beta • Notifications may not work as expected';
+  String get weatherAlertsSubtitle => 'Beta • Notifications may not work as expected';
 
   @override
-  String get weatherAlertsBetaNotice =>
-      'Notifications is a beta feature and may not work as expected.';
+  String get weatherAlertsBetaNotice => 'Notifications is a beta feature and may not work as expected.';
 
   @override
   String get enableAlertsForLocation => 'Enable Alerts for this Location';
 
   @override
-  String get enableAlertsForLocationDesc =>
-      'Receive notifications based on weather conditions here';
+  String get enableAlertsForLocationDesc => 'Receive notifications based on weather conditions here';
 
   @override
   String get floodAndSevere => 'Severe Weather & Floods';
@@ -1006,21 +939,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get floodAlertsTitle => 'Flood & Flash Flood Warnings';
 
   @override
-  String get floodAlertsDesc =>
-      'Immediate warnings for water-level and flash flood risks';
+  String get floodAlertsDesc => 'Immediate warnings for water-level and flash flood risks';
 
   @override
   String get severeStormsTitle => 'Thunderstorms & Severe Storms';
 
   @override
-  String get severeStormsDesc =>
-      'Alerts for lightning, heavy thundery showers, and squalls';
+  String get severeStormsDesc => 'Alerts for lightning, heavy thundery showers, and squalls';
 
   @override
   String get highWindTitle => 'High Wind Warnings';
 
   @override
-  String highWindDesc(String speed) {
+  String highWindDesc(int speed) {
     return 'Alert when sustained wind speed exceeds $speed';
   }
 
@@ -1040,7 +971,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get extremeHeatTitle => 'Extreme Heat Advisory';
 
   @override
-  String extremeHeatDesc(String temp) {
+  String extremeHeatDesc(int temp) {
     return 'Alert when temperatures rise above $temp';
   }
 
@@ -1048,7 +979,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get coldSnapTitle => 'Cold Temperature Warning';
 
   @override
-  String coldSnapDesc(String temp) {
+  String coldSnapDesc(int temp) {
     return 'Alert when temperatures drop below $temp';
   }
 
@@ -1056,7 +987,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get uvAlertTitle => 'High UV Index Warning';
 
   @override
-  String uvAlertDesc(String uv) {
+  String uvAlertDesc(int uv) {
     return 'Alert when UV index reaches $uv or higher';
   }
 
@@ -1064,15 +995,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get airQualityTitle => 'Air Quality Advisories';
 
   @override
-  String get airQualityDesc =>
-      'Alert when air quality (AQI / PSI) reaches unhealthy levels';
+  String get airQualityDesc => 'Alert when air quality (AQI / PSI) reaches unhealthy levels';
 
   @override
   String get dailyBriefingTitle => 'Daily Forecast Briefing';
 
   @override
-  String get dailyBriefingDesc =>
-      'Receive a morning summary of today\'s weather forecast';
+  String get dailyBriefingDesc => 'Receive a morning summary of today\'s weather forecast';
 
   @override
   String get briefingTime => 'Briefing Time';
@@ -1081,38 +1010,31 @@ class AppLocalizationsTr extends AppLocalizations {
   String get quietHours => 'Quiet Hours';
 
   @override
-  String get quietHoursDesc =>
-      'Mute non-critical alerts between scheduled hours';
+  String get quietHoursDesc => 'Mute non-critical alerts between scheduled hours';
 
   @override
   String get sendTestAlert => 'Send Test Alert';
 
   @override
-  String get testAlertSent =>
-      'Test notification sent! Check your notification shade.';
+  String get testAlertSent => 'Test notification sent! Check your notification shade.';
 
   @override
   String get onboardingAlertsTitle => 'Weather Alerts & Advisories';
 
   @override
-  String get onboardingAlertsDesc =>
-      'Stay ahead of changing weather with real-time flash flood warnings, impending rain alerts, and customizable notifications for each of your locations.';
+  String get onboardingAlertsDesc => 'Stay ahead of changing weather with real-time flash flood warnings, impending rain alerts, and customizable notifications for each of your locations.';
 
   @override
-  String get onboardingAlertsFeature1 =>
-      'Flash flood advisories & severe storm warnings';
+  String get onboardingAlertsFeature1 => 'Flash flood advisories & severe storm warnings';
 
   @override
-  String get onboardingAlertsFeature2 =>
-      'Timely rain alerts before you step outside';
+  String get onboardingAlertsFeature2 => 'Timely rain alerts before you step outside';
 
   @override
-  String get onboardingAlertsFeature3 =>
-      'Separate, custom alert settings for every location';
+  String get onboardingAlertsFeature3 => 'Separate, custom alert settings for every location';
 
   @override
-  String get onboardingAlertsPrivacy =>
-      'Weather and flood data are evaluated securely on your device.';
+  String get onboardingAlertsPrivacy => 'Weather and flood data are evaluated securely on your device.';
 
   @override
   String get enableWeatherAlerts => 'Enable Weather Alerts';

@@ -462,7 +462,7 @@
   "@recOutdoorWindy": {
     "placeholders": {
       "wind": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -497,7 +497,7 @@
   "@highWindDesc": {
     "placeholders": {
       "speed": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -510,7 +510,7 @@
   "@extremeHeatDesc": {
     "placeholders": {
       "temp": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -519,7 +519,7 @@
   "@coldSnapDesc": {
     "placeholders": {
       "temp": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -528,7 +528,7 @@
   "@uvAlertDesc": {
     "placeholders": {
       "uv": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
