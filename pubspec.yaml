@@ -19,12 +19,12 @@ dependencies:
   geolocator: ^14.1.2
   package_info_plus: ^10.2.2
   permission_handler: ^13.0.2
-  flutter_local_notifications: ^18.0.1
+  flutter_local_notifications: ^23.0.4
   intl: ^0.20.2
   timezone: ^0.11.2
   flutter_inappwebview: ^6.1.5
   shared_preferences: ^2.5.6
-  home_widget: 0.9.3
+  home_widget: 0.10.0
   workmanager: ^0.7.0
   flutter_dotenv: ^6.0.2
   mapbox_maps_flutter: ^2.31.0
