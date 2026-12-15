@@ -1,7 +1,7 @@
 {
     "airQuality": "Air Quality",
-    "close": "Close",
-    "failedToLoadWeather": "Failed to load weather: {error}",
+    "close": "닫기",
+    "failedToLoadWeather": "날씨 로드 실패: {error}",
     "@failedToLoadWeather": {
         "placeholders": {
             "error": {
@@ -40,9 +40,9 @@
     "adviceClearNight": "Clear skies tonight.",
     "clear": "Clear",
     "precipChance": "Precip chance",
-    "updatingWeather": "Updating weather…",
-    "unableToFetchLocation": "Unable to fetch location weather. Please try again.",
-    "loadingLocation": "Loading location…",
+    "updatingWeather": "날씨 업데이트 중…",
+    "unableToFetchLocation": "해당 위치의 날씨를 가져올 수 없습니다. 다시 시도하세요.",
+    "loadingLocation": "위치 불러오는 중…",
     "precipPercent": "{percent}% precip",
     "@precipPercent": {
         "placeholders": {
@@ -60,7 +60,7 @@
         }
     },
     "futureAdviceSnow": "Snow later today—plan travel with extra time.",
-    "searchLocation": "Search location",
+    "searchLocation": "위치 검색",
     "dummyTime": "Mon, Jan 1 • 12:00 PM",
     "adviceCloud": "Soft clouds today—perfect walking weather.",
     "visibilityKm": "{dist} km",
@@ -71,12 +71,12 @@
             }
         }
     },
-    "cityRegionOrCoordinates": "City, region, or coordinates",
+    "cityRegionOrCoordinates": "도시, 지역, 또는 좌표",
     "adviceSnow": "Layer up and mind slick paths.",
     "adviceStorm": "Stay indoors; lightning risk.",
     "feelsLike": "Feels like",
     "weather": "Weather",
-    "insights": "Insights",
+    "insights": "인사이트",
     "regionalOutlook": "Regional Outlook",
     "tomorrow": "Tomorrow",
     "windSpeed": "{speed} km/h {dir}",
@@ -91,14 +91,14 @@
         }
     },
     "adviceDefault": "Stay comfortable and check again in a few hours.",
-    "home": "Home",
-    "searchPlace": "Search a place",
-    "locationPermissionDenied": "Location permission denied. Enable it to auto-locate you.",
+    "home": "홈",
+    "searchPlace": "장소 검색",
+    "locationPermissionDenied": "위치 권한이 거부되었습니다. 자동으로 위치를 찾으려면 권한을 허용하세요.",
     "hourlyForecast": "Hourly Forecast",
     "todaysSuggestion": "Today’s suggestion",
     "humidity": "Humidity",
-    "locationServicesDisabled": "Location services are disabled. Enable them in Settings.",
-    "settings": "Settings",
+    "locationServicesDisabled": "위치 서비스가 비활성화되어 있습니다. 설정에서 활성화하세요.",
+    "settings": "설정",
     "dummyHighLow": "H 80° · L 60°",
     "daytime": "Daytime",
     "futureAdviceClear": "Next few hours stay steady—good time to be outside.",
