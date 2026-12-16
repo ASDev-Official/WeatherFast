@@ -1,5 +1,5 @@
 {
-    "airQuality": "Air Quality",
+    "airQuality": "기압",
     "close": "닫기",
     "failedToLoadWeather": "날씨 로드 실패: {error}",
     "@failedToLoadWeather": {
@@ -9,9 +9,9 @@
             }
         }
     },
-    "futureAdviceStorm": "Storm window in a few hours. Wrap up outdoor tasks soon.",
-    "futureAdviceRain": "Rain likely in ~3 hours. Keep an umbrella nearby.",
-    "highLowTemp": "H {high}°  ·  L {low}°",
+    "futureAdviceStorm": "몇 시간 내 폭풍이 예상됩니다. 야외 활동을 서둘러 마무리하세요.",
+    "futureAdviceRain": "약 3시간 후 비가 내릴 가능성이 높습니다. 우산을 챙겨 주세요.",
+    "highLowTemp": "최고 {high}°  ·  최저 {low}°",
     "@highLowTemp": {
         "placeholders": {
             "high": {
@@ -22,11 +22,11 @@
             }
         }
     },
-    "dataFromNea": "Data from NEA",
-    "night": "Night",
-    "useCurrentLocation": "Use current location",
-    "adviceRain": "Grab a light shell and keep moving.",
-    "nextDays": "Next {count} days",
+    "dataFromNea": "NEA 데이터",
+    "night": "밤",
+    "useCurrentLocation": "현재 위치 사용",
+    "adviceRain": "가벼운 외투를 챙기고 계속 움직이세요.",
+    "nextDays": "향후 {count} 일",
     "@nextDays": {
         "placeholders": {
             "count": {
@@ -34,16 +34,16 @@
             }
         }
     },
-    "visibility": "Visibility",
-    "dataFromOpenMeteo": "Data from Open-Meteo",
-    "adviceClear": "Great light outside. Sunglasses recommended.",
-    "adviceClearNight": "Clear skies tonight.",
-    "clear": "Clear",
-    "precipChance": "Precip chance",
+    "visibility": "가시거리",
+    "dataFromOpenMeteo": "Open-Meteo 데이터",
+    "adviceClear": "화창한 날씨입니다. 선글라스를 추천합니다.",
+    "adviceClearNight": "하늘이 맑은 오늘 밤입니다.",
+    "clear": "지우기",
+    "precipChance": "강수 확률",
     "updatingWeather": "날씨 업데이트 중…",
     "unableToFetchLocation": "해당 위치의 날씨를 가져올 수 없습니다. 다시 시도하세요.",
     "loadingLocation": "위치 불러오는 중…",
-    "precipPercent": "{percent}% precip",
+    "precipPercent": "{percent}% 확률",
     "@precipPercent": {
         "placeholders": {
             "percent": {
@@ -51,7 +51,7 @@
             }
         }
     },
-    "toTime": "to {time}",
+    "toTime": "{time}에",
     "@toTime": {
         "placeholders": {
             "time": {
@@ -59,10 +59,10 @@
             }
         }
     },
-    "futureAdviceSnow": "Snow later today—plan travel with extra time.",
+    "futureAdviceSnow": "오늘 늦게 눈이 내릴 가능성이 높으니 이동 시간을 여유 있게 잡으세요.",
     "searchLocation": "위치 검색",
-    "dummyTime": "Mon, Jan 1 • 12:00 PM",
-    "adviceCloud": "Soft clouds today—perfect walking weather.",
+    "dummyTime": "1월 1일, 월 • 오후 12:00",
+    "adviceCloud": "오늘은 옅은 구름이 낀 걷기 좋은 날씨입니다.",
     "visibilityKm": "{dist} km",
     "@visibilityKm": {
         "placeholders": {
@@ -72,13 +72,13 @@
         }
     },
     "cityRegionOrCoordinates": "도시, 지역, 또는 좌표",
-    "adviceSnow": "Layer up and mind slick paths.",
-    "adviceStorm": "Stay indoors; lightning risk.",
-    "feelsLike": "Feels like",
-    "weather": "Weather",
+    "adviceSnow": "옷을 껴입고 미끄러운 길에 주의하세요.",
+    "adviceStorm": "실내에 머무르고, 낙뢰를 조심하세요.",
+    "feelsLike": "체감온도",
+    "weather": "날씨",
     "insights": "인사이트",
-    "regionalOutlook": "Regional Outlook",
-    "tomorrow": "Tomorrow",
+    "regionalOutlook": "지역별 전망",
+    "tomorrow": "내일",
     "windSpeed": "{speed} km/h {dir}",
     "@windSpeed": {
         "placeholders": {
@@ -90,23 +90,23 @@
             }
         }
     },
-    "adviceDefault": "Stay comfortable and check again in a few hours.",
+    "adviceDefault": "편안하게 머무르고 몇 시간 후에 다시 확인하세요.",
     "home": "홈",
     "searchPlace": "장소 검색",
     "locationPermissionDenied": "위치 권한이 거부되었습니다. 자동으로 위치를 찾으려면 권한을 허용하세요.",
-    "hourlyForecast": "Hourly Forecast",
-    "todaysSuggestion": "Today’s suggestion",
-    "humidity": "Humidity",
+    "hourlyForecast": "시간별 예보",
+    "todaysSuggestion": "오늘의 제안",
+    "humidity": "습도",
     "locationServicesDisabled": "위치 서비스가 비활성화되어 있습니다. 설정에서 활성화하세요.",
     "settings": "설정",
-    "dummyHighLow": "H 80° · L 60°",
-    "daytime": "Daytime",
-    "futureAdviceClear": "Next few hours stay steady—good time to be outside.",
-    "today": "Today",
-    "wind": "Wind",
-    "weekAhead": "Week Ahead",
+    "dummyHighLow": "최고 80° · 최저 60°",
+    "daytime": "낮",
+    "futureAdviceClear": "몇 시간 동안 안정적이니 야외 활동을 즐기세요.",
+    "today": "오늘",
+    "wind": "바람",
+    "weekAhead": "주간 예보",
     "suggestFeature": "Suggest a new feature for WeatherFast",
-    "activitySuggestions": "Activity Suggestions",
+    "activitySuggestions": "활동 제안",
     "baseMapsMapbox": "Base maps are provided by Mapbox.",
     "reportBug": "Report a bug or issue",
     "notificationTitle": "Notification",
@@ -118,7 +118,7 @@
             }
         }
     },
-    "openSourceLicenses": "Open-Source Licenses",
+    "openSourceLicenses": "오픈 소스 라이센스",
     "noNewNotifications": "No new notifications",
     "loadingNotificationTitle": "Loading notification title...",
     "resetRatingPreferences": "Reset Rating Preferences",
@@ -127,7 +127,7 @@
     "mapSettings": "Map Settings",
     "website": "Website",
     "tapToViewInteractiveRadar": "Tap to view interactive radar",
-    "usedInWeatherFastVersion": " used in WeatherFast {version}",
+    "usedInWeatherFastVersion": " WeatherFast {version}에서 사용됨",
     "@usedInWeatherFastVersion": {
         "placeholders": {
             "version": {
@@ -135,27 +135,27 @@
             }
         }
     },
-    "selectLocationFromHome": "Select a location from Home",
+    "selectLocationFromHome": "홈에서 위치를 선택하면",
     "dataSources": "Data Sources",
     "bugReport": "Bug Report",
     "resetShownCountAndTimestamps": "Reset shown count and timestamps",
-    "reloadWidgetDataWarning": "Reload widget data (USE SPARINGLY!!!)",
-    "healthAndSafety": "Health & Safety",
+    "reloadWidgetDataWarning": "위젯 데이터 다시 로드 (필요할 때만 사용!!!)",
+    "healthAndSafety": "건강 & 안전",
     "simulateSuccessfulWeatherFetchTrigger": "Simulate successful weather fetch trigger",
-    "preferences": "Preferences",
+    "preferences": "환경설정",
     "terms": "Terms",
-    "showingFahrenheit": "Showing °F",
-    "toViewDetailedInsights": "to view the detailed Insights",
+    "showingFahrenheit": "°F로 표시",
+    "toViewDetailedInsights": "자세한 인사이트 확인 가능",
     "support": "Support",
     "rateAppDescription": "If you like using our app, please take a moment to rate it in the Play Store. Your support means the world to us!",
     "checkOperationalStatusOfServices": "Check the operational status of services",
-    "forceRefreshWidgets": "Force refresh widgets",
+    "forceRefreshWidgets": "위젯 강제 새로고침",
     "mapLayers": "Map Layers:",
     "remindMeLater": "Remind Me in 2 Days",
-    "debug": "Debug",
+    "debug": "디버그",
     "getItOnPlayStore": "Get it on Play Store",
     "retry": "Retry",
-    "widgetRefreshFailed": "Widget refresh failed: {error}",
+    "widgetRefreshFailed": "위젯 새로고침 실패: {error}",
     "@widgetRefreshFailed": {
         "placeholders": {
             "error": {
@@ -163,7 +163,7 @@
             }
         }
     },
-    "showingCelsius": "Showing °C",
+    "showingCelsius": "°C로 표시",
     "enjoyingWeatherFast": "Enjoying WeatherFast?",
     "notifications": "Notifications",
     "versionBuildNumber": "Version {version} ({buildNumber})",
@@ -178,7 +178,7 @@
         }
     },
     "sgOpenDataLicence": "Singapore Open Data Licence version 1.0",
-    "failedToLoadInsights": "Failed to load Insights: {error}",
+    "failedToLoadInsights": "인사이트 로드에 실패: {error}",
     "@failedToLoadInsights": {
         "placeholders": {
             "error": {
@@ -186,7 +186,7 @@
             }
         }
     },
-    "todaysTimeline": "Today's Timeline",
+    "todaysTimeline": "오늘의 타임라인",
     "neaAttribution": "Contains information from 2-hour Weather Forecast, 24-hour Weather Forecast, 4-day Weather Forecast, Air Temperature across Singapore, Rainfall across Singapore, Relative Humidity across Singapore, Relative Humidity across Singapore, Wind Speed across Singapore, and Pollutant Standards Index (PSI) accessed on {date} from the National Environment Agency which is made available under the terms of the ",
     "@neaAttribution": {
         "placeholders": {
@@ -195,8 +195,8 @@
             }
         }
     },
-    "about": "About",
-    "systemDefault": "System Default",
+    "about": "정보",
+    "systemDefault": "시스템 기본값",
     "errorLoadingNotifications": "Error loading notifications: {error}",
     "@errorLoadingNotifications": {
         "placeholders": {
@@ -208,20 +208,20 @@
     "rateNow": "Rate Now",
     "neaWebsite": "NEA Website",
     "weatherMap": "Weather Map",
-    "whatToWear": "What to Wear",
+    "whatToWear": "옷차림",
     "weatherMapsUnavailableOnWeb": "Weather Maps Unavailable on Web",
-    "weatherInsights": "Weather Insights",
-    "testRatingBottomSheet": "Test Rating Bottom Sheet",
+    "weatherInsights": "날씨 인사이트",
+    "testRatingBottomSheet": "평점 바텀 시트",
     "livePrecipitationRainviewer": "Live precipitation radar layers are provided by RainViewer.",
     "loadingTempF": "72°F",
-    "language": "Language",
-    "viewLicensesForOpenSourcePackages": "View licenses for open-source packages",
+    "language": "언어",
+    "viewLicensesForOpenSourcePackages": "오픈 소스 패키지의 라이선스 보기",
     "openLink": "Open Link",
     "getHelpOrSendFeedback": "Get help or send feedback",
     "attributionText": "© Mapbox, © OpenStreetMap contributors, © RainViewer.",
     "loading": "Loading...",
     "systemStatus": "System Status",
-    "analyzingConditions": "Analyzing conditions...",
+    "analyzingConditions": "기상 상태 분석 중...",
     "weatherDataProvidedByOM": "Weather data provided by Open-Meteo",
     "couldNotOpenLink": "Could not open link",
     "weatherData": "Weather Data:",
@@ -232,10 +232,10 @@
     "loadingClearWeather": "Clear",
     "radarOpacity": "Radar Opacity",
     "attribution": "Attribution:",
-    "useFahrenheit": "Use Fahrenheit",
+    "useFahrenheit": "화씨 사용",
     "ratingPreferencesReset": "Rating preferences reset",
     "interactiveWeatherRadarDescription": "Interactive weather radar and high-resolution maps are optimized for our mobile experience.",
-    "widgetsRefreshed": "Widgets refreshed",
+    "widgetsRefreshed": "위젯 새로고침",
     "tapToViewAllAlerts": "Tap to view all alerts",
     "description": "Description",
     "instruction": "Instruction",
@@ -254,8 +254,8 @@
     "floodAlert": "Flood Alert",
     "flashFloodWarning": "Flash Flood Warning!",
     "multipleFloodAlerts": "Multiple Flood Alerts",
-    "dewPoint": "Dew Point",
-    "uvIndex": "UV Index",
+    "dewPoint": "이슬점",
+    "uvIndex": "자외선 지수",
     "incompleteLocalisationMessage": "The localization for the language {language} has not been completed.",
     "@incompleteLocalisationMessage": {
         "placeholders": {
