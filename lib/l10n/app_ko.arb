@@ -26,7 +26,7 @@
     "night": "밤",
     "useCurrentLocation": "현재 위치 사용",
     "adviceRain": "가벼운 외투를 챙기고 계속 움직이세요.",
-    "nextDays": "향후 {count} 일",
+    "nextDays": "다음 {count}일",
     "@nextDays": {
         "placeholders": {
             "count": {
@@ -110,7 +110,7 @@
     "baseMapsMapbox": "기본 지도는 Mapbox에서 제공됩니다.",
     "reportBug": "버그 또는 문제 보고",
     "notificationTitle": "알림",
-    "failedToLoadNotifications": "알림 로드 실패: {error}",
+    "failedToLoadNotifications": "알림 불러오기 실패: {error}",
     "@failedToLoadNotifications": {
         "placeholders": {
             "error": {
@@ -139,7 +139,7 @@
     "dataSources": "데이터 출처",
     "bugReport": "버그 보고",
     "resetShownCountAndTimestamps": "표시 횟수 및 타임스탬프 초기화",
-    "reloadWidgetDataWarning": "위젯 데이터 다시 로드 (필요할 때만 사용!!!)",
+    "reloadWidgetDataWarning": "위젯 데이터 다시 불러오기 (필요할 때만 사용!!!)",
     "healthAndSafety": "건강 & 안전",
     "simulateSuccessfulWeatherFetchTrigger": "날씨 정보 가져오기 성공 이벤트 시뮬레이션",
     "preferences": "환경설정",
@@ -153,7 +153,7 @@
     "mapLayers": "지도 레이어:",
     "remindMeLater": "2일 후 다시 알림",
     "debug": "디버그",
-    "getItOnPlayStore": "Play Store에서 다운로드 하기",
+    "getItOnPlayStore": "Play 스토어에서 받기",
     "retry": "다시 시도",
     "widgetRefreshFailed": "위젯 새로고침 실패: {error}",
     "@widgetRefreshFailed": {
@@ -178,7 +178,7 @@
         }
     },
     "sgOpenDataLicence": "싱가포르 오픈 데이터 라이선스 버전 1.0",
-    "failedToLoadInsights": "인사이트 로드에 실패: {error}",
+    "failedToLoadInsights": "인사이트 불러오기 실패: {error}",
     "@failedToLoadInsights": {
         "placeholders": {
             "error": {
@@ -187,7 +187,7 @@
         }
     },
     "todaysTimeline": "오늘의 타임라인",
-    "neaAttribution": "다음 정보가 포함되어 있습니다. 싱가포르 국립환경청(NEA)에서 제공하는 2시간 기상 예보, 24시간 기상 예보, 4일 기상 예보, 싱가포르 전역의 기온, 강수량, 상대 습도, 풍속 및 대기오염물질 기준 지수(PSI), 그리고 싱가포르 국립수자원청인 PUB에서 제공하는 싱가포르 전역의 홍수 알림 정보입니다. 해당 데이터는 {date}에 조회했으며, 다음의 이용 약관에 따라 제공됩니다. ",
+    "neaAttribution": "다음 정보가 포함되어 있습니다. 싱가포르 국립환경청(NEA)에서 제공하는 2시간 기상 예보, 24시간 기상 예보, 4일 기상 예보, 싱가포르 전역의 기온, 강수량, 상대 습도, 풍속 및 대기오염물질 기준 지수(PSI), 그리고 싱가포르 국립수자원청인 PUB에서 제공하는 싱가포르 전역의 홍수 알림 정보입니다. 해당 데이터는 {date}일에 조회했으며, 다음의 이용 약관에 따라 제공됩니다. ",
     "@neaAttribution": {
         "placeholders": {
             "date": {
@@ -299,7 +299,7 @@
         }
     },
     "insightsActivityGeneralDesc": "무난한 날씨이니 상황에 맞게 계획하세요",
-    "insightsHourlyMorningChilly": "쌀쌀한 아침이니 겉옷을 챙기세요",
+    "insightsHourlyMorningChilly": "쌀쌀한 아침, 겉옷을 챙기세요",
     "insightsRecPleasant": "✨ 쾌적한 날씨가 예상됩니다",
     "insightsSummaryCold": "몹시 추운 날씨가 예상되니 따뜻하게 입으세요",
     "insightsTimeNoon": "오후 12",
@@ -307,7 +307,7 @@
     "insightsClothingCold": "따뜻한 재킷이 필수입니다. 편안하게 껴입으세요.",
     "insightsHealthAirQualityDesc": "야외에서 마스크 착용을 고려하고 대기질이 개선될 때까지 격렬한 활동은 자제하세요.",
     "insightsHourlyMorningComfort": "쾌적한 아침 기온",
-    "insightsHourlyAfternoonPleasant": "쾌적한 오후가 예상됨",
+    "insightsHourlyAfternoonPleasant": "쾌적한 오후가 예상됩니다",
     "insightsHealthUVDesc": "2시간 마다 SPF 30+ 선크림을 바르세요. 선글라스와 모자를 쓰세요.",
     "insightsWeekCool": "선선한 날씨가 계속되겠습니다.",
     "insightsClothingCool": "재킷 또는 스웨터가 필요합니다. 긴바지를 권장합니다.",
@@ -318,7 +318,7 @@
     "insightsActivityHikingDesc": "자연에서 걷기 시원하고 편안합니다",
     "insightsHealthColdDesc": "동상에 주의하세요. 옷을 껴입고 신체 말단 부위를 따뜻하게 유지하세요.",
     "insightsBestTimeNoDataDesc": "최적의 시간대를 확인할 수 없음",
-    "insightsHourlyEveningCool": "쌀쌀한 저녁이니 재킷을 챙기세요",
+    "insightsHourlyEveningCool": "쌀쌀한 저녁, 재킷을 챙기세요",
     "insightsSummaryWind": "바람이 많이 부니 모자를 잘 붙잡으세요",
     "insightsActivityBeachTitle": "해변을 즐길 날씨",
     "insightsRecCold": "🧊 날씨가 추워지니 따뜻하게 입으세요",
@@ -361,7 +361,7 @@
     "insightsBestTimeLimited": "제한된 데이터",
     "insightsHourlyAfternoon": "오후",
     "insightsActivityIndoorDesc": "박물관, 카페 방문, 또는 실내 여가 활동",
-    "insightsBestTimeAt": "최적의 시간: {time}",
+    "insightsBestTimeAt": "최적의 시간: {time}시",
     "@insightsBestTimeAt": {
         "placeholders": {
             "time": {
@@ -482,7 +482,7 @@
             }
         }
     },
-    "onboardingAlertsDesc": "실시간 돌발 홍수 경고, 비 예보 경보, 및 위치별 맞춤 알림으로 변화하는 날씨에 미리 대비하세요.",
+    "onboardingAlertsDesc": "실시간 돌발 홍수 경보와 비 예보 알림을 받고, 각 저장 위치별로 알림을 맞춤 설정하여 변화하는 날씨에 미리 대비하세요.",
     "temperatureAndSun": "기온 및 햇빛",
     "severeStormsDesc": "낙뢰, 강한 뇌우성 소나기 및 스콜에 대한 경보",
     "enableAlertsForLocation": "이 위치의 경보 활성화",
