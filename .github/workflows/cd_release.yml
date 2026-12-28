@@ -62,7 +62,7 @@ jobs:
           cache: true
 
       - name: Cache Pub packages
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.pub-cache/hosted
@@ -73,7 +73,7 @@ jobs:
             pub-cache-${{ runner.os }}-
 
       - name: Cache Android build outputs
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             android/.gradle
