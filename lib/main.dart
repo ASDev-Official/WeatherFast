@@ -1,9 +1,10 @@
 import 'dart:ui';
 
 import 'package:dynamic_color/dynamic_color.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -38,8 +39,10 @@ Future<void> main() async {
   GlobalData.windUnit = await PreferencesService.loadWindUnit();
   GlobalData.visibilityUnit = await PreferencesService.loadVisibilityUnit();
   GlobalData.widgetFontScale = await PreferencesService.loadWidgetFontScale();
-  GlobalData.languageCodeNotifier.value = await PreferencesService.loadLanguageCode();
-  GlobalData.performanceModeNotifier.value = await PreferencesService.loadPerformanceMode();
+  GlobalData.languageCodeNotifier.value =
+      await PreferencesService.loadLanguageCode();
+  GlobalData.performanceModeNotifier.value =
+      await PreferencesService.loadPerformanceMode();
   runApp(const WeatherFastApp());
 }
 
@@ -192,12 +195,7 @@ class WeatherFastApp extends StatelessWidget {
           builder: (context, languageCode, _) {
             return MaterialApp(
               debugShowCheckedModeBanner: false,
-              localizationsDelegates: const [
-                AppLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               locale: languageCode != null ? Locale(languageCode) : null,
               theme: _buildTheme(lightScheme),

@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -16,7 +17,8 @@ class CalendarEventDetailsScreen extends StatefulWidget {
   const CalendarEventDetailsScreen({super.key, required this.event});
 
   @override
-  State<CalendarEventDetailsScreen> createState() => _CalendarEventDetailsScreenState();
+  State<CalendarEventDetailsScreen> createState() =>
+      _CalendarEventDetailsScreenState();
 }
 
 class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
@@ -26,6 +28,7 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
 
   bool _isLoading = true;
   String? _errorMessage;
+  bool _missingLocation = false;
 
   String _condition = 'Clear';
   bool _isDaytime = true;
@@ -37,7 +40,8 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
 
   String _meetingType = 'outdoor';
 
-  String get _eventKey => '${widget.event.title.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_${widget.event.startTime.millisecondsSinceEpoch}';
+  String get _eventKey =>
+      '${widget.event.title.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_${widget.event.startTime.millisecondsSinceEpoch}';
 
   // Insights data
   String _insightsSummary = '';
@@ -91,9 +95,11 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
     if (end == null) {
       return startStr;
     }
-    
+
     // Check if end is on the same day
-    if (start.year == end.year && start.month == end.month && start.day == end.day) {
+    if (start.year == end.year &&
+        start.month == end.month &&
+        start.day == end.day) {
       return '$startStr - ${DateFormat('h:mm a').format(end)}';
     } else {
       return '$startStr - ${DateFormat('EEEE, MMMM d • h:mm a').format(end)}';
@@ -105,28 +111,35 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
     if (loc.isEmpty) {
       setState(() {
         _isLoading = false;
-        _errorMessage = 'No location provided for this event.';
+        _missingLocation = true;
       });
       return;
     }
 
     try {
-      final data = await _weatherService.fetchAllWeatherData(loc, forceGlobalOpenMeteo: true);
+      final data = await _weatherService.fetchAllWeatherData(
+        loc,
+        forceGlobalOpenMeteo: true,
+      );
       final weather = data['weather'] ?? {};
       final forecast = data['forecast'] ?? {};
 
       final current = weather['current'] ?? {};
       final locationData = weather['location'] ?? {};
-      final offsetSec = (locationData['utc_offset_seconds'] as num?)?.toInt() ?? 0;
+      final offsetSec =
+          (locationData['utc_offset_seconds'] as num?)?.toInt() ?? 0;
 
       // Find the hourly forecast closest to the event start time in UTC
       final eventTimeUtc = widget.event.startTime.toUtc();
-      final eventLocalTimeAtLocation = widget.event.startTime.toUtc().add(Duration(seconds: offsetSec));
-      
+      final eventLocalTimeAtLocation = widget.event.startTime.toUtc().add(
+        Duration(seconds: offsetSec),
+      );
+
       Map<String, dynamic>? closestHourForecast;
       Duration closestDuration = const Duration(days: 365);
-      
-      final dailyForecasts = (forecast['forecast']?['forecastday'] as List?) ?? [];
+
+      final dailyForecasts =
+          (forecast['forecast']?['forecastday'] as List?) ?? [];
       for (var day in dailyForecasts) {
         final hourlyList = (day['hour'] as List?) ?? [];
         for (var hourData in hourlyList) {
@@ -142,7 +155,7 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
                 parsedTimeLocal.hour,
                 parsedTimeLocal.minute,
               ).subtract(Duration(seconds: offsetSec));
-              
+
               final diff = parsedTimeUtc.difference(eventTimeUtc).abs();
               if (diff < closestDuration) {
                 closestDuration = diff;
@@ -159,11 +172,15 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
       }
 
       // Determine daytime status for the event's local time at the location
-      final isDaytime = eventLocalTimeAtLocation.hour >= 6 && eventLocalTimeAtLocation.hour < 18;
+      final isDaytime =
+          eventLocalTimeAtLocation.hour >= 6 &&
+          eventLocalTimeAtLocation.hour < 18;
 
       // Extract matched day from daily forecasts based on the event's local date at the location
       Map<String, dynamic>? matchedDay;
-      final eventDateStr = DateFormat('yyyy-MM-dd').format(eventLocalTimeAtLocation);
+      final eventDateStr = DateFormat(
+        'yyyy-MM-dd',
+      ).format(eventLocalTimeAtLocation);
       matchedDay = dailyForecasts.firstWhere(
         (d) => d['date']?.toString() == eventDateStr,
         orElse: () => null,
@@ -182,15 +199,18 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
       // Use closest hour forecast if found, otherwise fall back to matched day's daily forecast or current weather
       final String resolvedCondition = closestHourForecast != null
           ? (closestHourForecast['condition']?['text'] ?? 'Clear')
-          : (matchedDay?['day']?['condition']?['text'] ?? current['condition']?['text'] ?? 'Clear');
+          : (matchedDay?['day']?['condition']?['text'] ??
+                current['condition']?['text'] ??
+                'Clear');
 
       final int? resolvedTemp = closestHourForecast != null
           ? (closestHourForecast['temp_c'] as num?)?.round()
           : (matchedDay != null && hiVal != null && loVal != null
-             ? ((hiVal + loVal) / 2).round()
-             : (current['temp_c'] as num?)?.round());
+                ? ((hiVal + loVal) / 2).round()
+                : (current['temp_c'] as num?)?.round());
 
-      final int? resolvedAqi = (current['aqi'] as num?)?.toInt(); // AQI is usually current/general
+      final int? resolvedAqi = (current['aqi'] as num?)
+          ?.toInt(); // AQI is usually current/general
 
       if (!mounted) return;
       setState(() {
@@ -207,21 +227,36 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
 
       // Generate insights using values from the event time
       final country = locationData['country']?.toString() ?? '';
-      
+
       final int resolvedHumidity = closestHourForecast != null
-          ? ((closestHourForecast['humidity'] ?? closestHourForecast['relative_humidity_2m']) as num?)?.toInt() ?? 0
+          ? ((closestHourForecast['humidity'] ??
+                            closestHourForecast['relative_humidity_2m'])
+                        as num?)
+                    ?.toInt() ??
+                0
           : (matchedDay != null
-             ? (matchedDay['day']?['humidity']?['high'] as num?)?.toInt() ?? (current['humidity'] as num?)?.toInt() ?? 0
-             : (current['humidity'] as num?)?.toInt() ?? 0);
+                ? (matchedDay['day']?['humidity']?['high'] as num?)?.toInt() ??
+                      (current['humidity'] as num?)?.toInt() ??
+                      0
+                : (current['humidity'] as num?)?.toInt() ?? 0);
 
       final double resolvedWind = closestHourForecast != null
-          ? ((closestHourForecast['wind_kph'] ?? closestHourForecast['wind_speed_10m']) as num?)?.toDouble() ?? 0.0
+          ? ((closestHourForecast['wind_kph'] ??
+                            closestHourForecast['wind_speed_10m'])
+                        as num?)
+                    ?.toDouble() ??
+                0.0
           : (matchedDay != null
-             ? (matchedDay['day']?['wind']?['high_kph'] as num?)?.toDouble() ?? (current['wind_kph'] as num?)?.toDouble() ?? 0.0
-             : (current['wind_kph'] as num?)?.toDouble() ?? 0.0);
+                ? (matchedDay['day']?['wind']?['high_kph'] as num?)
+                          ?.toDouble() ??
+                      (current['wind_kph'] as num?)?.toDouble() ??
+                      0.0
+                : (current['wind_kph'] as num?)?.toDouble() ?? 0.0);
 
       final double resolvedUv = closestHourForecast != null
-          ? (closestHourForecast['uv'] as num?)?.toDouble() ?? (current['uv'] as num?)?.toDouble() ?? 0.0
+          ? (closestHourForecast['uv'] as num?)?.toDouble() ??
+                (current['uv'] as num?)?.toDouble() ??
+                0.0
           : (current['uv'] as num?)?.toDouble() ?? 0.0;
 
       final insights = _insightsService.generateInsights(
@@ -241,8 +276,10 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
       if (mounted) {
         setState(() {
           _insightsSummary = insights['summary'] as String;
-          _clothingAdvice = (insights['clothingAdvice'] as Map).cast<String, String>();
-          _hourlyInsights = (insights['hourlyInsights'] as List).cast<Map<String, dynamic>>();
+          _clothingAdvice = (insights['clothingAdvice'] as Map)
+              .cast<String, String>();
+          _hourlyInsights = (insights['hourlyInsights'] as List)
+              .cast<Map<String, dynamic>>();
         });
       }
     } catch (e) {
@@ -262,7 +299,8 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
     final brightness = Theme.of(context).brightness;
 
     final cardColor = ElevationOverlay.applySurfaceTint(
-      Theme.of(context).cardTheme.color ?? Theme.of(context).colorScheme.surface,
+      Theme.of(context).cardTheme.color ??
+          Theme.of(context).colorScheme.surface,
       Theme.of(context).cardTheme.surfaceTintColor,
       Theme.of(context).cardTheme.elevation ?? 2.0,
     );
@@ -308,7 +346,11 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
                         const SizedBox(height: 12),
                         Row(
                           children: [
-                            Icon(Icons.schedule_rounded, size: 20, color: colorScheme.primary),
+                            Icon(
+                              Icons.schedule_rounded,
+                              size: 20,
+                              color: colorScheme.primary,
+                            ),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
@@ -322,7 +364,11 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(Icons.location_on_rounded, size: 20, color: colorScheme.primary),
+                            Icon(
+                              Icons.location_on_rounded,
+                              size: 20,
+                              color: colorScheme.primary,
+                            ),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
@@ -332,7 +378,8 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
                             ),
                           ],
                         ),
-                        if (widget.event.description != null && widget.event.description!.isNotEmpty) ...[
+                        if (widget.event.description != null &&
+                            widget.event.description!.isNotEmpty) ...[
                           const SizedBox(height: 12),
                           const Divider(),
                           const SizedBox(height: 8),
@@ -377,12 +424,16 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
                             segments: [
                               ButtonSegment<String>(
                                 value: 'indoor',
-                                label: Text(AppLocalizations.of(context)!.indoor),
+                                label: Text(
+                                  AppLocalizations.of(context)!.indoor,
+                                ),
                                 icon: const Icon(Icons.business_rounded),
                               ),
                               ButtonSegment<String>(
                                 value: 'outdoor',
-                                label: Text(AppLocalizations.of(context)!.outdoor),
+                                label: Text(
+                                  AppLocalizations.of(context)!.outdoor,
+                                ),
                                 icon: const Icon(Icons.forest_rounded),
                               ),
                             ],
@@ -401,7 +452,7 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
                 // Weather section
                 if (_isLoading)
                   _buildLoadingSkeleton()
-                else if (_errorMessage != null)
+                else if (_missingLocation || _errorMessage != null)
                   _buildErrorCard(colorScheme, textTheme)
                 else
                   FadeTransition(
@@ -410,14 +461,17 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          AppLocalizations.of(context)!.weatherForArea(_resolvedAreaName ?? 'Area'),
+                          AppLocalizations.of(context)!.weatherForArea(
+                            _resolvedAreaName ??
+                                AppLocalizations.of(context)!.area,
+                          ),
                           style: textTheme.titleSmall?.copyWith(
                             color: colorScheme.primary,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         const SizedBox(height: 8),
-                        
+
                         // Main area weather summary card
                         Card(
                           elevation: 2.0,
@@ -446,7 +500,12 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
                                     if (_hiC != null && _loC != null) ...[
                                       const SizedBox(height: 4),
                                       Text(
-                                        'H: ${_tempValue(_hiC!)}° • L: ${_tempValue(_loC!)}°',
+                                        AppLocalizations.of(
+                                          context,
+                                        )!.highLowTemp(
+                                          _tempValue(_hiC!).toString(),
+                                          _tempValue(_loC!).toString(),
+                                        ),
                                         style: textTheme.bodyMedium?.copyWith(
                                           color: colorScheme.onSurfaceVariant,
                                         ),
@@ -484,10 +543,15 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
                               children: [
                                 Row(
                                   children: [
-                                    Icon(Icons.tips_and_updates_rounded, color: colorScheme.primary),
+                                    Icon(
+                                      Icons.tips_and_updates_rounded,
+                                      color: colorScheme.primary,
+                                    ),
                                     const SizedBox(width: 8),
                                     Text(
-                                      AppLocalizations.of(context)!.smartRecommendations,
+                                      AppLocalizations.of(
+                                        context,
+                                      )!.smartRecommendations,
                                       style: textTheme.titleMedium?.copyWith(
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -508,14 +572,18 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
                         const SizedBox(height: 16),
 
                         // Clothing & Insights Advice Card
-                        if (_insightsSummary.isNotEmpty || _clothingAdvice.isNotEmpty)
+                        if (_insightsSummary.isNotEmpty ||
+                            _clothingAdvice.isNotEmpty)
                           M3ECardColumn(
                             innerRadius: 12.0,
                             color: cardColor,
                             children: [
                               if (_insightsSummary.isNotEmpty)
                                 ListTile(
-                                  leading: Icon(Icons.lightbulb_outline_rounded, color: colorScheme.primary),
+                                  leading: Icon(
+                                    Icons.lightbulb_outline_rounded,
+                                    color: colorScheme.primary,
+                                  ),
                                   title: Text(
                                     _insightsSummary,
                                     style: textTheme.bodyMedium?.copyWith(
@@ -525,9 +593,15 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
                                 ),
                               if (_clothingAdvice.isNotEmpty)
                                 ListTile(
-                                  leading: Icon(Icons.checkroom_rounded, color: colorScheme.primary),
+                                  leading: Icon(
+                                    Icons.checkroom_rounded,
+                                    color: colorScheme.primary,
+                                  ),
                                   title: Text(
-                                    _clothingAdvice['advice'] ?? 'Wear appropriate layers.',
+                                    _clothingAdvice['advice'] ??
+                                        AppLocalizations.of(
+                                          context,
+                                        )!.wearAppropriateLayers,
                                     style: textTheme.bodyMedium?.copyWith(
                                       height: 1.4,
                                     ),
@@ -554,17 +628,19 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
                               itemCount: _hourlyInsights.length,
                               itemBuilder: (context, index) {
                                 final hour = _hourlyInsights[index];
-                                final tempVal = (hour['temp'] as num?)?.toDouble() ?? 0.0;
+                                final tempVal =
+                                    (hour['temp'] as num?)?.toDouble() ?? 0.0;
                                 final displayTemp = GlobalData.useFahrenheit
                                     ? ((tempVal * 9 / 5) + 32).round()
                                     : tempVal.round();
-                                
+
                                 return Card(
                                   margin: const EdgeInsets.only(right: 8),
                                   child: Padding(
                                     padding: const EdgeInsets.all(12.0),
                                     child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
                                         Text(
                                           hour['time'] ?? '',
@@ -573,9 +649,10 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
                                         const SizedBox(height: 4),
                                         Text(
                                           '$displayTemp°',
-                                          style: textTheme.titleMedium?.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                          ),
+                                          style: textTheme.titleMedium
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.bold,
+                                              ),
                                         ),
                                       ],
                                     ),
@@ -599,13 +676,14 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
   String _getMeetingSuggestions() {
     final tempC = _tempC ?? 20;
     final tempDisplay = _tempValue(tempC);
-    final isRainy = _condition.toLowerCase().contains('rain') ||
-                    _condition.toLowerCase().contains('drizzle') ||
-                    _condition.toLowerCase().contains('shower') ||
-                    _condition.toLowerCase().contains('storm');
-    
+    final isRainy =
+        _condition.toLowerCase().contains('rain') ||
+        _condition.toLowerCase().contains('drizzle') ||
+        _condition.toLowerCase().contains('shower') ||
+        _condition.toLowerCase().contains('storm');
+
     final l10n = AppLocalizations.of(context)!;
-    
+
     if (_meetingType == 'indoor') {
       List<String> commuteSuggestions = [];
       if (isRainy) {
@@ -616,7 +694,7 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
       } else if (tempC < 15) {
         commuteSuggestions.add(l10n.recCommuteCold(tempDisplay));
       }
-      
+
       if (commuteSuggestions.isEmpty) {
         return l10n.recIndoorAllClear;
       } else {
@@ -633,13 +711,15 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
       } else if (tempC < 15) {
         outdoorSuggestions.add(l10n.recOutdoorCold(tempDisplay));
       }
-      
+
       // If wind is available and high
-      final windVal = _hourlyInsights.isNotEmpty ? (_hourlyInsights[0]['wind_kph'] as num?)?.toDouble() : null;
+      final windVal = _hourlyInsights.isNotEmpty
+          ? (_hourlyInsights[0]['wind_kph'] as num?)?.toDouble()
+          : null;
       if (windVal != null && windVal > 25) {
-        outdoorSuggestions.add(l10n.recOutdoorWindy(windVal.toStringAsFixed(0) as int));
+        outdoorSuggestions.add(l10n.recOutdoorWindy(windVal.round()));
       }
-      
+
       if (outdoorSuggestions.isEmpty) {
         return l10n.recOutdoorAllClear;
       } else {
@@ -662,16 +742,22 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
 
   IconData _getConditionIcon() {
     final lower = _condition.toLowerCase();
-    if (lower.contains('rain') || lower.contains('drizzle') || lower.contains('shower')) {
+    if (lower.contains('rain') ||
+        lower.contains('drizzle') ||
+        lower.contains('shower')) {
       return Icons.umbrella_rounded;
     }
-    if (lower.contains('snow') || lower.contains('ice') || lower.contains('sleet')) {
+    if (lower.contains('snow') ||
+        lower.contains('ice') ||
+        lower.contains('sleet')) {
       return Icons.ac_unit_rounded;
     }
     if (lower.contains('thunder') || lower.contains('storm')) {
       return Icons.thunderstorm_rounded;
     }
-    if (lower.contains('cloud') || lower.contains('overcast') || lower.contains('fog')) {
+    if (lower.contains('cloud') ||
+        lower.contains('overcast') ||
+        lower.contains('fog')) {
       return Icons.cloud_rounded;
     }
     if (lower.contains('wind') || lower.contains('breeze')) {
@@ -691,12 +777,7 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          const Card(
-            child: SizedBox(
-              height: 120,
-              width: double.infinity,
-            ),
-          ),
+          const Card(child: SizedBox(height: 120, width: double.infinity)),
         ],
       ),
     );
@@ -712,7 +793,10 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.error_outline_rounded, color: colorScheme.onErrorContainer),
+            Icon(
+              Icons.error_outline_rounded,
+              color: colorScheme.onErrorContainer,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -727,7 +811,9 @@ class _CalendarEventDetailsScreenState extends State<CalendarEventDetailsScreen>
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    _errorMessage ?? '',
+                    _missingLocation
+                        ? AppLocalizations.of(context)!.noLocationForEvent
+                        : (_errorMessage ?? ''),
                     style: textTheme.bodyMedium?.copyWith(
                       color: colorScheme.onErrorContainer,
                     ),

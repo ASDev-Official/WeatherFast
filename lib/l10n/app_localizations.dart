@@ -1921,7 +1921,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Alert when sustained wind speed exceeds {speed}'**
-  String highWindDesc(int speed);
+  String highWindDesc(String speed);
 
   /// No description provided for @rainAlertsTitle.
   ///
@@ -1957,7 +1957,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Alert when temperatures rise above {temp}'**
-  String extremeHeatDesc(int temp);
+  String extremeHeatDesc(String temp);
 
   /// No description provided for @coldSnapTitle.
   ///
@@ -1969,7 +1969,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Alert when temperatures drop below {temp}'**
-  String coldSnapDesc(int temp);
+  String coldSnapDesc(String temp);
 
   /// No description provided for @uvAlertTitle.
   ///
@@ -2078,6 +2078,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enable Weather Alerts'**
   String get enableWeatherAlerts;
+
+  /// No description provided for @noLocationForEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'No location provided for this event.'**
+  String get noLocationForEvent;
+
+  /// No description provided for @wearAppropriateLayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear appropriate layers.'**
+  String get wearAppropriateLayers;
+
+  /// No description provided for @calendarPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar permission denied.'**
+  String get calendarPermissionDenied;
+
+  /// No description provided for @widgetLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget Location'**
+  String get widgetLocation;
+
+  /// No description provided for @beta.
+  ///
+  /// In en, this message translates to:
+  /// **'BETA'**
+  String get beta;
+
+  /// No description provided for @weatherFastNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'WeatherFast Notifications'**
+  String get weatherFastNotifications;
+
+  /// No description provided for @windThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind Threshold'**
+  String get windThreshold;
+
+  /// No description provided for @sensitivityLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitivity Level'**
+  String get sensitivityLevel;
+
+  /// No description provided for @muteWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute Window'**
+  String get muteWindow;
+
+  /// No description provided for @notAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'N/A'**
+  String get notAvailable;
+
+  /// No description provided for @unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get unknown;
+
+  /// No description provided for @openAppToSetLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Open app to set location'**
+  String get openAppToSetLocation;
+
+  /// No description provided for @eventDefaultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get eventDefaultTitle;
+
+  /// No description provided for @channelSevereName.
+  ///
+  /// In en, this message translates to:
+  /// **'Severe Weather & Flood Alerts'**
+  String get channelSevereName;
+
+  /// No description provided for @channelSevereDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'High-priority alerts for flash floods, thunderstorms, and severe conditions'**
+  String get channelSevereDesc;
+
+  /// No description provided for @channelWeatherName.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather Advisories & Rain'**
+  String get channelWeatherName;
+
+  /// No description provided for @channelWeatherDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts for impending rain, high winds, and temperature shifts'**
+  String get channelWeatherDesc;
+
+  /// No description provided for @channelBriefingName.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Weather Briefing'**
+  String get channelBriefingName;
+
+  /// No description provided for @channelBriefingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily morning weather summary notifications'**
+  String get channelBriefingDesc;
+
+  /// No description provided for @channelSevereShortDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'High-priority severe and flood alerts'**
+  String get channelSevereShortDesc;
+
+  /// No description provided for @channelWeatherShortDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather forecast alerts'**
+  String get channelWeatherShortDesc;
+
+  /// No description provided for @severeWeatherAlertSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Severe Weather Alert'**
+  String get severeWeatherAlertSummary;
+
+  /// No description provided for @floodWarningFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Flood Warning'**
+  String get floodWarningFallback;
+
+  /// No description provided for @floodRiskFallbackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy flood risk reported in your area.'**
+  String get floodRiskFallbackBody;
+
+  /// No description provided for @alertSevereStormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'⚡ Severe Storm Alert • {location}'**
+  String alertSevereStormTitle(String location);
+
+  /// No description provided for @alertSevereStormBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{condition} detected in {area}. Take shelter indoors.'**
+  String alertSevereStormBody(String condition, String area);
+
+  /// No description provided for @alertSevereStormGlobalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'⚡ Severe Storm Warning • {location}'**
+  String alertSevereStormGlobalTitle(String location);
+
+  /// No description provided for @alertSevereStormGlobalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{condition} detected for {location}. Stay safe indoors.'**
+  String alertSevereStormGlobalBody(String condition, String location);
+
+  /// No description provided for @rainShowersFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain showers'**
+  String get rainShowersFallback;
+
+  /// No description provided for @alertRainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'🌧️ Rain Alert • {location}'**
+  String alertRainTitle(String location);
+
+  /// No description provided for @alertRainSgBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} expected in {location}. Don\'t forget your umbrella!'**
+  String alertRainSgBody(String reason, String location);
+
+  /// No description provided for @alertRainGlobalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain expected in {location}. Grab an umbrella before you leave!'**
+  String alertRainGlobalBody(String location);
+
+  /// No description provided for @alertHighWindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'💨 High Wind Warning • {location}'**
+  String alertHighWindTitle(String location);
+
+  /// No description provided for @alertHighWindSgBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong winds detected up to {speed}. Secure loose outdoor objects.'**
+  String alertHighWindSgBody(String speed);
+
+  /// No description provided for @alertHighWindGlobalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong winds recorded up to {speed}.'**
+  String alertHighWindGlobalBody(String speed);
+
+  /// No description provided for @alertExtremeHeatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'☀️ Extreme Heat Advisory • {location}'**
+  String alertExtremeHeatTitle(String location);
+
+  /// No description provided for @alertExtremeHeatSgBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature has reached {temp}. Stay hydrated and avoid prolonged sun exposure.'**
+  String alertExtremeHeatSgBody(String temp);
+
+  /// No description provided for @alertExtremeHeatGlobalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature is {temp}. Stay hydrated and seek shade.'**
+  String alertExtremeHeatGlobalBody(String temp);
+
+  /// No description provided for @alertColdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'❄️ Cold Temperature Alert • {location}'**
+  String alertColdTitle(String location);
+
+  /// No description provided for @alertColdSgBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature has dropped to {temp}.'**
+  String alertColdSgBody(String temp);
+
+  /// No description provided for @alertColdGlobalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'❄️ Cold Weather Alert • {location}'**
+  String alertColdGlobalTitle(String location);
+
+  /// No description provided for @alertColdGlobalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature has dropped to {temp}. Bundle up!'**
+  String alertColdGlobalBody(String temp);
+
+  /// No description provided for @alertHighUvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'🕶️ High UV Advisory • {location}'**
+  String alertHighUvTitle(String location);
+
+  /// No description provided for @alertHighUvBody.
+  ///
+  /// In en, this message translates to:
+  /// **'UV Index is currently {uv}. Sun protection is strongly advised.'**
+  String alertHighUvBody(String uv);
+
+  /// No description provided for @alertAqiSgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'😷 Unhealthy Air Quality Alert • {location}'**
+  String alertAqiSgTitle(String location);
+
+  /// No description provided for @alertAqiSgBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Air Quality (PSI) is at {aqi}. Consider reducing strenuous outdoor physical exertion.'**
+  String alertAqiSgBody(int aqi);
+
+  /// No description provided for @alertAqiGlobalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'😷 Air Quality Advisory • {location}'**
+  String alertAqiGlobalTitle(String location);
+
+  /// No description provided for @alertAqiGlobalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Air Quality Index has reached {aqi}. Sensitive individuals should take precautions.'**
+  String alertAqiGlobalBody(int aqi);
+
+  /// No description provided for @alertBriefingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'🌤️ Good Morning! Today in {location}'**
+  String alertBriefingTitle(String location);
+
+  /// No description provided for @alertBriefingHighLow.
+  ///
+  /// In en, this message translates to:
+  /// **'High {high} / Low {low}'**
+  String alertBriefingHighLow(String high, String low);
+
+  /// No description provided for @alertBriefingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{condition}, currently {temp}. {highLow} Have a wonderful day!'**
+  String alertBriefingBody(String condition, String temp, String highLow);
+
+  /// No description provided for @alertTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'🔔 Test Weather Alert • {location}'**
+  String alertTestTitle(String location);
+
+  /// No description provided for @alertTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather notifications are working perfectly for {location}!'**
+  String alertTestBody(String location);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

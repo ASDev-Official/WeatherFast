@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 
+import '../l10n/app_localizations.dart';
 import '../models/location_alert_config.dart';
+import 'l10n_helper.dart';
 import 'preferences_service.dart';
 import 'notification_service.dart';
 import 'global_data.dart';
@@ -24,10 +26,11 @@ class WeatherAlertEngine {
   /// Evaluates all enabled location alert configs and sends notifications
   Future<void> evaluateAlerts() async {
     try {
+      final l10n = await L10nHelper.load();
       // 1. Check current location config
       final currentConfig = await PreferencesService.loadLocationAlertConfig(
         'current_location',
-        defaultName: 'Current Location',
+        defaultName: l10n.currentLocation,
       );
       if (currentConfig.enabled) {
         await _evaluateLocation(currentConfig, isCurrentLocation: true);
@@ -36,7 +39,10 @@ class WeatherAlertEngine {
       // 2. Check all saved locations
       final savedLocations = await PreferencesService.loadSavedLocations();
       for (final loc in savedLocations) {
-        final config = await PreferencesService.loadLocationAlertConfig(loc, defaultName: loc);
+        final config = await PreferencesService.loadLocationAlertConfig(
+          loc,
+          defaultName: loc,
+        );
         if (config.enabled) {
           await _evaluateLocation(config, isCurrentLocation: false);
         }
@@ -93,7 +99,12 @@ class WeatherAlertEngine {
     final isSg = await _detectIfSingapore(lat: lat, lon: lon, query: query);
 
     if (isSg) {
-      await _evaluateSingapore(config, lat: lat ?? 1.3521, lon: lon ?? 103.8198, inQuietHours: inQuietHours);
+      await _evaluateSingapore(
+        config,
+        lat: lat ?? 1.3521,
+        lon: lon ?? 103.8198,
+        inQuietHours: inQuietHours,
+      );
     } else {
       await _evaluateGlobal(config, query: query, inQuietHours: inQuietHours);
     }
@@ -112,7 +123,11 @@ class WeatherAlertEngine {
     }
   }
 
-  Future<bool> _detectIfSingapore({double? lat, double? lon, required String query}) async {
+  Future<bool> _detectIfSingapore({
+    double? lat,
+    double? lon,
+    required String query,
+  }) async {
     final lowerQuery = query.toLowerCase();
     if (lowerQuery.contains('singapore')) return true;
 
@@ -141,6 +156,7 @@ class WeatherAlertEngine {
     required bool inQuietHours,
   }) async {
     final sgService = SingaporeWeatherService();
+    final l10n = await L10nHelper.load();
     final now = DateTime.now();
 
     // 1. PUB Flood Alerts (Severe - bypasses quiet hours)
@@ -149,23 +165,30 @@ class WeatherAlertEngine {
         final floodAlerts = await sgService.fetchFloodAlerts();
         if (floodAlerts.isNotEmpty) {
           final firstAlert = floodAlerts.first;
-          final headline = firstAlert['headline']?.toString() ?? 'Flood Warning';
+          final headline =
+              firstAlert['headline']?.toString() ?? l10n.floodWarningFallback;
           final area = firstAlert['area']?.toString() ?? '';
           final desc = firstAlert['description']?.toString() ?? '';
           final instruction = firstAlert['instruction']?.toString() ?? '';
           final alertKey = '$headline|$area';
 
-          final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'flood');
+          final lastSent = await PreferencesService.loadLastAlertTimestamp(
+            config.locationId,
+            'flood',
+          );
           final lastIds = await PreferencesService.loadLastFloodAlertIds();
 
           final isNewAlert = !lastIds.contains(alertKey);
-          final cooldownExpired = lastSent == null || now.difference(lastSent) > _floodCooldown;
+          final cooldownExpired =
+              lastSent == null || now.difference(lastSent) > _floodCooldown;
 
           if (isNewAlert || cooldownExpired) {
             final title = '⚠️ $headline${area.isNotEmpty ? ' - $area' : ''}';
             final body = desc.isNotEmpty
                 ? '$desc${instruction.isNotEmpty ? '\n$instruction' : ''}'
-                : (instruction.isNotEmpty ? instruction : 'Heavy flood risk reported in your area.');
+                : (instruction.isNotEmpty
+                      ? instruction
+                      : l10n.floodRiskFallbackBody);
 
             await NotificationService().showNotification(
               id: _generateNotificationId(config.locationId, 'flood'),
@@ -174,7 +197,11 @@ class WeatherAlertEngine {
               channelId: NotificationService.channelSevere,
             );
 
-            await PreferencesService.saveLastAlertTimestamp(config.locationId, 'flood', now);
+            await PreferencesService.saveLastAlertTimestamp(
+              config.locationId,
+              'flood',
+              now,
+            );
             await PreferencesService.saveLastFloodAlertIds([alertKey]);
           }
         }
@@ -196,21 +223,32 @@ class WeatherAlertEngine {
       // Check Severe Weather (Thunderstorm / Heavy Storm)
       if (config.severeWeather) {
         final condLower = conditionText.toLowerCase();
-        final isSevere = condLower.contains('thunder') ||
+        final isSevere =
+            condLower.contains('thunder') ||
             condLower.contains('storm') ||
             condLower.contains('heavy rain') ||
             condLower.contains('squall');
 
         if (isSevere) {
-          final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'severe');
+          final lastSent = await PreferencesService.loadLastAlertTimestamp(
+            config.locationId,
+            'severe',
+          );
           if (lastSent == null || now.difference(lastSent) > _severeCooldown) {
             await NotificationService().showNotification(
               id: _generateNotificationId(config.locationId, 'severe'),
-              title: '⚡ Severe Storm Alert • ${config.locationName}',
-              body: '$conditionText detected in ${current['area_name'] ?? config.locationName}. Take shelter indoors.',
+              title: l10n.alertSevereStormTitle(config.locationName),
+              body: l10n.alertSevereStormBody(
+                conditionText,
+                (current['area_name'] ?? config.locationName).toString(),
+              ),
               channelId: NotificationService.channelSevere,
             );
-            await PreferencesService.saveLastAlertTimestamp(config.locationId, 'severe', now);
+            await PreferencesService.saveLastAlertTimestamp(
+              config.locationId,
+              'severe',
+              now,
+            );
           }
         }
       }
@@ -231,86 +269,127 @@ class WeatherAlertEngine {
           for (int i = 0; i < hourly.length && i < 3; i++) {
             final h = hourly[i];
             final hChance = (h['chance_of_rain'] as num?)?.toInt() ?? 0;
-            final hCond = (h['condition']?['text'] ?? '').toString().toLowerCase();
-            if (hChance >= config.rainChanceThreshold || hCond.contains('rain') || hCond.contains('shower')) {
+            final hCond = (h['condition']?['text'] ?? '')
+                .toString()
+                .toLowerCase();
+            if (hChance >= config.rainChanceThreshold ||
+                hCond.contains('rain') ||
+                hCond.contains('shower')) {
               hasImpendingRain = true;
-              rainReason = h['condition']?['text'] ?? 'Rain showers';
+              rainReason = h['condition']?['text'] ?? l10n.rainShowersFallback;
               break;
             }
           }
         }
 
         if (hasImpendingRain) {
-          final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'rain');
+          final lastSent = await PreferencesService.loadLastAlertTimestamp(
+            config.locationId,
+            'rain',
+          );
           if (lastSent == null || now.difference(lastSent) > _rainCooldown) {
             await NotificationService().showNotification(
               id: _generateNotificationId(config.locationId, 'rain'),
-              title: '🌧️ Rain Alert • ${config.locationName}',
-              body: '$rainReason expected in ${config.locationName}. Don\'t forget your umbrella!',
+              title: l10n.alertRainTitle(config.locationName),
+              body: l10n.alertRainSgBody(rainReason, config.locationName),
               channelId: NotificationService.channelWeather,
             );
-            await PreferencesService.saveLastAlertTimestamp(config.locationId, 'rain', now);
+            await PreferencesService.saveLastAlertTimestamp(
+              config.locationId,
+              'rain',
+              now,
+            );
           }
         }
       }
 
       // Check High Wind
       if (config.highWind && windKph >= config.windSpeedThreshold) {
-        final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'wind');
+        final lastSent = await PreferencesService.loadLastAlertTimestamp(
+          config.locationId,
+          'wind',
+        );
         if (lastSent == null || now.difference(lastSent) > _windCooldown) {
           await NotificationService().showNotification(
             id: _generateNotificationId(config.locationId, 'wind'),
-            title: '💨 High Wind Warning • ${config.locationName}',
-            body: 'Strong winds detected up to ${windKph.round()} km/h. Secure loose outdoor objects.',
+            title: l10n.alertHighWindTitle(config.locationName),
+            body: l10n.alertHighWindSgBody(
+              '${windKph.round()} ${l10n.unitKmh}',
+            ),
             channelId: NotificationService.channelWeather,
           );
-          await PreferencesService.saveLastAlertTimestamp(config.locationId, 'wind', now);
+          await PreferencesService.saveLastAlertTimestamp(
+            config.locationId,
+            'wind',
+            now,
+          );
         }
       }
 
       // Check Temperature Extremes
       if (config.extremeHeat && tempC >= config.heatThresholdC) {
-        final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'heat');
+        final lastSent = await PreferencesService.loadLastAlertTimestamp(
+          config.locationId,
+          'heat',
+        );
         if (lastSent == null || now.difference(lastSent) > _tempCooldown) {
           await NotificationService().showNotification(
             id: _generateNotificationId(config.locationId, 'heat'),
-            title: '☀️ Extreme Heat Advisory • ${config.locationName}',
-            body: 'Temperature has reached ${tempC.round()}°C. Stay hydrated and avoid prolonged sun exposure.',
+            title: l10n.alertExtremeHeatTitle(config.locationName),
+            body: l10n.alertExtremeHeatSgBody('${tempC.round()}°C'),
             channelId: NotificationService.channelWeather,
           );
-          await PreferencesService.saveLastAlertTimestamp(config.locationId, 'heat', now);
+          await PreferencesService.saveLastAlertTimestamp(
+            config.locationId,
+            'heat',
+            now,
+          );
         }
       }
 
       if (config.coldSnap && tempC <= config.coldThresholdC && tempC > 0) {
-        final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'cold');
+        final lastSent = await PreferencesService.loadLastAlertTimestamp(
+          config.locationId,
+          'cold',
+        );
         if (lastSent == null || now.difference(lastSent) > _tempCooldown) {
           await NotificationService().showNotification(
             id: _generateNotificationId(config.locationId, 'cold'),
-            title: '❄️ Cold Temperature Alert • ${config.locationName}',
-            body: 'Temperature has dropped to ${tempC.round()}°C.',
+            title: l10n.alertColdTitle(config.locationName),
+            body: l10n.alertColdSgBody('${tempC.round()}°C'),
             channelId: NotificationService.channelWeather,
           );
-          await PreferencesService.saveLastAlertTimestamp(config.locationId, 'cold', now);
+          await PreferencesService.saveLastAlertTimestamp(
+            config.locationId,
+            'cold',
+            now,
+          );
         }
       }
 
       // Check Air Quality (PSI)
       if (config.aqiAlert && aqi >= config.aqiThreshold) {
-        final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'aqi');
+        final lastSent = await PreferencesService.loadLastAlertTimestamp(
+          config.locationId,
+          'aqi',
+        );
         if (lastSent == null || now.difference(lastSent) > _aqiCooldown) {
           await NotificationService().showNotification(
             id: _generateNotificationId(config.locationId, 'aqi'),
-            title: '😷 Unhealthy Air Quality Alert • ${config.locationName}',
-            body: 'Air Quality (PSI) is at $aqi. Consider reducing strenuous outdoor physical exertion.',
+            title: l10n.alertAqiSgTitle(config.locationName),
+            body: l10n.alertAqiSgBody(aqi),
             channelId: NotificationService.channelWeather,
           );
-          await PreferencesService.saveLastAlertTimestamp(config.locationId, 'aqi', now);
+          await PreferencesService.saveLastAlertTimestamp(
+            config.locationId,
+            'aqi',
+            now,
+          );
         }
       }
 
       // Check Daily Briefing
-      await _checkDailyBriefing(config, sgData, now);
+      await _checkDailyBriefing(config, sgData, now, l10n);
     } catch (e) {
       debugPrint('Singapore weather alert check failed: $e');
     }
@@ -325,6 +404,7 @@ class WeatherAlertEngine {
     required bool inQuietHours,
   }) async {
     final weatherService = WeatherService();
+    final l10n = await L10nHelper.load();
     final now = DateTime.now();
 
     try {
@@ -342,22 +422,33 @@ class WeatherAlertEngine {
       // Check Severe Weather
       if (config.severeWeather) {
         final condLower = conditionText.toLowerCase();
-        final isSevere = condLower.contains('thunder') ||
+        final isSevere =
+            condLower.contains('thunder') ||
             condLower.contains('storm') ||
             condLower.contains('squall') ||
             condLower.contains('blizzard') ||
             condLower.contains('tornado');
 
         if (isSevere) {
-          final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'severe');
+          final lastSent = await PreferencesService.loadLastAlertTimestamp(
+            config.locationId,
+            'severe',
+          );
           if (lastSent == null || now.difference(lastSent) > _severeCooldown) {
             await NotificationService().showNotification(
               id: _generateNotificationId(config.locationId, 'severe'),
-              title: '⚡ Severe Storm Warning • ${config.locationName}',
-              body: '$conditionText detected for ${config.locationName}. Stay safe indoors.',
+              title: l10n.alertSevereStormGlobalTitle(config.locationName),
+              body: l10n.alertSevereStormGlobalBody(
+                conditionText,
+                config.locationName,
+              ),
               channelId: NotificationService.channelSevere,
             );
-            await PreferencesService.saveLastAlertTimestamp(config.locationId, 'severe', now);
+            await PreferencesService.saveLastAlertTimestamp(
+              config.locationId,
+              'severe',
+              now,
+            );
           }
         }
       }
@@ -369,17 +460,22 @@ class WeatherAlertEngine {
       if (config.rainAlerts) {
         bool hasImpendingRain = false;
         final condLower = conditionText.toLowerCase();
-        if (condLower.contains('rain') || condLower.contains('shower') || condLower.contains('drizzle')) {
+        if (condLower.contains('rain') ||
+            condLower.contains('shower') ||
+            condLower.contains('drizzle')) {
           hasImpendingRain = true;
         } else {
           // Check upcoming hourly forecast
-          final forecastDays = (forecast['forecast']?['forecastday'] as List?) ?? [];
+          final forecastDays =
+              (forecast['forecast']?['forecastday'] as List?) ?? [];
           if (forecastDays.isNotEmpty) {
             final hours = (forecastDays.first['hour'] as List?) ?? [];
             for (final h in hours) {
               final timeStr = h['time']?.toString() ?? '';
               final hTime = DateTime.tryParse(timeStr);
-              if (hTime != null && hTime.isAfter(now) && hTime.isBefore(now.add(const Duration(hours: 3)))) {
+              if (hTime != null &&
+                  hTime.isAfter(now) &&
+                  hTime.isBefore(now.add(const Duration(hours: 3)))) {
                 final chance = (h['chance_of_rain'] as num?)?.toInt() ?? 0;
                 if (chance >= config.rainChanceThreshold) {
                   hasImpendingRain = true;
@@ -391,91 +487,135 @@ class WeatherAlertEngine {
         }
 
         if (hasImpendingRain) {
-          final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'rain');
+          final lastSent = await PreferencesService.loadLastAlertTimestamp(
+            config.locationId,
+            'rain',
+          );
           if (lastSent == null || now.difference(lastSent) > _rainCooldown) {
             await NotificationService().showNotification(
               id: _generateNotificationId(config.locationId, 'rain'),
-              title: '🌧️ Rain Alert • ${config.locationName}',
-              body: 'Rain expected in ${config.locationName}. Grab an umbrella before you leave!',
+              title: l10n.alertRainTitle(config.locationName),
+              body: l10n.alertRainGlobalBody(config.locationName),
               channelId: NotificationService.channelWeather,
             );
-            await PreferencesService.saveLastAlertTimestamp(config.locationId, 'rain', now);
+            await PreferencesService.saveLastAlertTimestamp(
+              config.locationId,
+              'rain',
+              now,
+            );
           }
         }
       }
 
       // Check Wind Alerts
       if (config.highWind && windKph >= config.windSpeedThreshold) {
-        final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'wind');
+        final lastSent = await PreferencesService.loadLastAlertTimestamp(
+          config.locationId,
+          'wind',
+        );
         if (lastSent == null || now.difference(lastSent) > _windCooldown) {
           await NotificationService().showNotification(
             id: _generateNotificationId(config.locationId, 'wind'),
-            title: '💨 High Wind Warning • ${config.locationName}',
-            body: 'Strong winds recorded up to ${windKph.round()} km/h.',
+            title: l10n.alertHighWindTitle(config.locationName),
+            body: l10n.alertHighWindGlobalBody(
+              '${windKph.round()} ${l10n.unitKmh}',
+            ),
             channelId: NotificationService.channelWeather,
           );
-          await PreferencesService.saveLastAlertTimestamp(config.locationId, 'wind', now);
+          await PreferencesService.saveLastAlertTimestamp(
+            config.locationId,
+            'wind',
+            now,
+          );
         }
       }
 
       // Check Heat Alert
       if (config.extremeHeat && tempC >= config.heatThresholdC) {
-        final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'heat');
+        final lastSent = await PreferencesService.loadLastAlertTimestamp(
+          config.locationId,
+          'heat',
+        );
         if (lastSent == null || now.difference(lastSent) > _tempCooldown) {
           await NotificationService().showNotification(
             id: _generateNotificationId(config.locationId, 'heat'),
-            title: '☀️ Extreme Heat Advisory • ${config.locationName}',
-            body: 'Temperature is ${tempC.round()}°C. Stay hydrated and seek shade.',
+            title: l10n.alertExtremeHeatTitle(config.locationName),
+            body: l10n.alertExtremeHeatGlobalBody('${tempC.round()}°C'),
             channelId: NotificationService.channelWeather,
           );
-          await PreferencesService.saveLastAlertTimestamp(config.locationId, 'heat', now);
+          await PreferencesService.saveLastAlertTimestamp(
+            config.locationId,
+            'heat',
+            now,
+          );
         }
       }
 
       // Check Cold Snap
       if (config.coldSnap && tempC <= config.coldThresholdC) {
-        final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'cold');
+        final lastSent = await PreferencesService.loadLastAlertTimestamp(
+          config.locationId,
+          'cold',
+        );
         if (lastSent == null || now.difference(lastSent) > _tempCooldown) {
           await NotificationService().showNotification(
             id: _generateNotificationId(config.locationId, 'cold'),
-            title: '❄️ Cold Weather Alert • ${config.locationName}',
-            body: 'Temperature has dropped to ${tempC.round()}°C. Bundle up!',
+            title: l10n.alertColdGlobalTitle(config.locationName),
+            body: l10n.alertColdGlobalBody('${tempC.round()}°C'),
             channelId: NotificationService.channelWeather,
           );
-          await PreferencesService.saveLastAlertTimestamp(config.locationId, 'cold', now);
+          await PreferencesService.saveLastAlertTimestamp(
+            config.locationId,
+            'cold',
+            now,
+          );
         }
       }
 
       // Check UV Alert
       if (config.uvAlert && uv >= config.uvThreshold) {
-        final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'uv');
+        final lastSent = await PreferencesService.loadLastAlertTimestamp(
+          config.locationId,
+          'uv',
+        );
         if (lastSent == null || now.difference(lastSent) > _tempCooldown) {
           await NotificationService().showNotification(
             id: _generateNotificationId(config.locationId, 'uv'),
-            title: '🕶️ High UV Advisory • ${config.locationName}',
-            body: 'UV Index is currently ${uv.toStringAsFixed(1)}. Sun protection is strongly advised.',
+            title: l10n.alertHighUvTitle(config.locationName),
+            body: l10n.alertHighUvBody(uv.toStringAsFixed(1)),
             channelId: NotificationService.channelWeather,
           );
-          await PreferencesService.saveLastAlertTimestamp(config.locationId, 'uv', now);
+          await PreferencesService.saveLastAlertTimestamp(
+            config.locationId,
+            'uv',
+            now,
+          );
         }
       }
 
       // Check AQI
       if (config.aqiAlert && aqi >= config.aqiThreshold) {
-        final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'aqi');
+        final lastSent = await PreferencesService.loadLastAlertTimestamp(
+          config.locationId,
+          'aqi',
+        );
         if (lastSent == null || now.difference(lastSent) > _aqiCooldown) {
           await NotificationService().showNotification(
             id: _generateNotificationId(config.locationId, 'aqi'),
-            title: '😷 Air Quality Advisory • ${config.locationName}',
-            body: 'Air Quality Index has reached $aqi. Sensitive individuals should take precautions.',
+            title: l10n.alertAqiGlobalTitle(config.locationName),
+            body: l10n.alertAqiGlobalBody(aqi),
             channelId: NotificationService.channelWeather,
           );
-          await PreferencesService.saveLastAlertTimestamp(config.locationId, 'aqi', now);
+          await PreferencesService.saveLastAlertTimestamp(
+            config.locationId,
+            'aqi',
+            now,
+          );
         }
       }
 
       // Check Daily Briefing
-      await _checkDailyBriefing(config, weather, now);
+      await _checkDailyBriefing(config, weather, now, l10n);
     } catch (e) {
       debugPrint('Global weather alert check failed: $e');
     }
@@ -488,27 +628,36 @@ class WeatherAlertEngine {
     LocationAlertConfig config,
     Map<String, dynamic> weatherData,
     DateTime now,
+    AppLocalizations l10n,
   ) async {
     if (!config.dailyBriefing) return;
 
     // Check if the current time matches the scheduled time within a 45 min window
-    final scheduledMinutes = config.dailyBriefingHour * 60 + config.dailyBriefingMinute;
+    final scheduledMinutes =
+        config.dailyBriefingHour * 60 + config.dailyBriefingMinute;
     final currentMinutes = now.hour * 60 + now.minute;
     final diff = currentMinutes - scheduledMinutes;
 
     if (diff >= 0 && diff < 45) {
-      final lastSent = await PreferencesService.loadLastAlertTimestamp(config.locationId, 'briefing');
-      final alreadySentToday = lastSent != null &&
+      final lastSent = await PreferencesService.loadLastAlertTimestamp(
+        config.locationId,
+        'briefing',
+      );
+      final alreadySentToday =
+          lastSent != null &&
           lastSent.year == now.year &&
           lastSent.month == now.month &&
           lastSent.day == now.day;
 
       if (!alreadySentToday) {
         final current = weatherData['current'] as Map<String, dynamic>? ?? {};
-        final condition = current['condition']?['text'] ?? 'Fair';
+        final condition = (current['condition']?['text'] ?? l10n.clear)
+            .toString();
         final useFahrenheit = GlobalData.useFahrenheit;
 
-        final num? tempVal = useFahrenheit ? current['temp_f'] : current['temp_c'];
+        final num? tempVal = useFahrenheit
+            ? current['temp_f']
+            : current['temp_c'];
         final num? highVal = useFahrenheit
             ? weatherData['widget_today_high_f']
             : weatherData['widget_today_high_c'];
@@ -519,11 +668,11 @@ class WeatherAlertEngine {
         final unit = useFahrenheit ? '°F' : '°C';
         final tempStr = tempVal != null ? '${tempVal.round()}$unit' : '';
         final highLowStr = (highVal != null && lowVal != null)
-            ? 'High ${highVal.round()}$unit / Low ${lowVal.round()}$unit'
+            ? '${l10n.alertBriefingHighLow('${highVal.round()}$unit', '${lowVal.round()}$unit')}.'
             : '';
 
-        final title = '🌤️ Good Morning! Today in ${config.locationName}';
-        final body = '$condition, currently $tempStr. $highLowStr. Have a wonderful day!';
+        final title = l10n.alertBriefingTitle(config.locationName);
+        final body = l10n.alertBriefingBody(condition, tempStr, highLowStr);
 
         await NotificationService().showNotification(
           id: _generateNotificationId(config.locationId, 'briefing'),
@@ -532,18 +681,23 @@ class WeatherAlertEngine {
           channelId: NotificationService.channelBriefing,
         );
 
-        await PreferencesService.saveLastAlertTimestamp(config.locationId, 'briefing', now);
+        await PreferencesService.saveLastAlertTimestamp(
+          config.locationId,
+          'briefing',
+          now,
+        );
       }
     }
   }
 
   /// Sends a sample notification immediately for testing
   Future<void> sendTestAlert(LocationAlertConfig config) async {
+    final l10n = await L10nHelper.load();
     await NotificationService().initialize();
     await NotificationService().showNotification(
       id: 9999,
-      title: '🔔 Test Weather Alert • ${config.locationName}',
-      body: 'Weather notifications are working perfectly for ${config.locationName}!',
+      title: l10n.alertTestTitle(config.locationName),
+      body: l10n.alertTestBody(config.locationName),
       channelId: NotificationService.channelWeather,
     );
   }

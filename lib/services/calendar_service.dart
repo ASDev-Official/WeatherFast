@@ -1,4 +1,5 @@
 import 'package:device_calendar_plus/device_calendar_plus.dart';
+import 'l10n_helper.dart';
 import 'preferences_service.dart';
 
 class CalendarEventItem {
@@ -29,7 +30,7 @@ class CalendarService {
   static Future<List<Calendar>> getCalendars() async {
     final hasPermissions = await requestPermissions();
     if (!hasPermissions) return [];
-    
+
     try {
       return await _deviceCalendar.listCalendars();
     } catch (_) {
@@ -49,7 +50,14 @@ class CalendarService {
 
     final now = DateTime.now();
     final startDate = DateTime(now.year, now.month, now.day);
-    final endDate = DateTime(now.year, now.month, now.day, 23, 59, 59).add(const Duration(days: 1));
+    final endDate = DateTime(
+      now.year,
+      now.month,
+      now.day,
+      23,
+      59,
+      59,
+    ).add(const Duration(days: 1));
 
     List<CalendarEventItem> events = [];
 
@@ -60,15 +68,20 @@ class CalendarService {
         calendarIds: enabledIds,
       );
 
+      final l10n = await L10nHelper.load();
       for (var event in calendarEvents) {
         if (event.location != null && event.location!.trim().isNotEmpty) {
-          events.add(CalendarEventItem(
-            title: event.title.isNotEmpty ? event.title : 'Event',
-            location: event.location!,
-            startTime: event.startDate,
-            endTime: event.endDate,
-            description: event.description,
-          ));
+          events.add(
+            CalendarEventItem(
+              title: event.title.isNotEmpty
+                  ? event.title
+                  : l10n.eventDefaultTitle,
+              location: event.location!,
+              startTime: event.startDate,
+              endTime: event.endDate,
+              description: event.description,
+            ),
+          );
         }
       }
     } catch (_) {

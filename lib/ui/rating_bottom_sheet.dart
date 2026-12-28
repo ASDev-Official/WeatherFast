@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../services/rating_service.dart';
 import 'animated_award_star.dart';

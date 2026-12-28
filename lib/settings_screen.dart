@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:weatherfast/help_screen.dart';
@@ -63,7 +64,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Widget Location'),
+          title: Text(AppLocalizations.of(context)!.widgetLocation),
           content: SizedBox(
             width: double.maxFinite,
             child: ListView.builder(
@@ -72,9 +73,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
               itemBuilder: (context, index) {
                 final loc = options[index];
                 return ListTile(
-                  title: Text(loc == 'Current Location' ? (AppLocalizations.of(context)?.currentLocation ?? loc) : loc),
+                  title: Text(
+                    loc == 'Current Location'
+                        ? (AppLocalizations.of(context)?.currentLocation ?? loc)
+                        : loc,
+                  ),
                   trailing: _widgetLocation == loc
-                      ? Icon(Icons.check_rounded, color: Theme.of(context).colorScheme.primary)
+                      ? Icon(
+                          Icons.check_rounded,
+                          color: Theme.of(context).colorScheme.primary,
+                        )
                       : null,
                   onTap: () => Navigator.pop(context, loc),
                 );
@@ -94,7 +102,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
-
   Future<void> _forceRefreshWidgets() async {
     if (_isRefreshingWidgets) {
       return;
@@ -110,17 +117,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
         return;
       }
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.widgetsRefreshed)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.widgetsRefreshed)),
+      );
     } catch (error) {
       if (!mounted) {
         return;
       }
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.widgetRefreshFailed(error.toString()))));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.widgetRefreshFailed(error.toString()),
+          ),
+        ),
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -134,6 +145,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     'system': 'System Default',
     'en': 'English',
     'ar': 'العربية',
+    'cs': 'Čeština',
     'da': 'Dansk',
     'de': 'Deutsch',
     'es': 'Español',
@@ -150,6 +162,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     'pt': 'Português',
     'ru': 'Русский',
     'sv': 'Svenska',
+    'ta': 'தமிழ்',
     'th': 'ไทย',
     'tl': 'Tagalog',
     'vi': 'Tiếng Việt',
@@ -163,7 +176,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<Map<String, double>> _fetchWeblateStats() async {
     try {
-      final response = await http.get(Uri.parse('https://hosted.weblate.org/api/components/asdev-weatherfast/app/statistics/'));
+      final response = await http.get(
+        Uri.parse(
+          'https://hosted.weblate.org/api/components/asdev-weatherfast/app/statistics/',
+        ),
+      );
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         final results = data['results'] as List;
@@ -184,7 +201,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _selectLanguage() async {
     final currentLang = GlobalData.languageCodeNotifier.value ?? 'system';
     final statsFuture = _fetchWeblateStats();
-    
+
     final selected = await showDialog<String>(
       context: context,
       builder: (context) {
@@ -195,7 +212,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             future: statsFuture,
             builder: (context, snapshot) {
               final stats = snapshot.data ?? {};
-              
+
               Widget buildSubtitle(double? percent) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return Padding(
@@ -205,17 +222,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         Expanded(
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(2),
-                            child: const LinearProgressIndicator(
-                              minHeight: 4,
-                            ),
+                            child: const LinearProgressIndicator(minHeight: 4),
                           ),
                         ),
                         const SizedBox(width: 8),
                         Text(
                           '--%',
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.6),
+                              ),
                         ),
                       ],
                     ),
@@ -231,16 +249,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             child: LinearProgressIndicator(
                               value: percent / 100,
                               minHeight: 4,
-                              color: percent == 100 ? Colors.green : Theme.of(context).colorScheme.primary,
+                              color: percent == 100
+                                  ? Colors.green
+                                  : Theme.of(context).colorScheme.primary,
                             ),
                           ),
                         ),
                         const SizedBox(width: 8),
                         Text(
                           '${percent.toInt()}%',
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.6),
+                              ),
                         ),
                       ],
                     ),
@@ -263,9 +286,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         const SizedBox(width: 8),
                         Text(
                           '0%',
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.6),
+                              ),
                         ),
                       ],
                     ),
@@ -273,7 +299,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 }
               }
 
-              final systemLangCode = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+              final systemLangCode = WidgetsBinding
+                  .instance
+                  .platformDispatcher
+                  .locale
+                  .languageCode;
               final systemPercent = stats[systemLangCode];
 
               return SizedBox(
@@ -284,7 +314,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ListTile(
                       title: Text(AppLocalizations.of(context)!.systemDefault),
                       subtitle: buildSubtitle(systemPercent),
-                      trailing: currentLang == 'system' ? Icon(Icons.check_rounded, color: Theme.of(context).colorScheme.primary) : null,
+                      trailing: currentLang == 'system'
+                          ? Icon(
+                              Icons.check_rounded,
+                              color: Theme.of(context).colorScheme.primary,
+                            )
+                          : null,
                       onTap: () => Navigator.pop(context, 'system'),
                     ),
                     ...AppLocalizations.supportedLocales.map((locale) {
@@ -295,7 +330,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       return ListTile(
                         title: Text(name),
                         subtitle: buildSubtitle(percent),
-                        trailing: currentLang == code ? Icon(Icons.check_rounded, color: Theme.of(context).colorScheme.primary) : null,
+                        trailing: currentLang == code
+                            ? Icon(
+                                Icons.check_rounded,
+                                color: Theme.of(context).colorScheme.primary,
+                              )
+                            : null,
                         onTap: () => Navigator.pop(context, code),
                       );
                     }),
@@ -316,7 +356,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
       final stats = await statsFuture;
       final percent = stats[selected];
-      
+
       if (percent != null && percent < 75 && mounted) {
         final languageName = _languageNames[selected] ?? selected;
         showDialog(
@@ -324,17 +364,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
           builder: (context) {
             return AlertDialog(
               title: Text(AppLocalizations.of(context)!.language),
-              content: Text(AppLocalizations.of(context)!.incompleteLocalisationMessage(languageName)),
+              content: Text(
+                AppLocalizations.of(
+                  context,
+                )!.incompleteLocalisationMessage(languageName),
+              ),
               actions: [
                 M3EFilledButton.tonal(
                   onPressed: () {
                     Navigator.pop(context);
                     launchUrl(
-                      Uri.parse('https://hosted.weblate.org/engage/asdev-weatherfast/'),
+                      Uri.parse(
+                        'https://hosted.weblate.org/engage/asdev-weatherfast/',
+                      ),
                       mode: LaunchMode.externalApplication,
                     );
                   },
-                  child: Text(AppLocalizations.of(context)!.helpLocalizeWeatherFast),
+                  child: Text(
+                    AppLocalizations.of(context)!.helpLocalizeWeatherFast,
+                  ),
                 ),
                 M3EFilledButton(
                   onPressed: () => Navigator.pop(context),
@@ -361,7 +409,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          SliverAppBar.large(title: Text(AppLocalizations.of(context)!.settings), pinned: true),
+          SliverAppBar.large(
+            title: Text(AppLocalizations.of(context)!.settings),
+            pinned: true,
+          ),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.all(16.0),
@@ -381,148 +432,141 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     innerRadius: 12.0,
                     color: cardColor,
                     children: [
-                        ListTile(
-                          leading: Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: colorScheme.tertiaryContainer,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Icon(
-                              Icons.thermostat_rounded,
-                              color: colorScheme.onTertiaryContainer,
-                            ),
+                      ListTile(
+                        leading: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: colorScheme.tertiaryContainer,
+                            borderRadius: BorderRadius.circular(8),
                           ),
-                          title: Text(AppLocalizations.of(context)!.units),
-                          subtitle: Text(AppLocalizations.of(context)!.temperatureWindVisibility),
-                          trailing: const Icon(Icons.chevron_right_rounded),
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const UnitsScreen(),
-                              ),
-                            );
-                          },
+                          child: Icon(
+                            Icons.thermostat_rounded,
+                            color: colorScheme.onTertiaryContainer,
+                          ),
                         ),
-
-                        ListTile(
-                          leading: Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: colorScheme.tertiaryContainer,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Icon(
-                              Icons.notifications_active_rounded,
-                              color: colorScheme.onTertiaryContainer,
-                            ),
-                          ),
-                          title: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  AppLocalizations.of(context)!.weatherAlerts,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 6,
-                                  vertical: 2,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: colorScheme.tertiaryContainer,
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: Text(
-                                  'BETA',
-                                  style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.bold,
-                                    color: colorScheme.onTertiaryContainer,
-                                    letterSpacing: 0.5,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          subtitle: Text(AppLocalizations.of(context)!.weatherAlertsSubtitle),
-                          trailing: const Icon(Icons.chevron_right_rounded),
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const WeatherAlertsScreen(),
-                              ),
-                            );
-                          },
+                        title: Text(AppLocalizations.of(context)!.units),
+                        subtitle: Text(
+                          AppLocalizations.of(
+                            context,
+                          )!.temperatureWindVisibility,
                         ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const UnitsScreen(),
+                            ),
+                          );
+                        },
+                      ),
 
-                        SwitchListTile(
-                          secondary: Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: colorScheme.tertiaryContainer,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Icon(
-                              Icons.speed_rounded,
-                              color: colorScheme.onTertiaryContainer,
-                            ),
+                      ListTile(
+                        leading: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: colorScheme.tertiaryContainer,
+                            borderRadius: BorderRadius.circular(8),
                           ),
-                          title: Text(AppLocalizations.of(context)!.performanceMode),
-                          subtitle: Text(AppLocalizations.of(context)!.disableExtraVisualEffects),
-                          value: _performanceMode,
-                          onChanged: _togglePerformanceMode,
-                        ),
-
-                        ListTile(
-                          leading: Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: colorScheme.tertiaryContainer,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Icon(
-                              Icons.widgets_rounded,
-                              color: colorScheme.onTertiaryContainer,
-                            ),
+                          child: Icon(
+                            Icons.notifications_active_rounded,
+                            color: colorScheme.onTertiaryContainer,
                           ),
-                          title: const Text('Widget Location'),
-                          subtitle: Text(_widgetLocation == 'Current Location' ? (AppLocalizations.of(context)?.currentLocation ?? 'Current Location') : _widgetLocation),
-                          trailing: const Icon(Icons.chevron_right_rounded),
-                          onTap: _selectWidgetLocation,
                         ),
-
-                        if (!kIsWeb)
-                          ListTile(
-                            leading: Container(
-                              padding: const EdgeInsets.all(8),
+                        title: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                AppLocalizations.of(context)!.weatherAlerts,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
                               decoration: BoxDecoration(
                                 color: colorScheme.tertiaryContainer,
-                                borderRadius: BorderRadius.circular(8),
+                                borderRadius: BorderRadius.circular(6),
                               ),
-                              child: Icon(
-                                Icons.calendar_month_rounded,
-                                color: colorScheme.onTertiaryContainer,
+                              child: Text(
+                                AppLocalizations.of(context)!.beta,
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                  color: colorScheme.onTertiaryContainer,
+                                  letterSpacing: 0.5,
+                                ),
                               ),
                             ),
-                            title: Text(AppLocalizations.of(context)!.weatherChoreographer),
-                            subtitle: Text(AppLocalizations.of(context)!.weatherChoreographerSubtitle),
-                            trailing: const Icon(Icons.chevron_right_rounded),
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const CalendarSettingsScreen(),
-                                ),
-                              );
-                            },
-                          ),
+                          ],
+                        ),
+                        subtitle: Text(
+                          AppLocalizations.of(context)!.weatherAlertsSubtitle,
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const WeatherAlertsScreen(),
+                            ),
+                          );
+                        },
+                      ),
 
+                      SwitchListTile(
+                        secondary: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: colorScheme.tertiaryContainer,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Icon(
+                            Icons.speed_rounded,
+                            color: colorScheme.onTertiaryContainer,
+                          ),
+                        ),
+                        title: Text(
+                          AppLocalizations.of(context)!.performanceMode,
+                        ),
+                        subtitle: Text(
+                          AppLocalizations.of(
+                            context,
+                          )!.disableExtraVisualEffects,
+                        ),
+                        value: _performanceMode,
+                        onChanged: _togglePerformanceMode,
+                      ),
+
+                      ListTile(
+                        leading: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: colorScheme.tertiaryContainer,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Icon(
+                            Icons.widgets_rounded,
+                            color: colorScheme.onTertiaryContainer,
+                          ),
+                        ),
+                        title: Text(
+                          AppLocalizations.of(context)!.widgetLocation,
+                        ),
+                        subtitle: Text(
+                          _widgetLocation == 'Current Location'
+                              ? AppLocalizations.of(context)!.currentLocation
+                              : _widgetLocation,
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: _selectWidgetLocation,
+                      ),
+
+                      if (!kIsWeb)
                         ListTile(
                           leading: Container(
                             padding: const EdgeInsets.all(8),
@@ -531,15 +575,51 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Icon(
-                              Icons.language_rounded,
+                              Icons.calendar_month_rounded,
                               color: colorScheme.onTertiaryContainer,
                             ),
                           ),
-                          title: Text(AppLocalizations.of(context)!.language),
-                          subtitle: Text(_getLanguageName(GlobalData.languageCodeNotifier.value, context)),
+                          title: Text(
+                            AppLocalizations.of(context)!.weatherChoreographer,
+                          ),
+                          subtitle: Text(
+                            AppLocalizations.of(
+                              context,
+                            )!.weatherChoreographerSubtitle,
+                          ),
                           trailing: const Icon(Icons.chevron_right_rounded),
-                          onTap: _selectLanguage,
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const CalendarSettingsScreen(),
+                              ),
+                            );
+                          },
                         ),
+
+                      ListTile(
+                        leading: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: colorScheme.tertiaryContainer,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Icon(
+                            Icons.language_rounded,
+                            color: colorScheme.onTertiaryContainer,
+                          ),
+                        ),
+                        title: Text(AppLocalizations.of(context)!.language),
+                        subtitle: Text(
+                          _getLanguageName(
+                            GlobalData.languageCodeNotifier.value,
+                            context,
+                          ),
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: _selectLanguage,
+                      ),
                     ],
                   ),
                   const SizedBox(height: 24),
@@ -557,45 +637,52 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     innerRadius: 12.0,
                     color: cardColor,
                     children: [
-                        ListTile(
-                          leading: Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: colorScheme.primaryContainer,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Icon(
-                              Icons.info_outline_rounded,
-                              color: colorScheme.onPrimaryContainer,
-                            ),
+                      ListTile(
+                        leading: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: colorScheme.primaryContainer,
+                            borderRadius: BorderRadius.circular(8),
                           ),
-                          title: Text(AppLocalizations.of(context)!.openSourceLicenses),
-                          subtitle: FutureBuilder<PackageInfo>(
-                            future: PackageInfo.fromPlatform(),
-                            builder: (context, snapshot) {
-                              return Text(
-                                "${AppLocalizations.of(context)!.viewLicensesForOpenSourcePackages}"
-                                "${snapshot.hasData ? AppLocalizations.of(context)!.usedInWeatherFastVersion(snapshot.data!.version) : ''}.",
-                              );
-                            },
+                          child: Icon(
+                            Icons.info_outline_rounded,
+                            color: colorScheme.onPrimaryContainer,
                           ),
-                          trailing: const Icon(Icons.chevron_right_rounded),
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => Theme(
-                                  data: Theme.of(context),
-                                  child: LicensePage(
-                                    applicationName: 'WeatherFast',
-                                    applicationLegalese: 'Copyright © Aadish Samir',
-                                    applicationIcon: Icon(Icons.cloud_outlined, size: 64, color: colorScheme.primary),
-                                  ),
-                                ),
-                              ),
+                        ),
+                        title: Text(
+                          AppLocalizations.of(context)!.openSourceLicenses,
+                        ),
+                        subtitle: FutureBuilder<PackageInfo>(
+                          future: PackageInfo.fromPlatform(),
+                          builder: (context, snapshot) {
+                            return Text(
+                              "${AppLocalizations.of(context)!.viewLicensesForOpenSourcePackages}"
+                              "${snapshot.hasData ? AppLocalizations.of(context)!.usedInWeatherFastVersion(snapshot.data!.version) : ''}.",
                             );
                           },
                         ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => Theme(
+                                data: Theme.of(context),
+                                child: LicensePage(
+                                  applicationName: 'WeatherFast',
+                                  applicationLegalese:
+                                      'Copyright © Aadish Samir',
+                                  applicationIcon: Icon(
+                                    Icons.cloud_outlined,
+                                    size: 64,
+                                    color: colorScheme.primary,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
                     ],
                   ),
                   const SizedBox(height: 12),
@@ -615,81 +702,38 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       color: cardColor,
                       children: [
                         ListTile(
-                        leading: Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: colorScheme.errorContainer,
-                            borderRadius: BorderRadius.circular(8),
+                          leading: Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: colorScheme.errorContainer,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Icon(
+                              Icons.sync_rounded,
+                              color: colorScheme.onErrorContainer,
+                            ),
                           ),
-                          child: Icon(
-                            Icons.sync_rounded,
-                            color: colorScheme.onErrorContainer,
+                          title: Text(
+                            AppLocalizations.of(context)!.forceRefreshWidgets,
                           ),
-                        ),
-                        title: Text(AppLocalizations.of(context)!.forceRefreshWidgets),
-                        subtitle: Text(
-                          AppLocalizations.of(context)!.reloadWidgetDataWarning,
-                        ),
-                        trailing: _isRefreshingWidgets
-                            ? const SizedBox(
-                                height: 20,
-                                width: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : const Icon(Icons.chevron_right_rounded),
-                        onTap: _isRefreshingWidgets
-                            ? null
-                            : _forceRefreshWidgets,
-                        ),
-                        ListTile(
-                        leading: Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: colorScheme.errorContainer,
-                            borderRadius: BorderRadius.circular(8),
+                          subtitle: Text(
+                            AppLocalizations.of(
+                              context,
+                            )!.reloadWidgetDataWarning,
                           ),
-                          child: Icon(
-                            Icons.star_rate_rounded,
-                            color: colorScheme.onErrorContainer,
-                          ),
+                          trailing: _isRefreshingWidgets
+                              ? const SizedBox(
+                                  height: 20,
+                                  width: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : const Icon(Icons.chevron_right_rounded),
+                          onTap: _isRefreshingWidgets
+                              ? null
+                              : _forceRefreshWidgets,
                         ),
-                        title: Text(AppLocalizations.of(context)!.testRatingBottomSheet),
-                        subtitle: Text(AppLocalizations.of(context)!.simulateSuccessfulWeatherFetchTrigger),
-                        trailing: const Icon(Icons.chevron_right_rounded),
-                        onTap: () async {
-                          await RatingService.debugFastForwardTime();
-                          if (context.mounted) {
-                            RatingService.checkAndShowRating(context);
-                          }
-                        },
-                        ),
-                        ListTile(
-                        leading: Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: colorScheme.errorContainer,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Icon(
-                            Icons.restore_rounded,
-                            color: colorScheme.onErrorContainer,
-                          ),
-                        ),
-                        title: Text(AppLocalizations.of(context)!.resetRatingPreferences),
-                        subtitle: Text(AppLocalizations.of(context)!.resetShownCountAndTimestamps),
-                        trailing: const Icon(Icons.chevron_right_rounded),
-                        onTap: () async {
-                          await RatingService.resetRatingPreferences();
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text(AppLocalizations.of(context)!.ratingPreferencesReset)),
-                            );
-                          }
-                        },
-                      ),
-                      if (!kIsWeb)
                         ListTile(
                           leading: Container(
                             padding: const EdgeInsets.all(8),
@@ -698,24 +742,105 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Icon(
-                              Icons.calendar_today_rounded,
+                              Icons.star_rate_rounded,
                               color: colorScheme.onErrorContainer,
                             ),
                           ),
-                          title: Text(AppLocalizations.of(context)!.resetCalendarPromo),
-                          subtitle: Text(AppLocalizations.of(context)!.resetCalendarPromoSubtitle),
+                          title: Text(
+                            AppLocalizations.of(context)!.testRatingBottomSheet,
+                          ),
+                          subtitle: Text(
+                            AppLocalizations.of(
+                              context,
+                            )!.simulateSuccessfulWeatherFetchTrigger,
+                          ),
                           trailing: const Icon(Icons.chevron_right_rounded),
                           onTap: () async {
-                            await PreferencesService.saveCalendarPromoShown(false);
+                            await RatingService.debugFastForwardTime();
+                            if (context.mounted) {
+                              RatingService.checkAndShowRating(context);
+                            }
+                          },
+                        ),
+                        ListTile(
+                          leading: Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: colorScheme.errorContainer,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Icon(
+                              Icons.restore_rounded,
+                              color: colorScheme.onErrorContainer,
+                            ),
+                          ),
+                          title: Text(
+                            AppLocalizations.of(
+                              context,
+                            )!.resetRatingPreferences,
+                          ),
+                          subtitle: Text(
+                            AppLocalizations.of(
+                              context,
+                            )!.resetShownCountAndTimestamps,
+                          ),
+                          trailing: const Icon(Icons.chevron_right_rounded),
+                          onTap: () async {
+                            await RatingService.resetRatingPreferences();
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(AppLocalizations.of(context)!.calendarPromoReset)),
+                                SnackBar(
+                                  content: Text(
+                                    AppLocalizations.of(
+                                      context,
+                                    )!.ratingPreferencesReset,
+                                  ),
+                                ),
                               );
                             }
                           },
                         ),
-                    ],
-                  ),
+                        if (!kIsWeb)
+                          ListTile(
+                            leading: Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: colorScheme.errorContainer,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Icon(
+                                Icons.calendar_today_rounded,
+                                color: colorScheme.onErrorContainer,
+                              ),
+                            ),
+                            title: Text(
+                              AppLocalizations.of(context)!.resetCalendarPromo,
+                            ),
+                            subtitle: Text(
+                              AppLocalizations.of(
+                                context,
+                              )!.resetCalendarPromoSubtitle,
+                            ),
+                            trailing: const Icon(Icons.chevron_right_rounded),
+                            onTap: () async {
+                              await PreferencesService.saveCalendarPromoShown(
+                                false,
+                              );
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      AppLocalizations.of(
+                                        context,
+                                      )!.calendarPromoReset,
+                                    ),
+                                  ),
+                                );
+                              }
+                            },
+                          ),
+                      ],
+                    ),
                     const SizedBox(height: 24),
                   ],
 
@@ -732,55 +857,65 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     innerRadius: 12.0,
                     color: cardColor,
                     children: [
-                        ListTile(
-                          leading: Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: colorScheme.secondaryContainer,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Icon(
-                              Icons.monitor_heart_outlined,
-                              color: colorScheme.onSecondaryContainer,
-                            ),
+                      ListTile(
+                        leading: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: colorScheme.secondaryContainer,
+                            borderRadius: BorderRadius.circular(8),
                           ),
-                          title: Text(AppLocalizations.of(context)!.systemStatus),
-                          subtitle: Text(AppLocalizations.of(context)!.checkOperationalStatusOfServices),
-                          trailing: const Icon(Icons.chevron_right_rounded),
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const WebViewScreen(url: 'https://status.weatherfast.aadish.dev'),
-                              ),
-                            );
-                          },
+                          child: Icon(
+                            Icons.monitor_heart_outlined,
+                            color: colorScheme.onSecondaryContainer,
+                          ),
                         ),
+                        title: Text(AppLocalizations.of(context)!.systemStatus),
+                        subtitle: Text(
+                          AppLocalizations.of(
+                            context,
+                          )!.checkOperationalStatusOfServices,
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const WebViewScreen(
+                                url: 'https://status.weatherfast.aadish.dev',
+                              ),
+                            ),
+                          );
+                        },
+                      ),
 
-                        ListTile(
-                          leading: Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: colorScheme.secondaryContainer,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Icon(
-                              Icons.help_outline_rounded,
-                              color: colorScheme.onSecondaryContainer,
-                            ),
+                      ListTile(
+                        leading: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: colorScheme.secondaryContainer,
+                            borderRadius: BorderRadius.circular(8),
                           ),
-                          title: Text(AppLocalizations.of(context)!.helpAndFeedback),
-                          subtitle: Text(AppLocalizations.of(context)!.getHelpOrSendFeedback),
-                          trailing: const Icon(Icons.chevron_right_rounded),
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const HelpScreen(),
-                              ),
-                            );
-                          },
+                          child: Icon(
+                            Icons.help_outline_rounded,
+                            color: colorScheme.onSecondaryContainer,
+                          ),
                         ),
+                        title: Text(
+                          AppLocalizations.of(context)!.helpAndFeedback,
+                        ),
+                        subtitle: Text(
+                          AppLocalizations.of(context)!.getHelpOrSendFeedback,
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const HelpScreen(),
+                            ),
+                          );
+                        },
+                      ),
                     ],
                   ),
                   const SizedBox(height: 40),
@@ -813,7 +948,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               return const SizedBox.shrink();
                             }
                             return Text(
-                              AppLocalizations.of(context)!.versionBuildNumber(snapshot.data!.version, snapshot.data!.buildNumber),
+                              AppLocalizations.of(context)!.versionBuildNumber(
+                                snapshot.data!.version,
+                                snapshot.data!.buildNumber,
+                              ),
                               style: Theme.of(context).textTheme.bodySmall
                                   ?.copyWith(
                                     color: colorScheme.onSurface.withValues(

@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'dart:ui';
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../services/global_data.dart';
 

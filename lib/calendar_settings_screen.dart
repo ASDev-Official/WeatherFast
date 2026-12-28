@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'services/preferences_service.dart';
@@ -27,7 +28,7 @@ class _CalendarSettingsScreenState extends State<CalendarSettingsScreen> {
   Future<void> _loadSettings() async {
     _isEnabled = await PreferencesService.loadCalendarEnabled();
     _enabledCalendarIds = await PreferencesService.loadEnabledCalendarIds();
-    
+
     if (_isEnabled) {
       await _fetchCalendars();
     } else {
@@ -41,9 +42,9 @@ class _CalendarSettingsScreenState extends State<CalendarSettingsScreen> {
     setState(() {
       _isLoading = true;
     });
-    
+
     final calendars = await CalendarService.getCalendars();
-    
+
     setState(() {
       _calendars = calendars;
       _isLoading = false;
@@ -56,7 +57,11 @@ class _CalendarSettingsScreenState extends State<CalendarSettingsScreen> {
       if (!hasPermissions) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Calendar permission denied.')),
+            SnackBar(
+              content: Text(
+                AppLocalizations.of(context)!.calendarPermissionDenied,
+              ),
+            ),
           );
         }
         return;
@@ -67,7 +72,7 @@ class _CalendarSettingsScreenState extends State<CalendarSettingsScreen> {
     setState(() {
       _isEnabled = value;
     });
-    
+
     if (value) {
       await _fetchCalendars();
     }
@@ -90,7 +95,8 @@ class _CalendarSettingsScreenState extends State<CalendarSettingsScreen> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final cardColor = ElevationOverlay.applySurfaceTint(
-      Theme.of(context).cardTheme.color ?? Theme.of(context).colorScheme.surface,
+      Theme.of(context).cardTheme.color ??
+          Theme.of(context).colorScheme.surface,
       Theme.of(context).cardTheme.surfaceTintColor,
       Theme.of(context).cardTheme.elevation ?? 2.0,
     );
@@ -113,7 +119,10 @@ class _CalendarSettingsScreenState extends State<CalendarSettingsScreen> {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.calendar_month_rounded, color: colorScheme.onSecondaryContainer),
+                    Icon(
+                      Icons.calendar_month_rounded,
+                      color: colorScheme.onSecondaryContainer,
+                    ),
                     const SizedBox(width: 8),
                     Text(
                       AppLocalizations.of(context)!.calendarSettingsSubtitle,
@@ -141,7 +150,9 @@ class _CalendarSettingsScreenState extends State<CalendarSettingsScreen> {
             children: [
               SwitchListTile(
                 title: Text(AppLocalizations.of(context)!.enableChoreographer),
-                subtitle: Text(AppLocalizations.of(context)!.showWeatherForCalendarEvents),
+                subtitle: Text(
+                  AppLocalizations.of(context)!.showWeatherForCalendarEvents,
+                ),
                 value: _isEnabled,
                 onChanged: _toggleEnabled,
               ),
@@ -171,11 +182,14 @@ class _CalendarSettingsScreenState extends State<CalendarSettingsScreen> {
                 children: _calendars.map((calendar) {
                   final hasValidId = calendar.id.isNotEmpty;
                   return SwitchListTile(
-                    title: Text(calendar.name.isNotEmpty
-                        ? calendar.name
-                        : AppLocalizations.of(context)!.unnamedCalendar),
+                    title: Text(
+                      calendar.name.isNotEmpty
+                          ? calendar.name
+                          : AppLocalizations.of(context)!.unnamedCalendar,
+                    ),
                     subtitle: Text(calendar.accountName ?? ''),
-                    value: hasValidId && _enabledCalendarIds.contains(calendar.id),
+                    value:
+                        hasValidId && _enabledCalendarIds.contains(calendar.id),
                     onChanged: hasValidId
                         ? (value) => _toggleCalendar(calendar.id, value)
                         : null,

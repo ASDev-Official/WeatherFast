@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
-import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:weatherfast/time_utils.dart';
 
@@ -22,10 +21,14 @@ void main() {
       expect(localTime.timeZoneOffset.inHours, equals(-6));
     });
 
-    test('Date formatting with EEE, MMM d produces short day and fits expected pattern', () {
-      final sample = DateTime(2026, 11, 21, 15, 59);
-      final formatted = '${DateFormat('EEE, MMM d').format(sample)} • ${DateFormat('h:mm a').format(sample)}';
-      expect(formatted, equals('Sat, Nov 21 • 3:59 PM'));
-    });
+    test(
+      'Date formatting with EEE, MMM d produces short day and fits expected pattern',
+      () {
+        final sample = DateTime(2026, 11, 21, 15, 59);
+        final formatted =
+            '${DateFormat('EEE, MMM d').format(sample)} • ${DateFormat('h:mm a').format(sample)}';
+        expect(formatted, equals('Sat, Nov 21 • 3:59 PM'));
+      },
+    );
   });
 }

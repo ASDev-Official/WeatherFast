@@ -497,7 +497,7 @@
   "@highWindDesc": {
     "placeholders": {
       "speed": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
@@ -510,7 +510,7 @@
   "@extremeHeatDesc": {
     "placeholders": {
       "temp": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
@@ -519,7 +519,7 @@
   "@coldSnapDesc": {
     "placeholders": {
       "temp": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
@@ -547,5 +547,272 @@
   "onboardingAlertsFeature2": "Timely rain alerts before you step outside",
   "onboardingAlertsFeature3": "Separate, custom alert settings for every location",
   "onboardingAlertsPrivacy": "Weather and flood data are evaluated securely on your device.",
-  "enableWeatherAlerts": "Enable Weather Alerts"
+  "enableWeatherAlerts": "Enable Weather Alerts",
+  "noLocationForEvent": "No location provided for this event.",
+  "wearAppropriateLayers": "Wear appropriate layers.",
+  "calendarPermissionDenied": "Calendar permission denied.",
+  "widgetLocation": "Widget Location",
+  "beta": "BETA",
+  "weatherFastNotifications": "WeatherFast Notifications",
+  "windThreshold": "Wind Threshold",
+  "sensitivityLevel": "Sensitivity Level",
+  "muteWindow": "Mute Window",
+  "notAvailable": "N/A",
+  "unknown": "Unknown",
+  "openAppToSetLocation": "Open app to set location",
+  "eventDefaultTitle": "Event",
+  "channelSevereName": "Severe Weather & Flood Alerts",
+  "channelSevereDesc": "High-priority alerts for flash floods, thunderstorms, and severe conditions",
+  "channelWeatherName": "Weather Advisories & Rain",
+  "channelWeatherDesc": "Alerts for impending rain, high winds, and temperature shifts",
+  "channelBriefingName": "Daily Weather Briefing",
+  "channelBriefingDesc": "Daily morning weather summary notifications",
+  "channelSevereShortDesc": "High-priority severe and flood alerts",
+  "channelWeatherShortDesc": "Weather forecast alerts",
+  "severeWeatherAlertSummary": "Severe Weather Alert",
+  "floodWarningFallback": "Flood Warning",
+  "floodRiskFallbackBody": "Heavy flood risk reported in your area.",
+  "alertSevereStormTitle": "⚡ Severe Storm Alert • {location}",
+  "@alertSevereStormTitle": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "alertSevereStormBody": "{condition} detected in {area}. Take shelter indoors.",
+  "@alertSevereStormBody": {
+    "placeholders": {
+      "condition": {
+        "type": "String"
+      },
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "alertSevereStormGlobalTitle": "⚡ Severe Storm Warning • {location}",
+  "@alertSevereStormGlobalTitle": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "alertSevereStormGlobalBody": "{condition} detected for {location}. Stay safe indoors.",
+  "@alertSevereStormGlobalBody": {
+    "placeholders": {
+      "condition": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "rainShowersFallback": "Rain showers",
+  "alertRainTitle": "🌧️ Rain Alert • {location}",
+  "@alertRainTitle": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "alertRainSgBody": "{reason} expected in {location}. Don't forget your umbrella!",
+  "@alertRainSgBody": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "alertRainGlobalBody": "Rain expected in {location}. Grab an umbrella before you leave!",
+  "@alertRainGlobalBody": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "alertHighWindTitle": "💨 High Wind Warning • {location}",
+  "@alertHighWindTitle": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "alertHighWindSgBody": "Strong winds detected up to {speed}. Secure loose outdoor objects.",
+  "@alertHighWindSgBody": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "alertHighWindGlobalBody": "Strong winds recorded up to {speed}.",
+  "@alertHighWindGlobalBody": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "alertExtremeHeatTitle": "☀️ Extreme Heat Advisory • {location}",
+  "@alertExtremeHeatTitle": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "alertExtremeHeatSgBody": "Temperature has reached {temp}. Stay hydrated and avoid prolonged sun exposure.",
+  "@alertExtremeHeatSgBody": {
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "alertExtremeHeatGlobalBody": "Temperature is {temp}. Stay hydrated and seek shade.",
+  "@alertExtremeHeatGlobalBody": {
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "alertColdTitle": "❄️ Cold Temperature Alert • {location}",
+  "@alertColdTitle": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "alertColdSgBody": "Temperature has dropped to {temp}.",
+  "@alertColdSgBody": {
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "alertColdGlobalTitle": "❄️ Cold Weather Alert • {location}",
+  "@alertColdGlobalTitle": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "alertColdGlobalBody": "Temperature has dropped to {temp}. Bundle up!",
+  "@alertColdGlobalBody": {
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "alertHighUvTitle": "🕶️ High UV Advisory • {location}",
+  "@alertHighUvTitle": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "alertHighUvBody": "UV Index is currently {uv}. Sun protection is strongly advised.",
+  "@alertHighUvBody": {
+    "placeholders": {
+      "uv": {
+        "type": "String"
+      }
+    }
+  },
+  "alertAqiSgTitle": "😷 Unhealthy Air Quality Alert • {location}",
+  "@alertAqiSgTitle": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "alertAqiSgBody": "Air Quality (PSI) is at {aqi}. Consider reducing strenuous outdoor physical exertion.",
+  "@alertAqiSgBody": {
+    "placeholders": {
+      "aqi": {
+        "type": "int"
+      }
+    }
+  },
+  "alertAqiGlobalTitle": "😷 Air Quality Advisory • {location}",
+  "@alertAqiGlobalTitle": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "alertAqiGlobalBody": "Air Quality Index has reached {aqi}. Sensitive individuals should take precautions.",
+  "@alertAqiGlobalBody": {
+    "placeholders": {
+      "aqi": {
+        "type": "int"
+      }
+    }
+  },
+  "alertBriefingTitle": "🌤️ Good Morning! Today in {location}",
+  "@alertBriefingTitle": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "alertBriefingHighLow": "High {high} / Low {low}",
+  "@alertBriefingHighLow": {
+    "placeholders": {
+      "high": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      }
+    }
+  },
+  "alertBriefingBody": "{condition}, currently {temp}. {highLow} Have a wonderful day!",
+  "@alertBriefingBody": {
+    "placeholders": {
+      "condition": {
+        "type": "String"
+      },
+      "temp": {
+        "type": "String"
+      },
+      "highLow": {
+        "type": "String"
+      }
+    }
+  },
+  "alertTestTitle": "🔔 Test Weather Alert • {location}",
+  "@alertTestTitle": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "alertTestBody": "Weather notifications are working perfectly for {location}!",
+  "@alertTestBody": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  }
 }

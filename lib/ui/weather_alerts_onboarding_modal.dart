@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../services/notification_service.dart';
@@ -65,7 +66,7 @@ class WeatherAlertsOnboardingModal extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'WeatherFast Notifications',
+                      l10n.weatherFastNotifications,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),
@@ -198,9 +199,9 @@ class WeatherAlertsOnboardingModal extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w500,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
           ),
         ),
       ],

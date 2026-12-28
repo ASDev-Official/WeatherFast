@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:geolocator/geolocator.dart';
 
 import 'global_data.dart';
+import 'l10n_helper.dart';
 import 'unit_converter.dart';
 import 'preferences_service.dart';
 import 'weather_cache_service.dart';
@@ -84,7 +85,9 @@ class WidgetRefreshService {
       return;
     }
 
-    await HomeWidget.registerInteractivityCallback(homeWidgetBackgroundCallback);
+    await HomeWidget.registerInteractivityCallback(
+      homeWidgetBackgroundCallback,
+    );
 
     await Workmanager().initialize(
       widgetRefreshCallbackDispatcher,
@@ -114,27 +117,34 @@ class WidgetRefreshService {
 
     final locationName = (weatherData['location']?['name'] ?? '').toString();
     final country = (weatherData['location']?['country'] ?? '').toString();
-    final isSgWidget = country.toLowerCase().contains('singapore') || locationName.toLowerCase().contains('singapore');
+    final isSgWidget =
+        country.toLowerCase().contains('singapore') ||
+        locationName.toLowerCase().contains('singapore');
     await HomeWidget.saveWidgetData<bool>('wf_is_singapore', isSgWidget);
 
     final lat = weatherData['location']?['lat'];
     final lon = weatherData['location']?['lon'];
     if (locationQuery != null && locationQuery.isNotEmpty) {
-      await HomeWidget.saveWidgetData<String>(_kLastLocationQuery, locationQuery);
+      await HomeWidget.saveWidgetData<String>(
+        _kLastLocationQuery,
+        locationQuery,
+      );
     } else if (lat != null && lon != null) {
       await HomeWidget.saveWidgetData<String>(_kLastLocationQuery, '$lat,$lon');
     }
 
+    final l10n = await L10nHelper.load();
     final condition =
-        (weatherData['current']?['condition']?['text'] ?? 'Unknown').toString();
+        (weatherData['current']?['condition']?['text'] ?? l10n.unknown)
+            .toString();
     final source = (weatherData['source'] ?? 'open-meteo').toString();
 
     final num? tempValue = useFahrenheit
         ? (weatherData['current']?['temp_f'] as num?)
         : (weatherData['current']?['temp_c'] as num?);
     // ... rest of data extraction ...
-    
-    // We can save source if we want widgets to show it, but for now we just 
+
+    // We can save source if we want widgets to show it, but for now we just
     // ensure the data fetched is correct.
     await HomeWidget.saveWidgetData<String>('wf_source', source);
     final num? feelsLikeValue = useFahrenheit
@@ -172,14 +182,17 @@ class WidgetRefreshService {
         continue;
       }
 
-
       final timeRaw = item['time']?.toString() ?? '';
       final parsedTime = DateTime.tryParse(timeRaw);
       final source = item['source']?.toString() ?? 'nea';
       final conditionText = item['condition']?['text']?.toString() ?? '';
 
-      if (lastHourlySource != null && lastHourlySource != source && hourlySourceTransition == null) {
-        hourlySourceTransition = source == 'open-meteo' ? 'Data from Open-Meteo' : 'Data from NEA';
+      if (lastHourlySource != null &&
+          lastHourlySource != source &&
+          hourlySourceTransition == null) {
+        hourlySourceTransition = source == 'open-meteo'
+            ? l10n.dataFromOpenMeteo
+            : l10n.dataFromNea;
       }
       lastHourlySource = source;
 
@@ -187,19 +200,23 @@ class WidgetRefreshService {
 
       if (isNeaItem) {
         neaCount++;
-        final startTime = parsedTime ?? DateTime.tryParse(timeRaw) ?? DateTime.now();
+        final startTime =
+            parsedTime ?? DateTime.tryParse(timeRaw) ?? DateTime.now();
         final endTime = item['end'] != null
             ? DateTime.tryParse(item['end'].toString())
             : startTime.add(const Duration(hours: 1));
-        
+
         if (endTime != null) {
           final startLocal = startTime.toLocal();
           final endLocal = endTime.toLocal();
-          final is24Hour = WidgetsBinding.instance.platformDispatcher.alwaysUse24HourFormat;
+          final is24Hour =
+              WidgetsBinding.instance.platformDispatcher.alwaysUse24HourFormat;
           final label = _formatSgRangeLabel(startLocal, endLocal, is24Hour);
-          
+
           hourlyLabels.add(label);
-          hourlyTemps.add(''); // Only one information, so we clear the temp space
+          hourlyTemps.add(
+            '',
+          ); // Only one information, so we clear the temp space
           hourlyIcons.add(
             item['glyph']?.toString() ?? _glyphForCondition(conditionText),
           );
@@ -207,7 +224,8 @@ class WidgetRefreshService {
         }
       } else if (parsedTime != null) {
         // Standard Hourly
-        final is24Hour = WidgetsBinding.instance.platformDispatcher.alwaysUse24HourFormat;
+        final is24Hour =
+            WidgetsBinding.instance.platformDispatcher.alwaysUse24HourFormat;
         final hourLabel = _formatHourLabel(parsedTime, is24Hour);
         final num? hourTempValue = useFahrenheit
             ? item['temp_f'] as num?
@@ -218,8 +236,7 @@ class WidgetRefreshService {
         hourlyLabels.add(hourLabel);
         hourlyTemps.add(hourTemp);
         hourlyIcons.add(
-          item['glyph']?.toString() ??
-              _glyphForCondition(conditionText),
+          item['glyph']?.toString() ?? _glyphForCondition(conditionText),
         );
         hourlyConditions.add(conditionText);
       } else {
@@ -247,8 +264,12 @@ class WidgetRefreshService {
       final dayName = parsed == null ? '--' : _weekdayLabel(parsed.weekday);
       final source = item['source']?.toString() ?? 'nea';
 
-      if (lastDailySource != null && lastDailySource != source && dailySourceTransition == null) {
-        dailySourceTransition = source == 'open-meteo' ? 'Data from Open-Meteo' : 'Data from NEA';
+      if (lastDailySource != null &&
+          lastDailySource != source &&
+          dailySourceTransition == null) {
+        dailySourceTransition = source == 'open-meteo'
+            ? l10n.dataFromOpenMeteo
+            : l10n.dataFromNea;
       }
       lastDailySource = source;
 
@@ -302,10 +323,14 @@ class WidgetRefreshService {
       _kHumidity,
       humidity == null ? '--' : '$humidity%',
     );
-    final windConverted = windKph != null ? UnitConverter.convertWind(windKph) : null;
+    final windConverted = windKph != null
+        ? UnitConverter.convertWind(windKph)
+        : null;
     await HomeWidget.saveWidgetData<String>(
       _kWind,
-      windConverted == null ? '--' : '${windConverted.round()} ${GlobalData.windUnit}',
+      windConverted == null
+          ? '--'
+          : '${windConverted.round()} ${GlobalData.windUnit}',
     );
     await HomeWidget.saveWidgetData<String>(_kAqi, aqi == null ? '--' : '$aqi');
 
@@ -434,10 +459,11 @@ class WidgetRefreshService {
       GlobalData.useFahrenheit = useFahrenheit;
       GlobalData.windUnit = await PreferencesService.loadWindUnit();
       GlobalData.visibilityUnit = await PreferencesService.loadVisibilityUnit();
-      GlobalData.widgetFontScale = await PreferencesService.loadWidgetFontScale();
+      GlobalData.widgetFontScale =
+          await PreferencesService.loadWidgetFontScale();
 
       final widgetLocation = await PreferencesService.loadWidgetLocation();
-      
+
       String? locationToFetch;
       if (widgetLocation == 'Current Location') {
         // Step 1: Fast non-blocking location lookup from OS cache
@@ -466,19 +492,26 @@ class WidgetRefreshService {
           locationToFetch = await PreferencesService.loadLastLocationQuery();
         }
         if (locationToFetch == null || locationToFetch.isEmpty) {
-          locationToFetch = await HomeWidget.getWidgetData<String>(_kLastLocationQuery);
+          locationToFetch = await HomeWidget.getWidgetData<String>(
+            _kLastLocationQuery,
+          );
         }
         if (locationToFetch == null || locationToFetch.isEmpty) {
-          locationToFetch = await HomeWidget.getWidgetData<String>(_kLocationQuery);
+          locationToFetch = await HomeWidget.getWidgetData<String>(
+            _kLocationQuery,
+          );
         }
       } else {
         locationToFetch = widgetLocation;
       }
 
       if (locationToFetch == null || locationToFetch.isEmpty) {
-        final existingCondition = await HomeWidget.getWidgetData<String>(_kConditionText);
+        final existingCondition = await HomeWidget.getWidgetData<String>(
+          _kConditionText,
+        );
         if (existingCondition == null || existingCondition.isEmpty) {
-          await _clearWidgetData('Open app to set location');
+          final l10n = await L10nHelper.load();
+          await _clearWidgetData(l10n.openAppToSetLocation);
         }
         return false;
       }
@@ -616,7 +649,11 @@ class WidgetRefreshService {
   }
 
   /// Formats a Singapore time-range as "28 May\n6 AM – 12 PM" (12hr) or "28 May\n06:00 – 12:00" (24hr).
-  static String _formatSgRangeLabel(DateTime start, DateTime end, bool is24Hour) {
+  static String _formatSgRangeLabel(
+    DateTime start,
+    DateTime end,
+    bool is24Hour,
+  ) {
     final dateStr = DateFormat('d MMM').format(start);
     final startStr = is24Hour
         ? DateFormat('HH:mm').format(start)

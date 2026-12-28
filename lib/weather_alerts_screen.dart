@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
@@ -12,10 +13,7 @@ import 'services/weather_alert_engine.dart';
 class WeatherAlertsScreen extends StatefulWidget {
   final String? initialLocationId;
 
-  const WeatherAlertsScreen({
-    super.key,
-    this.initialLocationId,
-  });
+  const WeatherAlertsScreen({super.key, this.initialLocationId});
 
   @override
   State<WeatherAlertsScreen> createState() => _WeatherAlertsScreenState();
@@ -38,15 +36,15 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
     try {
       final saved = await PreferencesService.loadSavedLocations();
       final allIds = ['current_location', ...saved];
-      final names = <String, String>{
-        'current_location': 'Current Location',
-      };
+      final names = <String, String>{'current_location': 'Current Location'};
 
       for (final loc in saved) {
         names[loc] = loc;
       }
 
-      final initialId = widget.initialLocationId != null && allIds.contains(widget.initialLocationId)
+      final initialId =
+          widget.initialLocationId != null &&
+              allIds.contains(widget.initialLocationId)
           ? widget.initialLocationId!
           : 'current_location';
 
@@ -117,16 +115,15 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
       minute: _currentConfig!.dailyBriefingMinute,
     );
 
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: initial,
-    );
+    final picked = await showTimePicker(context: context, initialTime: initial);
 
     if (picked != null) {
-      _updateConfig(_currentConfig!.copyWith(
-        dailyBriefingHour: picked.hour,
-        dailyBriefingMinute: picked.minute,
-      ));
+      _updateConfig(
+        _currentConfig!.copyWith(
+          dailyBriefingHour: picked.hour,
+          dailyBriefingMinute: picked.minute,
+        ),
+      );
     }
   }
 
@@ -143,7 +140,9 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
 
     if (picked != null) {
       if (isStart) {
-        _updateConfig(_currentConfig!.copyWith(quietHoursStartHour: picked.hour));
+        _updateConfig(
+          _currentConfig!.copyWith(quietHoursStartHour: picked.hour),
+        );
       } else {
         _updateConfig(_currentConfig!.copyWith(quietHoursEndHour: picked.hour));
       }
@@ -159,7 +158,9 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
   String _formatTime(int hour, int minute) {
     final dt = DateTime(2026, 1, 1, hour, minute);
     final is24 = MediaQuery.of(context).alwaysUse24HourFormat;
-    return is24 ? DateFormat('HH:mm').format(dt) : DateFormat('h:mm a').format(dt);
+    return is24
+        ? DateFormat('HH:mm').format(dt)
+        : DateFormat('h:mm a').format(dt);
   }
 
   @override
@@ -174,23 +175,21 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.weatherAlerts),
-        centerTitle: false,
-      ),
+      appBar: AppBar(title: Text(l10n.weatherAlerts), centerTitle: false),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : CustomScrollView(
               slivers: [
                 // Horizontal Location Selector Chips
-                SliverToBoxAdapter(
-                  child: _buildLocationSelector(colorScheme),
-                ),
+                SliverToBoxAdapter(child: _buildLocationSelector(colorScheme)),
 
                 if (_currentConfig != null) ...[
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16.0,
+                        vertical: 8.0,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -211,56 +210,94 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   // 1. Severe Weather & Floods
-                                  _buildSectionHeader(l10n.floodAndSevere, colorScheme),
+                                  _buildSectionHeader(
+                                    l10n.floodAndSevere,
+                                    colorScheme,
+                                  ),
                                   const SizedBox(height: 8),
-                                  _buildSevereGroup(cardColor, colorScheme, l10n),
+                                  _buildSevereGroup(
+                                    cardColor,
+                                    colorScheme,
+                                    l10n,
+                                  ),
                                   const SizedBox(height: 20),
 
                                   // 2. Rain & Precipitation
-                                  _buildSectionHeader(l10n.rainAlertsTitle, colorScheme),
+                                  _buildSectionHeader(
+                                    l10n.rainAlertsTitle,
+                                    colorScheme,
+                                  ),
                                   const SizedBox(height: 8),
                                   _buildRainGroup(cardColor, colorScheme, l10n),
                                   const SizedBox(height: 20),
 
                                   // 3. Temperature & Sun
-                                  _buildSectionHeader(l10n.temperatureAndSun, colorScheme),
+                                  _buildSectionHeader(
+                                    l10n.temperatureAndSun,
+                                    colorScheme,
+                                  ),
                                   const SizedBox(height: 8),
                                   _buildTempGroup(cardColor, colorScheme, l10n),
                                   const SizedBox(height: 20),
 
                                   // 4. Air Quality
-                                  _buildSectionHeader(l10n.airQualityTitle, colorScheme),
+                                  _buildSectionHeader(
+                                    l10n.airQualityTitle,
+                                    colorScheme,
+                                  ),
                                   const SizedBox(height: 8),
                                   _buildAqiGroup(cardColor, colorScheme, l10n),
                                   const SizedBox(height: 20),
 
                                   // 5. Daily Briefing
-                                  _buildSectionHeader(l10n.dailyBriefingTitle, colorScheme),
+                                  _buildSectionHeader(
+                                    l10n.dailyBriefingTitle,
+                                    colorScheme,
+                                  ),
                                   const SizedBox(height: 8),
-                                  _buildBriefingGroup(cardColor, colorScheme, l10n),
+                                  _buildBriefingGroup(
+                                    cardColor,
+                                    colorScheme,
+                                    l10n,
+                                  ),
                                   const SizedBox(height: 20),
 
                                   // 6. Quiet Hours
-                                  _buildSectionHeader(l10n.quietHours, colorScheme),
+                                  _buildSectionHeader(
+                                    l10n.quietHours,
+                                    colorScheme,
+                                  ),
                                   const SizedBox(height: 8),
-                                  _buildQuietHoursGroup(cardColor, colorScheme, l10n),
+                                  _buildQuietHoursGroup(
+                                    cardColor,
+                                    colorScheme,
+                                    l10n,
+                                  ),
                                   const SizedBox(height: 24),
 
                                   // Test Notification Action
                                   Center(
                                     child: M3EFilledButton.tonal(
                                       onPressed: () async {
-                                        await WeatherAlertEngine().sendTestAlert(_currentConfig!);
+                                        await WeatherAlertEngine()
+                                            .sendTestAlert(_currentConfig!);
                                         if (context.mounted) {
-                                          ScaffoldMessenger.of(context).showSnackBar(
-                                            SnackBar(content: Text(l10n.testAlertSent)),
+                                          ScaffoldMessenger.of(
+                                            context,
+                                          ).showSnackBar(
+                                            SnackBar(
+                                              content: Text(l10n.testAlertSent),
+                                            ),
                                           );
                                         }
                                       },
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          const Icon(Icons.notifications_active_outlined, size: 18),
+                                          const Icon(
+                                            Icons.notifications_active_outlined,
+                                            size: 18,
+                                          ),
                                           const SizedBox(width: 8),
                                           Text(l10n.sendTestAlert),
                                         ],
@@ -296,7 +333,8 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
           final isSelected = id == _selectedLocationId;
           final isCurrent = id == 'current_location';
           final name = isCurrent
-              ? (AppLocalizations.of(context)?.currentLocation ?? 'Current Location')
+              ? (AppLocalizations.of(context)?.currentLocation ??
+                    'Current Location')
               : (_locationNames[id] ?? id);
 
           return FilterChip(
@@ -305,21 +343,31 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
             avatar: Icon(
               isCurrent ? Icons.my_location_rounded : Icons.location_on_rounded,
               size: 16,
-              color: isSelected ? colorScheme.onPrimaryContainer : colorScheme.onSurfaceVariant,
+              color: isSelected
+                  ? colorScheme.onPrimaryContainer
+                  : colorScheme.onSurfaceVariant,
             ),
             label: Text(
               name,
               style: TextStyle(
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                color: isSelected ? colorScheme.onPrimaryContainer : colorScheme.onSurface,
+                color: isSelected
+                    ? colorScheme.onPrimaryContainer
+                    : colorScheme.onSurface,
               ),
             ),
-            backgroundColor: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+            backgroundColor: colorScheme.surfaceContainerHighest.withValues(
+              alpha: 0.5,
+            ),
             selectedColor: colorScheme.primaryContainer,
             side: BorderSide(
-              color: isSelected ? colorScheme.primary : colorScheme.outlineVariant.withValues(alpha: 0.5),
+              color: isSelected
+                  ? colorScheme.primary
+                  : colorScheme.outlineVariant.withValues(alpha: 0.5),
             ),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
             onSelected: (_) => _selectLocation(id),
           );
         },
@@ -334,9 +382,7 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
       decoration: BoxDecoration(
         color: colorScheme.tertiaryContainer.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: colorScheme.tertiary.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: colorScheme.tertiary.withValues(alpha: 0.3)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -348,7 +394,7 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
-              'BETA',
+              l10n.beta,
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
@@ -372,7 +418,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
     );
   }
 
-  Widget _buildMasterToggleCard(Color cardColor, ColorScheme colorScheme, AppLocalizations l10n) {
+  Widget _buildMasterToggleCard(
+    Color cardColor,
+    ColorScheme colorScheme,
+    AppLocalizations l10n,
+  ) {
     final cfg = _currentConfig!;
     return M3ECard(
       index: 0,
@@ -386,12 +436,18 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
         secondary: Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: cfg.enabled ? colorScheme.primaryContainer : colorScheme.surfaceContainerHighest,
+            color: cfg.enabled
+                ? colorScheme.primaryContainer
+                : colorScheme.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(
-            cfg.enabled ? Icons.notifications_active_rounded : Icons.notifications_off_outlined,
-            color: cfg.enabled ? colorScheme.onPrimaryContainer : colorScheme.onSurfaceVariant,
+            cfg.enabled
+                ? Icons.notifications_active_rounded
+                : Icons.notifications_off_outlined,
+            color: cfg.enabled
+                ? colorScheme.onPrimaryContainer
+                : colorScheme.onSurfaceVariant,
           ),
         ),
         title: Text(
@@ -420,7 +476,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
     );
   }
 
-  Widget _buildSevereGroup(Color cardColor, ColorScheme colorScheme, AppLocalizations l10n) {
+  Widget _buildSevereGroup(
+    Color cardColor,
+    ColorScheme colorScheme,
+    AppLocalizations l10n,
+  ) {
     final cfg = _currentConfig!;
     final windUnit = GlobalData.windUnit;
     final displayWind = windUnit == 'mph'
@@ -438,7 +498,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
               color: colorScheme.errorContainer,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(Icons.flood_rounded, color: colorScheme.error, size: 22),
+            child: Icon(
+              Icons.flood_rounded,
+              color: colorScheme.error,
+              size: 22,
+            ),
           ),
           title: Text(l10n.floodAlertsTitle),
           subtitle: Text(l10n.floodAlertsDesc),
@@ -452,7 +516,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
               color: colorScheme.primaryContainer,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(Icons.thunderstorm_rounded, color: colorScheme.onPrimaryContainer, size: 22),
+            child: Icon(
+              Icons.thunderstorm_rounded,
+              color: colorScheme.onPrimaryContainer,
+              size: 22,
+            ),
           ),
           title: Text(l10n.severeStormsTitle),
           subtitle: Text(l10n.severeStormsDesc),
@@ -466,10 +534,14 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
               color: colorScheme.tertiaryContainer,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(Icons.air_rounded, color: colorScheme.onTertiaryContainer, size: 22),
+            child: Icon(
+              Icons.air_rounded,
+              color: colorScheme.onTertiaryContainer,
+              size: 22,
+            ),
           ),
           title: Text(l10n.highWindTitle),
-          subtitle: Text(l10n.highWindDesc('$displayWind $windUnit' as int)),
+          subtitle: Text(l10n.highWindDesc('$displayWind $windUnit')),
           value: cfg.highWind,
           onChanged: (val) => _updateConfig(cfg.copyWith(highWind: val)),
         ),
@@ -480,11 +552,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Wind Threshold',
+                  l10n.windThreshold,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                        fontWeight: FontWeight.w600,
-                      ),
+                    color: colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 SizedBox(
@@ -492,14 +564,37 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
                   child: SegmentedButton<double>(
                     showSelectedIcon: false,
                     segments: [
-                      ButtonSegment(value: 35.0, label: Text(windUnit == 'mph' ? '22 mph' : '35 km/h')),
-                      ButtonSegment(value: 50.0, label: Text(windUnit == 'mph' ? '31 mph' : '50 km/h')),
-                      ButtonSegment(value: 65.0, label: Text(windUnit == 'mph' ? '40 mph' : '65 km/h')),
+                      ButtonSegment(
+                        value: 35.0,
+                        label: Text(
+                          windUnit == 'mph'
+                              ? '22 ${l10n.unitMph}'
+                              : '35 ${l10n.unitKmh}',
+                        ),
+                      ),
+                      ButtonSegment(
+                        value: 50.0,
+                        label: Text(
+                          windUnit == 'mph'
+                              ? '31 ${l10n.unitMph}'
+                              : '50 ${l10n.unitKmh}',
+                        ),
+                      ),
+                      ButtonSegment(
+                        value: 65.0,
+                        label: Text(
+                          windUnit == 'mph'
+                              ? '40 ${l10n.unitMph}'
+                              : '65 ${l10n.unitKmh}',
+                        ),
+                      ),
                     ],
                     selected: {cfg.windSpeedThreshold},
                     onSelectionChanged: (set) {
                       if (set.isNotEmpty) {
-                        _updateConfig(cfg.copyWith(windSpeedThreshold: set.first));
+                        _updateConfig(
+                          cfg.copyWith(windSpeedThreshold: set.first),
+                        );
                       }
                     },
                   ),
@@ -512,7 +607,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
     );
   }
 
-  Widget _buildRainGroup(Color cardColor, ColorScheme colorScheme, AppLocalizations l10n) {
+  Widget _buildRainGroup(
+    Color cardColor,
+    ColorScheme colorScheme,
+    AppLocalizations l10n,
+  ) {
     final cfg = _currentConfig!;
     return M3ECardColumn(
       innerRadius: 12.0,
@@ -525,7 +624,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
               color: colorScheme.primaryContainer,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(Icons.grain_rounded, color: colorScheme.primary, size: 22),
+            child: Icon(
+              Icons.grain_rounded,
+              color: colorScheme.primary,
+              size: 22,
+            ),
           ),
           title: Text(l10n.rainAlertsTitle),
           subtitle: Text(l10n.rainAlertsDesc),
@@ -541,9 +644,9 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
                 Text(
                   l10n.rainChanceThresholdTitle,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                        fontWeight: FontWeight.w600,
-                      ),
+                    color: colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 SizedBox(
@@ -558,7 +661,9 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
                     selected: {cfg.rainChanceThreshold},
                     onSelectionChanged: (set) {
                       if (set.isNotEmpty) {
-                        _updateConfig(cfg.copyWith(rainChanceThreshold: set.first));
+                        _updateConfig(
+                          cfg.copyWith(rainChanceThreshold: set.first),
+                        );
                       }
                     },
                   ),
@@ -571,7 +676,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
     );
   }
 
-  Widget _buildTempGroup(Color cardColor, ColorScheme colorScheme, AppLocalizations l10n) {
+  Widget _buildTempGroup(
+    Color cardColor,
+    ColorScheme colorScheme,
+    AppLocalizations l10n,
+  ) {
     final cfg = _currentConfig!;
     final useFahrenheit = GlobalData.useFahrenheit;
     final heatStr = useFahrenheit
@@ -592,10 +701,14 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
               color: Colors.orange.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.whatshot_rounded, color: Colors.orange, size: 22),
+            child: const Icon(
+              Icons.whatshot_rounded,
+              color: Colors.orange,
+              size: 22,
+            ),
           ),
           title: Text(l10n.extremeHeatTitle),
-          subtitle: Text(l10n.extremeHeatDesc(heatStr as int)),
+          subtitle: Text(l10n.extremeHeatDesc(heatStr)),
           value: cfg.extremeHeat,
           onChanged: (val) => _updateConfig(cfg.copyWith(extremeHeat: val)),
         ),
@@ -606,10 +719,14 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
               color: Colors.lightBlue.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.ac_unit_rounded, color: Colors.lightBlue, size: 22),
+            child: const Icon(
+              Icons.ac_unit_rounded,
+              color: Colors.lightBlue,
+              size: 22,
+            ),
           ),
           title: Text(l10n.coldSnapTitle),
-          subtitle: Text(l10n.coldSnapDesc(coldStr as int)),
+          subtitle: Text(l10n.coldSnapDesc(coldStr)),
           value: cfg.coldSnap,
           onChanged: (val) => _updateConfig(cfg.copyWith(coldSnap: val)),
         ),
@@ -620,10 +737,14 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
               color: Colors.amber.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.wb_sunny_rounded, color: Colors.amber, size: 22),
+            child: const Icon(
+              Icons.wb_sunny_rounded,
+              color: Colors.amber,
+              size: 22,
+            ),
           ),
           title: Text(l10n.uvAlertTitle),
-          subtitle: Text(l10n.uvAlertDesc(cfg.uvThreshold.toStringAsFixed(0) as int)),
+          subtitle: Text(l10n.uvAlertDesc(cfg.uvThreshold.round())),
           value: cfg.uvAlert,
           onChanged: (val) => _updateConfig(cfg.copyWith(uvAlert: val)),
         ),
@@ -631,7 +752,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
     );
   }
 
-  Widget _buildAqiGroup(Color cardColor, ColorScheme colorScheme, AppLocalizations l10n) {
+  Widget _buildAqiGroup(
+    Color cardColor,
+    ColorScheme colorScheme,
+    AppLocalizations l10n,
+  ) {
     final cfg = _currentConfig!;
     return M3ECardColumn(
       innerRadius: 12.0,
@@ -644,7 +769,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
               color: colorScheme.secondaryContainer,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(Icons.masks_rounded, color: colorScheme.onSecondaryContainer, size: 22),
+            child: Icon(
+              Icons.masks_rounded,
+              color: colorScheme.onSecondaryContainer,
+              size: 22,
+            ),
           ),
           title: Text(l10n.airQualityTitle),
           subtitle: Text(l10n.airQualityDesc),
@@ -658,11 +787,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Sensitivity Level',
+                  l10n.sensitivityLevel,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                        fontWeight: FontWeight.w600,
-                      ),
+                    color: colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 SizedBox(
@@ -690,7 +819,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
     );
   }
 
-  Widget _buildBriefingGroup(Color cardColor, ColorScheme colorScheme, AppLocalizations l10n) {
+  Widget _buildBriefingGroup(
+    Color cardColor,
+    ColorScheme colorScheme,
+    AppLocalizations l10n,
+  ) {
     final cfg = _currentConfig!;
     final timeStr = _formatTime(cfg.dailyBriefingHour, cfg.dailyBriefingMinute);
 
@@ -705,7 +838,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
               color: colorScheme.tertiaryContainer,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(Icons.today_rounded, color: colorScheme.onTertiaryContainer, size: 22),
+            child: Icon(
+              Icons.today_rounded,
+              color: colorScheme.onTertiaryContainer,
+              size: 22,
+            ),
           ),
           title: Text(l10n.dailyBriefingTitle),
           subtitle: Text(l10n.dailyBriefingDesc),
@@ -717,7 +854,10 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
             leading: const Icon(Icons.schedule_rounded),
             title: Text(l10n.briefingTime),
             trailing: Chip(
-              label: Text(timeStr, style: const TextStyle(fontWeight: FontWeight.bold)),
+              label: Text(
+                timeStr,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
               backgroundColor: colorScheme.surfaceContainerHighest,
             ),
             onTap: _pickBriefingTime,
@@ -727,7 +867,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
     );
   }
 
-  Widget _buildQuietHoursGroup(Color cardColor, ColorScheme colorScheme, AppLocalizations l10n) {
+  Widget _buildQuietHoursGroup(
+    Color cardColor,
+    ColorScheme colorScheme,
+    AppLocalizations l10n,
+  ) {
     final cfg = _currentConfig!;
     final startStr = _formatHour(cfg.quietHoursStartHour);
     final endStr = _formatHour(cfg.quietHoursEndHour);
@@ -743,18 +887,23 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
               color: colorScheme.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(Icons.bedtime_rounded, color: colorScheme.onSurfaceVariant, size: 22),
+            child: Icon(
+              Icons.bedtime_rounded,
+              color: colorScheme.onSurfaceVariant,
+              size: 22,
+            ),
           ),
           title: Text(l10n.quietHours),
           subtitle: Text(l10n.quietHoursDesc),
           value: cfg.quietHoursEnabled,
-          onChanged: (val) => _updateConfig(cfg.copyWith(quietHoursEnabled: val)),
+          onChanged: (val) =>
+              _updateConfig(cfg.copyWith(quietHoursEnabled: val)),
         ),
         if (cfg.quietHoursEnabled) ...[
           ListTile(
             leading: const Icon(Icons.nightlight_outlined),
-            title: const Text('Mute Window'),
-            subtitle: Text('$startStr to $endStr'),
+            title: Text(l10n.muteWindow),
+            subtitle: Text('$startStr ${l10n.toTime(endStr)}'),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:geolocator/geolocator.dart';
@@ -94,7 +95,9 @@ class _WeatherHomeState extends State<WeatherHome> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('${AppLocalizations.of(context)!.searchPlace}: ${AppLocalizations.of(context)!.locationSavedMessage(cleanQuery)}'),
+          content: Text(
+            '${AppLocalizations.of(context)!.searchPlace}: ${AppLocalizations.of(context)!.locationSavedMessage(cleanQuery)}',
+          ),
           duration: const Duration(seconds: 2),
         ),
       );
@@ -113,7 +116,7 @@ class _WeatherHomeState extends State<WeatherHome> {
       if (_temporaryLocation == query) {
         _temporaryLocation = null;
       }
-      
+
       WeatherCacheService.clearSnapshotFor(query);
 
       if (_currentPageIndex == indexToRemove) {
@@ -143,7 +146,8 @@ class _WeatherHomeState extends State<WeatherHome> {
       if (_temporaryLocation != null) {
         final tempIndex = _pages.indexOf(_temporaryLocation!);
         if (tempIndex != -1 && index != tempIndex) {
-          final isAnimating = _pageController.position.isScrollingNotifier.value;
+          final isAnimating =
+              _pageController.position.isScrollingNotifier.value;
           if (!isAnimating || index < _currentPageIndex) {
             final tempLoc = _temporaryLocation!;
             _pages.removeAt(tempIndex);
@@ -299,7 +303,9 @@ class _WeatherHomeState extends State<WeatherHome> {
                       focusNode: focusNode,
                       autofocus: true,
                       decoration: InputDecoration(
-                        hintText: AppLocalizations.of(context)!.cityRegionOrCoordinates,
+                        hintText: AppLocalizations.of(
+                          context,
+                        )!.cityRegionOrCoordinates,
                         prefixIcon: const Icon(Icons.search),
                       ),
                     );
@@ -348,15 +354,14 @@ class _WeatherHomeState extends State<WeatherHome> {
             final isActive = index == _currentPageIndex;
             final isTemp = _pages[index] == _temporaryLocation;
             final isCurrentLoc = _pages[index] == 'current_location';
-            
+
             final color = isActive
                 ? (isTemp
-                    ? Colors.orangeAccent
-                    : Theme.of(context).colorScheme.primary)
-                : Theme.of(context)
-                    .colorScheme
-                    .onSurfaceVariant
-                    .withValues(alpha: 0.5);
+                      ? Colors.orangeAccent
+                      : Theme.of(context).colorScheme.primary)
+                : Theme.of(
+                    context,
+                  ).colorScheme.onSurfaceVariant.withValues(alpha: 0.5);
 
             if (isCurrentLoc) {
               return AnimatedContainer(
@@ -375,10 +380,7 @@ class _WeatherHomeState extends State<WeatherHome> {
               margin: const EdgeInsets.symmetric(horizontal: 4),
               width: isActive ? 12 : 8,
               height: 8,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: color,
-              ),
+              decoration: BoxDecoration(shape: BoxShape.circle, color: color),
             );
           }),
         ),
@@ -456,22 +458,28 @@ class _WeatherHomeState extends State<WeatherHome> {
                       ],
                     ],
                   ),
-                  Builder(builder: (context) {
-                    final activeTime = _resolvedTimes[activeKey] ?? _localTime;
-                    if (activeTime == null) return const SizedBox.shrink();
-                    return FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        '${DateFormat('EEE, MMM d').format(activeTime)} • ${DateFormat('h:mm a').format(activeTime)}',
-                        maxLines: 1,
-                        softWrap: false,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Theme.of(context).colorScheme.onSurfaceVariant,
-                            ),
-                      ),
-                    );
-                  }),
+                  Builder(
+                    builder: (context) {
+                      final activeTime =
+                          _resolvedTimes[activeKey] ?? _localTime;
+                      if (activeTime == null) return const SizedBox.shrink();
+                      return FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          '${DateFormat('EEE, MMM d').format(activeTime)} • ${DateFormat('h:mm a').format(activeTime)}',
+                          maxLines: 1,
+                          softWrap: false,
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
+                              ),
+                        ),
+                      );
+                    },
+                  ),
                 ],
               ),
               actions: [
@@ -536,19 +544,20 @@ class _WeatherHomeState extends State<WeatherHome> {
               return _WeatherPageContent(
                 key: ValueKey(pageKey),
                 locationQuery: isThisPageCurrentLocation ? null : pageKey,
-                onLocationLoaded: (friendlyName, localTime, weatherData, isDaytime) {
-                  _onPageLocationLoaded(
-                    pageKey,
-                    friendlyName,
-                    localTime,
-                    weatherData,
-                    isDaytime,
-                  );
-                },
+                onLocationLoaded:
+                    (friendlyName, localTime, weatherData, isDaytime) {
+                      _onPageLocationLoaded(
+                        pageKey,
+                        friendlyName,
+                        localTime,
+                        weatherData,
+                        isDaytime,
+                      );
+                    },
                 onError: (error) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(error)),
-                  );
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(error)));
                 },
               );
             },
@@ -581,7 +590,8 @@ class _WeatherPageContent extends StatefulWidget {
   State<_WeatherPageContent> createState() => _WeatherPageContentState();
 }
 
-class _WeatherPageContentState extends State<_WeatherPageContent> with AutomaticKeepAliveClientMixin<_WeatherPageContent> {
+class _WeatherPageContentState extends State<_WeatherPageContent>
+    with AutomaticKeepAliveClientMixin<_WeatherPageContent> {
   OverlayEntry? _updatingOverlay;
   final _weatherService = WeatherService();
   final TextEditingController _searchController = TextEditingController();
@@ -639,7 +649,8 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
 
   Future<void> _checkOnboardingPromos() async {
     if (kIsWeb) return;
-    final calendarPromoShown = await PreferencesService.loadCalendarPromoShown();
+    final calendarPromoShown =
+        await PreferencesService.loadCalendarPromoShown();
     if (!calendarPromoShown && mounted) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _showCalendarPromoModal();
@@ -647,7 +658,8 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
       return;
     }
 
-    final alertsPromptShown = await PreferencesService.loadWeatherAlertsPromptShown();
+    final alertsPromptShown =
+        await PreferencesService.loadWeatherAlertsPromptShown();
     if (!alertsPromptShown && mounted) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         WeatherAlertsOnboardingModal.show(context);
@@ -657,7 +669,8 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
 
   void _checkWeatherAlertsPromptAfterCalendar() async {
     if (kIsWeb) return;
-    final alertsPromptShown = await PreferencesService.loadWeatherAlertsPromptShown();
+    final alertsPromptShown =
+        await PreferencesService.loadWeatherAlertsPromptShown();
     if (!alertsPromptShown && mounted) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         WeatherAlertsOnboardingModal.show(context);
@@ -686,21 +699,28 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
             children: [
               Row(
                 children: [
-                  Icon(Icons.calendar_month_rounded, color: Theme.of(sheetContext).colorScheme.primary, size: 28),
+                  Icon(
+                    Icons.calendar_month_rounded,
+                    color: Theme.of(sheetContext).colorScheme.primary,
+                    size: 28,
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      AppLocalizations.of(sheetContext)!.newWeatherChoreographer,
-                      style: Theme.of(sheetContext).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                      AppLocalizations.of(
+                        sheetContext,
+                      )!.newWeatherChoreographer,
+                      style: Theme.of(sheetContext).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 24),
               Text(
-                AppLocalizations.of(sheetContext)!.weatherChoreographerPromoDescription,
+                AppLocalizations.of(
+                  sheetContext,
+                )!.weatherChoreographerPromoDescription,
                 style: Theme.of(sheetContext).textTheme.bodyLarge,
               ),
               const SizedBox(height: 16),
@@ -713,14 +733,25 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.privacy_tip_outlined, color: Theme.of(sheetContext).colorScheme.onSecondaryContainer, size: 20),
+                    Icon(
+                      Icons.privacy_tip_outlined,
+                      color: Theme.of(
+                        sheetContext,
+                      ).colorScheme.onSecondaryContainer,
+                      size: 20,
+                    ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        AppLocalizations.of(sheetContext)!.weatherChoreographerPromoPrivacy,
-                        style: Theme.of(sheetContext).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(sheetContext).colorScheme.onSecondaryContainer,
-                        ),
+                        AppLocalizations.of(
+                          sheetContext,
+                        )!.weatherChoreographerPromoPrivacy,
+                        style: Theme.of(sheetContext).textTheme.bodyMedium
+                            ?.copyWith(
+                              color: Theme.of(
+                                sheetContext,
+                              ).colorScheme.onSecondaryContainer,
+                            ),
                       ),
                     ),
                   ],
@@ -744,8 +775,9 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
                       if (sheetContext.mounted) {
                         Navigator.pop(sheetContext);
                       }
-                      
-                      final hasPermissions = await CalendarService.requestPermissions();
+
+                      final hasPermissions =
+                          await CalendarService.requestPermissions();
                       if (hasPermissions) {
                         await PreferencesService.saveCalendarEnabled(true);
                         if (mounted) {
@@ -788,7 +820,7 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
     super.dispose();
   }
 
-    Future<void> _hydrateAndRefresh() async {
+  Future<void> _hydrateAndRefresh() async {
     _fetchChoreographerEvents();
 
     String? initialQuery = widget.locationQuery;
@@ -806,8 +838,17 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
             _localTime = _resolveLocalTime(_weatherData);
             _isDaytime = _weatherData?['current']?['is_day'] == 1;
           });
-          if (_currentLocation != null && _currentLocation!.isNotEmpty && _localTime != null && _weatherData != null && _isDaytime != null) {
-            widget.onLocationLoaded(_currentLocation!, _localTime!, _weatherData!, _isDaytime!);
+          if (_currentLocation != null &&
+              _currentLocation!.isNotEmpty &&
+              _localTime != null &&
+              _weatherData != null &&
+              _isDaytime != null) {
+            widget.onLocationLoaded(
+              _currentLocation!,
+              _localTime!,
+              _weatherData!,
+              _isDaytime!,
+            );
           }
         }
         initialQuery = await PreferencesService.loadLastLocationQuery();
@@ -825,8 +866,17 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
               _localTime = _resolveLocalTime(snapshot.weatherData);
               _isDaytime = snapshot.weatherData['current']?['is_day'] == 1;
             });
-            if (_currentLocation != null && _currentLocation!.isNotEmpty && _localTime != null && _weatherData != null && _isDaytime != null) {
-              widget.onLocationLoaded(_currentLocation!, _localTime!, _weatherData!, _isDaytime!);
+            if (_currentLocation != null &&
+                _currentLocation!.isNotEmpty &&
+                _localTime != null &&
+                _weatherData != null &&
+                _isDaytime != null) {
+              widget.onLocationLoaded(
+                _currentLocation!,
+                _localTime!,
+                _weatherData!,
+                _isDaytime!,
+              );
             }
           }
         }
@@ -845,8 +895,17 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
             _localTime = _resolveLocalTime(snapshot.weatherData);
             _isDaytime = snapshot.weatherData['current']?['is_day'] == 1;
           });
-          if (_currentLocation != null && _currentLocation!.isNotEmpty && _localTime != null && _weatherData != null && _isDaytime != null) {
-            widget.onLocationLoaded(_currentLocation!, _localTime!, _weatherData!, _isDaytime!);
+          if (_currentLocation != null &&
+              _currentLocation!.isNotEmpty &&
+              _localTime != null &&
+              _weatherData != null &&
+              _isDaytime != null) {
+            widget.onLocationLoaded(
+              _currentLocation!,
+              _localTime!,
+              _weatherData!,
+              _isDaytime!,
+            );
           }
         }
       }
@@ -881,10 +940,12 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
     for (var event in events) {
       final loc = event.location.trim();
       if (loc.isNotEmpty) {
-        weatherService.fetchAllWeatherData(loc, forceGlobalOpenMeteo: true).catchError((_) {
-          // Ignore prefetch errors
-          return <String, Map<String, dynamic>>{};
-        });
+        weatherService
+            .fetchAllWeatherData(loc, forceGlobalOpenMeteo: true)
+            .catchError((_) {
+              // Ignore prefetch errors
+              return <String, Map<String, dynamic>>{};
+            });
       }
     }
   }
@@ -914,7 +975,8 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
   }
 
   Future<void> _triggerFloodAlertAnimation(
-      List<Map<String, dynamic>> alerts) async {
+    List<Map<String, dynamic>> alerts,
+  ) async {
     final currentHeadline = alerts.map((e) => e['headline']).join('|');
     if (_isShowingFloodAnimation ||
         _lastAnimatedFloodHeadline == currentHeadline) {
@@ -973,7 +1035,11 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
         ),
       );
       final coords = '${position.latitude},${position.longitude}';
-      await _fetchWeather(coords, showOverlay: showOverlay, forceRefresh: forceRefresh);
+      await _fetchWeather(
+        coords,
+        showOverlay: showOverlay,
+        forceRefresh: forceRefresh,
+      );
     } catch (e) {
       if (!mounted) return;
       _showError(AppLocalizations.of(context)!.unableToFetchLocation);
@@ -993,15 +1059,27 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
   Future<void> _onRefresh() async {
     final futures = <Future>[];
     if (widget.locationQuery == null) {
-      futures.add(_fetchWeatherForCurrentLocation(showOverlay: false, forceRefresh: true));
+      futures.add(
+        _fetchWeatherForCurrentLocation(showOverlay: false, forceRefresh: true),
+      );
     } else {
-      futures.add(_fetchWeather(widget.locationQuery!, showOverlay: false, forceRefresh: true));
+      futures.add(
+        _fetchWeather(
+          widget.locationQuery!,
+          showOverlay: false,
+          forceRefresh: true,
+        ),
+      );
     }
     futures.add(_fetchChoreographerEvents());
     await Future.wait(futures);
   }
 
-  Future<void> _fetchWeather(String location, {bool showOverlay = true, bool forceRefresh = false}) async {
+  Future<void> _fetchWeather(
+    String location, {
+    bool showOverlay = true,
+    bool forceRefresh = false,
+  }) async {
     if (!mounted) return;
     if (showOverlay) {
       _showUpdatingOverlay();
@@ -1009,7 +1087,10 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
     setState(() => _isRefreshing = true);
 
     try {
-      final data = await _weatherService.fetchAllWeatherData(location, forceRefresh: forceRefresh);
+      final data = await _weatherService.fetchAllWeatherData(
+        location,
+        forceRefresh: forceRefresh,
+      );
       final weather = data['weather']!;
       final forecast = data['forecast']!;
       final localTime = _resolveLocalTime(weather);
@@ -1024,10 +1105,12 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
         _localTime = localTime;
         _isDaytime = isDaytime;
       });
-      final country = weather['location']?['country']?.toString().toLowerCase() ?? '';
+      final country =
+          weather['location']?['country']?.toString().toLowerCase() ?? '';
       final lat = (weather['location']?['lat'] as num?)?.toDouble() ?? 0.0;
       final lon = (weather['location']?['lon'] as num?)?.toDouble() ?? 0.0;
-      final isSingaporeCoords = lat >= 1.15 && lat <= 1.50 && lon >= 103.55 && lon <= 104.15;
+      final isSingaporeCoords =
+          lat >= 1.15 && lat <= 1.50 && lon >= 103.55 && lon <= 104.15;
       final isSingapore = country.contains('singapore') || isSingaporeCoords;
 
       final wasSingapore = await PreferencesService.loadIsSingapore();
@@ -1078,7 +1161,11 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
       }
       await _fetchChoreographerEvents();
     } catch (e) {
-      if (mounted) _showError(AppLocalizations.of(context)!.failedToLoadWeather(e.toString()));
+      if (mounted) {
+        _showError(
+          AppLocalizations.of(context)!.failedToLoadWeather(e.toString()),
+        );
+      }
     } finally {
       if (mounted) setState(() => _isRefreshing = false);
       if (showOverlay) {
@@ -1087,10 +1174,8 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
     }
   }
 
-  
-
   @override
-    @override
+  @override
   bool get wantKeepAlive => true;
 
   @override
@@ -1160,8 +1245,7 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
                   sliver: SliverToBoxAdapter(child: _buildMetricsGrid()),
                 ),
                 SliverToBoxAdapter(child: _buildHourlyStrip()),
-                if (_weatherData != null &&
-                    _weatherData!['sg_regions'] != null)
+                if (_weatherData != null && _weatherData!['sg_regions'] != null)
                   SliverToBoxAdapter(child: _buildSgRegionalForecast()),
                 SliverToBoxAdapter(child: _buildDailyForecast()),
                 if (_weatherData != null && _weatherData!['location'] != null)
@@ -1211,10 +1295,7 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
                 return Container(
                   color: Colors.red.withValues(alpha: 0.4 * value),
                   child: Center(
-                    child: Opacity(
-                      opacity: value,
-                      child: child,
-                    ),
+                    child: Opacity(opacity: value, child: child),
                   ),
                 );
               },
@@ -1230,11 +1311,7 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
                   const SizedBox(height: 20),
                   Text(
                     AppLocalizations.of(context)!.flashFloodWarning,
-                    style: Theme
-                        .of(context)
-                        .textTheme
-                        .headlineSmall
-                        ?.copyWith(
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 2,
@@ -1279,7 +1356,11 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(AppLocalizations.of(context)!.loadingClearWeather),
+                                Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.loadingClearWeather,
+                                ),
                                 Text(AppLocalizations.of(context)!.dummyTime),
                               ],
                             ),
@@ -1306,11 +1387,11 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(AppLocalizations.of(context)!.dummyHighLow),
-                                const SizedBox(height: 6),
                                 Text(
-                                  AppLocalizations.of(context)!.adviceClear,
+                                  AppLocalizations.of(context)!.dummyHighLow,
                                 ),
+                                const SizedBox(height: 6),
+                                Text(AppLocalizations.of(context)!.adviceClear),
                               ],
                             ),
                           ),
@@ -1377,7 +1458,11 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
                         ),
                       ),
                       Chip(
-                        label: Text(isDaytime ? AppLocalizations.of(context)!.daytime : AppLocalizations.of(context)!.night),
+                        label: Text(
+                          isDaytime
+                              ? AppLocalizations.of(context)!.daytime
+                              : AppLocalizations.of(context)!.night,
+                        ),
                         avatar: Icon(
                           isDaytime
                               ? Icons.wb_sunny_rounded
@@ -1404,7 +1489,10 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              AppLocalizations.of(context)!.highLowTemp(high != null ? high.round().toString() : '--', low != null ? low.round().toString() : '--'),
+                              AppLocalizations.of(context)!.highLowTemp(
+                                high != null ? high.round().toString() : '--',
+                                low != null ? low.round().toString() : '--',
+                              ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context).textTheme.titleMedium
@@ -1441,18 +1529,27 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
     final todayDate = DateTime(now.year, now.month, now.day);
     final tomorrowDate = todayDate.add(const Duration(days: 1));
 
-    final todayEvents = events.where((e) =>
-        e.startTime.year == todayDate.year &&
-        e.startTime.month == todayDate.month &&
-        e.startTime.day == todayDate.day).toList();
+    final todayEvents = events
+        .where(
+          (e) =>
+              e.startTime.year == todayDate.year &&
+              e.startTime.month == todayDate.month &&
+              e.startTime.day == todayDate.day,
+        )
+        .toList();
 
-    final tomorrowEvents = events.where((e) =>
-        e.startTime.year == tomorrowDate.year &&
-        e.startTime.month == tomorrowDate.month &&
-        e.startTime.day == tomorrowDate.day).toList();
+    final tomorrowEvents = events
+        .where(
+          (e) =>
+              e.startTime.year == tomorrowDate.year &&
+              e.startTime.month == tomorrowDate.month &&
+              e.startTime.day == tomorrowDate.day,
+        )
+        .toList();
 
-    final eventsLeftToday = todayEvents.where((e) =>
-        (e.endTime ?? e.startTime).isAfter(now)).toList();
+    final eventsLeftToday = todayEvents
+        .where((e) => (e.endTime ?? e.startTime).isAfter(now))
+        .toList();
 
     final isAfter6PM = now.hour >= 18;
 
@@ -1482,18 +1579,27 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
     final todayDate = DateTime(now.year, now.month, now.day);
     final tomorrowDate = todayDate.add(const Duration(days: 1));
 
-    final todayEvents = events.where((e) =>
-        e.startTime.year == todayDate.year &&
-        e.startTime.month == todayDate.month &&
-        e.startTime.day == todayDate.day).toList();
+    final todayEvents = events
+        .where(
+          (e) =>
+              e.startTime.year == todayDate.year &&
+              e.startTime.month == todayDate.month &&
+              e.startTime.day == todayDate.day,
+        )
+        .toList();
 
-    final tomorrowEvents = events.where((e) =>
-        e.startTime.year == tomorrowDate.year &&
-        e.startTime.month == tomorrowDate.month &&
-        e.startTime.day == tomorrowDate.day).toList();
+    final tomorrowEvents = events
+        .where(
+          (e) =>
+              e.startTime.year == tomorrowDate.year &&
+              e.startTime.month == tomorrowDate.month &&
+              e.startTime.day == tomorrowDate.day,
+        )
+        .toList();
 
-    final eventsLeftToday = todayEvents.where((e) =>
-        (e.endTime ?? e.startTime).isAfter(now)).toList();
+    final eventsLeftToday = todayEvents
+        .where((e) => (e.endTime ?? e.startTime).isAfter(now))
+        .toList();
 
     final isAfter6PM = now.hour >= 18;
 
@@ -1525,14 +1631,18 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (todayToDisplay.isNotEmpty) ...[
-            _buildEventSectionHeader(AppLocalizations.of(context)!.weatherChoreographer),
+            _buildEventSectionHeader(
+              AppLocalizations.of(context)!.weatherChoreographer,
+            ),
             const SizedBox(height: 8),
             _buildEventCardList(todayToDisplay),
           ],
           if (todayToDisplay.isNotEmpty && tomorrowToDisplay.isNotEmpty)
             const SizedBox(height: 16),
           if (tomorrowToDisplay.isNotEmpty) ...[
-            _buildEventSectionHeader(AppLocalizations.of(context)!.tomorrowsEvents),
+            _buildEventSectionHeader(
+              AppLocalizations.of(context)!.tomorrowsEvents,
+            ),
             const SizedBox(height: 8),
             _buildEventCardList(tomorrowToDisplay),
           ],
@@ -1544,7 +1654,11 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
   Widget _buildEventSectionHeader(String title) {
     return Row(
       children: [
-        Icon(Icons.calendar_month_rounded, size: 16, color: Theme.of(context).colorScheme.primary),
+        Icon(
+          Icons.calendar_month_rounded,
+          size: 16,
+          color: Theme.of(context).colorScheme.primary,
+        ),
         const SizedBox(width: 8),
         Text(
           title,
@@ -1561,7 +1675,8 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
     return M3ECardColumn(
       innerRadius: 12.0,
       color: ElevationOverlay.applySurfaceTint(
-        Theme.of(context).cardTheme.color ?? Theme.of(context).colorScheme.surface,
+        Theme.of(context).cardTheme.color ??
+            Theme.of(context).colorScheme.surface,
         Theme.of(context).cardTheme.surfaceTintColor,
         Theme.of(context).cardTheme.elevation ?? 2.0,
       ),
@@ -1579,7 +1694,9 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
             ),
           ),
           title: Text(event.title),
-          subtitle: Text('${DateFormat('h:mm a').format(event.startTime)} • ${event.location}'),
+          subtitle: Text(
+            '${DateFormat('h:mm a').format(event.startTime)} • ${event.location}',
+          ),
           trailing: const Icon(Icons.chevron_right_rounded),
           onTap: () {
             Navigator.push(
@@ -1598,18 +1715,19 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
     final alerts = _sgFloodAlerts ?? [];
     if (alerts.isEmpty) return const SizedBox.shrink();
 
-    final scheme = Theme
-        .of(context)
-        .colorScheme;
+    final scheme = Theme.of(context).colorScheme;
     final isMultiple = alerts.length > 1;
 
-    final headline = isMultiple ? AppLocalizations.of(context)!
-        .multipleFloodAlerts : (alerts.first['headline']?.toString() ??
-        AppLocalizations.of(context)!.floodAlert);
-    final area = isMultiple ? AppLocalizations.of(context)!.activeWarnings(
-        alerts.length) : (alerts.first['area']?.toString() ?? '');
-    final description = isMultiple ? AppLocalizations.of(context)!
-        .tapToViewAllAlerts : (alerts.first['description']?.toString() ?? '');
+    final headline = isMultiple
+        ? AppLocalizations.of(context)!.multipleFloodAlerts
+        : (alerts.first['headline']?.toString() ??
+              AppLocalizations.of(context)!.floodAlert);
+    final area = isMultiple
+        ? AppLocalizations.of(context)!.activeWarnings(alerts.length)
+        : (alerts.first['area']?.toString() ?? '');
+    final description = isMultiple
+        ? AppLocalizations.of(context)!.tapToViewAllAlerts
+        : (alerts.first['description']?.toString() ?? '');
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -1646,11 +1764,7 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
                     children: [
                       Text(
                         headline,
-                        style: Theme
-                            .of(context)
-                            .textTheme
-                            .titleSmall
-                            ?.copyWith(
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.bold,
                           color: scheme.onErrorContainer,
                         ),
@@ -1660,27 +1774,20 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
                           area,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: Theme
-                              .of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(
-                            color: scheme.onErrorContainer,
-                          ),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(color: scheme.onErrorContainer),
                         ),
                       if (description.isNotEmpty)
                         Text(
                           description,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: Theme
-                              .of(context)
-                              .textTheme
-                              .bodySmall
+                          style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(
-                            color: scheme.onErrorContainer.withValues(
-                                alpha: 0.8),
-                          ),
+                                color: scheme.onErrorContainer.withValues(
+                                  alpha: 0.8,
+                                ),
+                              ),
                         ),
                     ],
                   ),
@@ -1752,27 +1859,29 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
       ),
       _MetricTile(
         label: AppLocalizations.of(context)!.dewPoint,
-        value: '${(GlobalData.useFahrenheit
-            ? current['dewpoint_f']
-            : current['dewpoint_c'])?.round() ?? '--'}°${GlobalData
-            .useFahrenheit ? 'F' : 'C'}',
+        value:
+            '${(GlobalData.useFahrenheit ? current['dewpoint_f'] : current['dewpoint_c'])?.round() ?? '--'}°${GlobalData.useFahrenheit ? 'F' : 'C'}',
         icon: Icons.dew_point,
       ),
       _MetricTile(
         label: AppLocalizations.of(context)!.wind,
-        value: current['wind_kph'] != null ? '${UnitConverter.convertWind((current['wind_kph'] as num).toDouble()).round()} ${GlobalData.windUnit} ${current['wind_dir']?.toString() ?? ''}' : '--',
+        value: current['wind_kph'] != null
+            ? '${UnitConverter.convertWind((current['wind_kph'] as num).toDouble()).round()} ${GlobalData.windUnit} ${current['wind_dir']?.toString() ?? ''}'
+            : '--',
         icon: Icons.air,
       ),
       _MetricTile(
         label: AppLocalizations.of(context)!.airQuality,
         value: current['aqi'] != null && current['aqi'] > 0
             ? '${current['aqi']} - ${current['air_quality_text'] ?? ''}'
-            : 'N/A',
+            : AppLocalizations.of(context)!.notAvailable,
         icon: Icons.air_outlined,
       ),
       _MetricTile(
         label: AppLocalizations.of(context)!.visibility,
-        value: current['vis_km'] != null ? '${UnitConverter.convertVisibility((current['vis_km'] as num).toDouble()).toStringAsFixed(1)} ${GlobalData.visibilityUnit}' : '--',
+        value: current['vis_km'] != null
+            ? '${UnitConverter.convertVisibility((current['vis_km'] as num).toDouble()).toStringAsFixed(1)} ${GlobalData.visibilityUnit}'
+            : '--',
         icon: Icons.remove_red_eye,
       ),
       _MetricTile(
@@ -1788,7 +1897,8 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
         final crossAxisCount = constraints.maxWidth > 600 ? 4 : 2;
         final spacing = 12.0;
         final totalSpacing = spacing * (crossAxisCount - 1);
-        final itemWidth = (constraints.maxWidth - totalSpacing) / crossAxisCount;
+        final itemWidth =
+            (constraints.maxWidth - totalSpacing) / crossAxisCount;
 
         return Wrap(
           spacing: spacing,
@@ -1796,7 +1906,9 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
           children: items
               .map(
                 (item) => SizedBox(
-                  width: itemWidth - 0.01, // Subtract tiny amount to prevent float rounding wrap
+                  width:
+                      itemWidth -
+                      0.01, // Subtract tiny amount to prevent float rounding wrap
                   child: item,
                 ),
               )
@@ -1917,7 +2029,9 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
                 label: displayTime,
                 icon: _iconForCondition(condition),
                 condition: condition,
-                precip: AppLocalizations.of(context)!.precipPercent(precip.toString()),
+                precip: AppLocalizations.of(
+                  context,
+                )!.precipPercent(precip.toString()),
               ),
             );
           } else {
@@ -1931,7 +2045,9 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
                 value: '${(temp as num).round()}°',
                 icon: _iconForCondition(condition),
                 condition: condition,
-                caption: AppLocalizations.of(context)!.precipPercent(precip.toString()),
+                caption: AppLocalizations.of(
+                  context,
+                )!.precipPercent(precip.toString()),
               ),
             );
           }
@@ -2196,7 +2312,9 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
               rhLow: (hum['low'] as num?)?.toInt() ?? 0,
               rhHigh: (hum['high'] as num?)?.toInt() ?? 0,
               icon: _iconForCondition(condition),
-              subtitle: AppLocalizations.of(context)!.precipPercent(rain.toString()),
+              subtitle: AppLocalizations.of(
+                context,
+              )!.precipPercent(rain.toString()),
               useFahrenheit: GlobalData.useFahrenheit,
             ),
           ),
@@ -2210,7 +2328,9 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
               hi: hi,
               lo: lo,
               icon: _iconForCondition(condition),
-              subtitle: AppLocalizations.of(context)!.precipPercent(rain.toString()),
+              subtitle: AppLocalizations.of(
+                context,
+              )!.precipPercent(rain.toString()),
             ),
           ),
         );
@@ -2342,9 +2462,7 @@ class _WeatherPageContentState extends State<_WeatherPageContent> with Automatic
     final localtime = weatherData?['location']?['localtime']?.toString() ?? '';
     return DateTime.tryParse(localtime) ?? DateTime.now();
   }
-
 }
-
 
 class _CollapsibleDateHeader extends StatelessWidget {
   const _CollapsibleDateHeader({
@@ -2713,13 +2831,12 @@ class _FloodAlertsSheet extends StatefulWidget {
 
 class _FloodAlertsSheetState extends State<_FloodAlertsSheet> {
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
-  final DraggableScrollableController _sheetController = DraggableScrollableController();
+  final DraggableScrollableController _sheetController =
+      DraggableScrollableController();
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme
-        .of(context)
-        .colorScheme;
+    final scheme = Theme.of(context).colorScheme;
 
     return DraggableScrollableSheet(
       controller: _sheetController,
@@ -2759,9 +2876,7 @@ class _FloodAlertsSheetState extends State<_FloodAlertsSheet> {
   }
 
   Widget _buildList(BuildContext context, ScrollController scrollController) {
-    final scheme = Theme
-        .of(context)
-        .colorScheme;
+    final scheme = Theme.of(context).colorScheme;
     return Column(
       children: [
         const SizedBox(height: 12),
@@ -2782,13 +2897,9 @@ class _FloodAlertsSheetState extends State<_FloodAlertsSheet> {
               const SizedBox(width: 12),
               Text(
                 AppLocalizations.of(context)!.activeFloodAlerts,
-                style: Theme
-                    .of(context)
-                    .textTheme
-                    .titleLarge
-                    ?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
               ),
             ],
           ),
@@ -2829,12 +2940,11 @@ class _FloodAlertsSheetState extends State<_FloodAlertsSheet> {
                     );
                     await _navigatorKey.currentState?.push(
                       MaterialPageRoute(
-                        builder: (_) =>
-                            _FloodAlertDetailsContent(
-                              alert: alert,
-                              showBackButton: true,
-                              scrollController: scrollController,
-                            ),
+                        builder: (_) => _FloodAlertDetailsContent(
+                          alert: alert,
+                          showBackButton: true,
+                          scrollController: scrollController,
+                        ),
                       ),
                     );
                     if (mounted) {
@@ -2868,9 +2978,7 @@ class _FloodAlertDetailsContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme
-        .of(context)
-        .colorScheme;
+    final scheme = Theme.of(context).colorScheme;
     return Material(
       color: scheme.surface,
       child: SingleChildScrollView(
@@ -2891,28 +2999,26 @@ class _FloodAlertDetailsContent extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
-            ] else
-              ...[
-                IconButton(
-                  icon: const Icon(Icons.arrow_back_rounded),
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-                const SizedBox(height: 8),
-              ],
+            ] else ...[
+              IconButton(
+                icon: const Icon(Icons.arrow_back_rounded),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              const SizedBox(height: 8),
+            ],
             Row(
               children: [
                 Icon(
-                    Icons.warning_amber_rounded, color: scheme.error, size: 32),
+                  Icons.warning_amber_rounded,
+                  color: scheme.error,
+                  size: 32,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     alert['headline'] ??
                         AppLocalizations.of(context)!.floodAlert,
-                    style: Theme
-                        .of(context)
-                        .textTheme
-                        .headlineSmall
-                        ?.copyWith(
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -2920,21 +3026,31 @@ class _FloodAlertDetailsContent extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 24),
-            _DetailSection(title: AppLocalizations.of(context)!.area,
-                content: alert['area'],
-                icon: Icons.location_on_outlined),
-            _DetailSection(title: AppLocalizations.of(context)!.description,
-                content: alert['description'],
-                icon: Icons.description_outlined),
-            _DetailSection(title: AppLocalizations.of(context)!.instruction,
-                content: alert['instruction'],
-                icon: Icons.info_outline),
-            _DetailSection(title: AppLocalizations.of(context)!.severity,
-                content: alert['severity'],
-                icon: Icons.speed_outlined),
-            _DetailSection(title: AppLocalizations.of(context)!.response,
-                content: alert['responseType'],
-                icon: Icons.reply_outlined),
+            _DetailSection(
+              title: AppLocalizations.of(context)!.area,
+              content: alert['area'],
+              icon: Icons.location_on_outlined,
+            ),
+            _DetailSection(
+              title: AppLocalizations.of(context)!.description,
+              content: alert['description'],
+              icon: Icons.description_outlined,
+            ),
+            _DetailSection(
+              title: AppLocalizations.of(context)!.instruction,
+              content: alert['instruction'],
+              icon: Icons.info_outline,
+            ),
+            _DetailSection(
+              title: AppLocalizations.of(context)!.severity,
+              content: alert['severity'],
+              icon: Icons.speed_outlined,
+            ),
+            _DetailSection(
+              title: AppLocalizations.of(context)!.response,
+              content: alert['responseType'],
+              icon: Icons.reply_outlined,
+            ),
             const SizedBox(height: 32),
           ],
         ),
@@ -2957,9 +3073,7 @@ class _DetailSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (content == null || content!.isEmpty) return const SizedBox.shrink();
-    final scheme = Theme
-        .of(context)
-        .colorScheme;
+    final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 24),
       child: Column(
@@ -2971,11 +3085,7 @@ class _DetailSection extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 title,
-                style: Theme
-                    .of(context)
-                    .textTheme
-                    .labelLarge
-                    ?.copyWith(
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: scheme.primary,
                 ),
@@ -2983,13 +3093,7 @@ class _DetailSection extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          Text(
-            content!,
-            style: Theme
-                .of(context)
-                .textTheme
-                .bodyLarge,
-          ),
+          Text(content!, style: Theme.of(context).textTheme.bodyLarge),
         ],
       ),
     );

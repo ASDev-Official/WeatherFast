@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'webview_screen.dart'; // Import your WebViewScreen here
 import 'l10n/app_localizations.dart';

@@ -951,7 +951,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get highWindTitle => 'High Wind Warnings';
 
   @override
-  String highWindDesc(int speed) {
+  String highWindDesc(String speed) {
     return 'Alert when sustained wind speed exceeds $speed';
   }
 
@@ -971,7 +971,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get extremeHeatTitle => 'Extreme Heat Advisory';
 
   @override
-  String extremeHeatDesc(int temp) {
+  String extremeHeatDesc(String temp) {
     return 'Alert when temperatures rise above $temp';
   }
 
@@ -979,7 +979,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get coldSnapTitle => 'Cold Temperature Warning';
 
   @override
-  String coldSnapDesc(int temp) {
+  String coldSnapDesc(String temp) {
     return 'Alert when temperatures drop below $temp';
   }
 
@@ -1038,4 +1038,219 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get enableWeatherAlerts => 'Enable Weather Alerts';
+
+  @override
+  String get noLocationForEvent => 'No location provided for this event.';
+
+  @override
+  String get wearAppropriateLayers => 'Wear appropriate layers.';
+
+  @override
+  String get calendarPermissionDenied => 'Calendar permission denied.';
+
+  @override
+  String get widgetLocation => 'Widget Location';
+
+  @override
+  String get beta => 'BETA';
+
+  @override
+  String get weatherFastNotifications => 'WeatherFast Notifications';
+
+  @override
+  String get windThreshold => 'Wind Threshold';
+
+  @override
+  String get sensitivityLevel => 'Sensitivity Level';
+
+  @override
+  String get muteWindow => 'Mute Window';
+
+  @override
+  String get notAvailable => 'N/A';
+
+  @override
+  String get unknown => 'Unknown';
+
+  @override
+  String get openAppToSetLocation => 'Open app to set location';
+
+  @override
+  String get eventDefaultTitle => 'Event';
+
+  @override
+  String get channelSevereName => 'Severe Weather & Flood Alerts';
+
+  @override
+  String get channelSevereDesc => 'High-priority alerts for flash floods, thunderstorms, and severe conditions';
+
+  @override
+  String get channelWeatherName => 'Weather Advisories & Rain';
+
+  @override
+  String get channelWeatherDesc => 'Alerts for impending rain, high winds, and temperature shifts';
+
+  @override
+  String get channelBriefingName => 'Daily Weather Briefing';
+
+  @override
+  String get channelBriefingDesc => 'Daily morning weather summary notifications';
+
+  @override
+  String get channelSevereShortDesc => 'High-priority severe and flood alerts';
+
+  @override
+  String get channelWeatherShortDesc => 'Weather forecast alerts';
+
+  @override
+  String get severeWeatherAlertSummary => 'Severe Weather Alert';
+
+  @override
+  String get floodWarningFallback => 'Flood Warning';
+
+  @override
+  String get floodRiskFallbackBody => 'Heavy flood risk reported in your area.';
+
+  @override
+  String alertSevereStormTitle(String location) {
+    return '⚡ Severe Storm Alert • $location';
+  }
+
+  @override
+  String alertSevereStormBody(String condition, String area) {
+    return '$condition detected in $area. Take shelter indoors.';
+  }
+
+  @override
+  String alertSevereStormGlobalTitle(String location) {
+    return '⚡ Severe Storm Warning • $location';
+  }
+
+  @override
+  String alertSevereStormGlobalBody(String condition, String location) {
+    return '$condition detected for $location. Stay safe indoors.';
+  }
+
+  @override
+  String get rainShowersFallback => 'Rain showers';
+
+  @override
+  String alertRainTitle(String location) {
+    return '🌧️ Rain Alert • $location';
+  }
+
+  @override
+  String alertRainSgBody(String reason, String location) {
+    return '$reason expected in $location. Don\'t forget your umbrella!';
+  }
+
+  @override
+  String alertRainGlobalBody(String location) {
+    return 'Rain expected in $location. Grab an umbrella before you leave!';
+  }
+
+  @override
+  String alertHighWindTitle(String location) {
+    return '💨 High Wind Warning • $location';
+  }
+
+  @override
+  String alertHighWindSgBody(String speed) {
+    return 'Strong winds detected up to $speed. Secure loose outdoor objects.';
+  }
+
+  @override
+  String alertHighWindGlobalBody(String speed) {
+    return 'Strong winds recorded up to $speed.';
+  }
+
+  @override
+  String alertExtremeHeatTitle(String location) {
+    return '☀️ Extreme Heat Advisory • $location';
+  }
+
+  @override
+  String alertExtremeHeatSgBody(String temp) {
+    return 'Temperature has reached $temp. Stay hydrated and avoid prolonged sun exposure.';
+  }
+
+  @override
+  String alertExtremeHeatGlobalBody(String temp) {
+    return 'Temperature is $temp. Stay hydrated and seek shade.';
+  }
+
+  @override
+  String alertColdTitle(String location) {
+    return '❄️ Cold Temperature Alert • $location';
+  }
+
+  @override
+  String alertColdSgBody(String temp) {
+    return 'Temperature has dropped to $temp.';
+  }
+
+  @override
+  String alertColdGlobalTitle(String location) {
+    return '❄️ Cold Weather Alert • $location';
+  }
+
+  @override
+  String alertColdGlobalBody(String temp) {
+    return 'Temperature has dropped to $temp. Bundle up!';
+  }
+
+  @override
+  String alertHighUvTitle(String location) {
+    return '🕶️ High UV Advisory • $location';
+  }
+
+  @override
+  String alertHighUvBody(String uv) {
+    return 'UV Index is currently $uv. Sun protection is strongly advised.';
+  }
+
+  @override
+  String alertAqiSgTitle(String location) {
+    return '😷 Unhealthy Air Quality Alert • $location';
+  }
+
+  @override
+  String alertAqiSgBody(int aqi) {
+    return 'Air Quality (PSI) is at $aqi. Consider reducing strenuous outdoor physical exertion.';
+  }
+
+  @override
+  String alertAqiGlobalTitle(String location) {
+    return '😷 Air Quality Advisory • $location';
+  }
+
+  @override
+  String alertAqiGlobalBody(int aqi) {
+    return 'Air Quality Index has reached $aqi. Sensitive individuals should take precautions.';
+  }
+
+  @override
+  String alertBriefingTitle(String location) {
+    return '🌤️ Good Morning! Today in $location';
+  }
+
+  @override
+  String alertBriefingHighLow(String high, String low) {
+    return 'High $high / Low $low';
+  }
+
+  @override
+  String alertBriefingBody(String condition, String temp, String highLow) {
+    return '$condition, currently $temp. $highLow Have a wonderful day!';
+  }
+
+  @override
+  String alertTestTitle(String location) {
+    return '🔔 Test Weather Alert • $location';
+  }
+
+  @override
+  String alertTestBody(String location) {
+    return 'Weather notifications are working perfectly for $location!';
+  }
 }

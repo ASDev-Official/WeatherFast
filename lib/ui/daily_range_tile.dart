@@ -1,4 +1,6 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 import '../services/global_data.dart';
 import '../services/unit_converter.dart';
 
@@ -68,9 +70,8 @@ class DailyRangeTile extends StatelessWidget {
                     children: [
                       Text(
                         label,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.bold),
                       ),
                       Text(
                         subtitle,
@@ -131,7 +132,7 @@ class DailyRangeTile extends StatelessWidget {
                   Expanded(
                     child: _MetricItem(
                       icon: Icons.air,
-                      label: 'Wind',
+                      label: AppLocalizations.of(context)!.wind,
                       value: '${wLow.round()} - ${wHigh.round()} $wUnit',
                     ),
                   ),
@@ -143,7 +144,7 @@ class DailyRangeTile extends StatelessWidget {
                   Expanded(
                     child: _MetricItem(
                       icon: Icons.opacity,
-                      label: 'Humidity',
+                      label: AppLocalizations.of(context)!.humidity,
                       value: '$rhLow - $rhHigh%',
                     ),
                   ),
@@ -181,15 +182,15 @@ class _MetricItem extends StatelessWidget {
           children: [
             Text(
               label,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: scheme.onSurfaceVariant,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
             Text(
               value,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -206,7 +207,7 @@ class _RangeBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    
+
     return Container(
       height: 6,
       decoration: BoxDecoration(

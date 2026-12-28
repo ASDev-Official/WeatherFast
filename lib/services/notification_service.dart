@@ -1,12 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'l10n_helper.dart';
 
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
   factory NotificationService() => _instance;
   NotificationService._internal();
 
-  final FlutterLocalNotificationsPlugin _notificationsPlugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _notificationsPlugin =
+      FlutterLocalNotificationsPlugin();
   bool _initialized = false;
 
   static const String channelSevere = 'wf_severe_alerts';
@@ -16,13 +18,17 @@ class NotificationService {
   Future<void> initialize() async {
     if (_initialized || kIsWeb) return;
 
-    const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidSettings = AndroidInitializationSettings(
+      '@mipmap/ic_launcher',
+    );
     const darwinSettings = DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: false,
       requestSoundPermission: false,
     );
-    const linuxSettings = LinuxInitializationSettings(defaultActionName: 'Open');
+    const linuxSettings = LinuxInitializationSettings(
+      defaultActionName: 'Open',
+    );
 
     const initSettings = InitializationSettings(
       android: androidSettings,
@@ -39,14 +45,17 @@ class NotificationService {
     );
 
     // Create Notification Channels for Android
-    final androidPlugin = _notificationsPlugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final l10n = await L10nHelper.load();
+    final androidPlugin = _notificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     if (androidPlugin != null) {
       await androidPlugin.createNotificationChannel(
-        const AndroidNotificationChannel(
+        AndroidNotificationChannel(
           channelSevere,
-          'Severe Weather & Flood Alerts',
-          description: 'High-priority alerts for flash floods, thunderstorms, and severe conditions',
+          l10n.channelSevereName,
+          description: l10n.channelSevereDesc,
           importance: Importance.max,
           enableVibration: true,
           playSound: true,
@@ -54,10 +63,10 @@ class NotificationService {
       );
 
       await androidPlugin.createNotificationChannel(
-        const AndroidNotificationChannel(
+        AndroidNotificationChannel(
           channelWeather,
-          'Weather Advisories & Rain',
-          description: 'Alerts for impending rain, high winds, and temperature shifts',
+          l10n.channelWeatherName,
+          description: l10n.channelWeatherDesc,
           importance: Importance.high,
           enableVibration: true,
           playSound: true,
@@ -65,10 +74,10 @@ class NotificationService {
       );
 
       await androidPlugin.createNotificationChannel(
-        const AndroidNotificationChannel(
+        AndroidNotificationChannel(
           channelBriefing,
-          'Daily Weather Briefing',
-          description: 'Daily morning weather summary notifications',
+          l10n.channelBriefingName,
+          description: l10n.channelBriefingDesc,
           importance: Importance.defaultImportance,
           playSound: true,
         ),
@@ -82,16 +91,20 @@ class NotificationService {
     if (kIsWeb) return false;
 
     // Android 13+
-    final androidPlugin = _notificationsPlugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final androidPlugin = _notificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     if (androidPlugin != null) {
       final granted = await androidPlugin.requestNotificationsPermission();
       return granted ?? false;
     }
 
     // iOS
-    final iosPlugin = _notificationsPlugin.resolvePlatformSpecificImplementation<
-        IOSFlutterLocalNotificationsPlugin>();
+    final iosPlugin = _notificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
     if (iosPlugin != null) {
       final granted = await iosPlugin.requestPermissions(
         alert: true,
@@ -102,8 +115,10 @@ class NotificationService {
     }
 
     // macOS
-    final macPlugin = _notificationsPlugin.resolvePlatformSpecificImplementation<
-        MacOSFlutterLocalNotificationsPlugin>();
+    final macPlugin = _notificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          MacOSFlutterLocalNotificationsPlugin
+        >();
     if (macPlugin != null) {
       final granted = await macPlugin.requestPermissions(
         alert: true,
@@ -129,20 +144,29 @@ class NotificationService {
     }
 
     final isSevere = channelId == channelSevere;
+    final l10n = await L10nHelper.load();
 
     final androidDetails = AndroidNotificationDetails(
       channelId,
       channelId == channelSevere
-          ? 'Severe Weather & Flood Alerts'
-          : (channelId == channelBriefing ? 'Daily Weather Briefing' : 'Weather Advisories & Rain'),
-      channelDescription: isSevere ? 'High-priority severe and flood alerts' : 'Weather forecast alerts',
-      importance: isSevere ? Importance.max : (channelId == channelBriefing ? Importance.defaultImportance : Importance.high),
+          ? l10n.channelSevereName
+          : (channelId == channelBriefing
+                ? l10n.channelBriefingName
+                : l10n.channelWeatherName),
+      channelDescription: isSevere
+          ? l10n.channelSevereShortDesc
+          : l10n.channelWeatherShortDesc,
+      importance: isSevere
+          ? Importance.max
+          : (channelId == channelBriefing
+                ? Importance.defaultImportance
+                : Importance.high),
       priority: isSevere ? Priority.max : Priority.high,
       showWhen: true,
       styleInformation: BigTextStyleInformation(
         body,
         contentTitle: title,
-        summaryText: isSevere ? 'Severe Weather Alert' : 'WeatherFast',
+        summaryText: isSevere ? l10n.severeWeatherAlertSummary : 'WeatherFast',
       ),
     );
 
@@ -150,7 +174,9 @@ class NotificationService {
       presentAlert: true,
       presentBadge: true,
       presentSound: true,
-      interruptionLevel: isSevere ? InterruptionLevel.critical : InterruptionLevel.active,
+      interruptionLevel: isSevere
+          ? InterruptionLevel.critical
+          : InterruptionLevel.active,
     );
 
     final notificationDetails = NotificationDetails(
