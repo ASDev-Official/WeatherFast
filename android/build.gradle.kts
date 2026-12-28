@@ -29,7 +29,7 @@ subprojects {
     afterEvaluate {
         if (project.hasProperty("android")) {
             project.configure<com.android.build.gradle.BaseExtension> {
-                compileSdkVersion(36)
+                compileSdkVersion(37)
                 compileOptions {
                     sourceCompatibility = JavaVersion.VERSION_17
                     targetCompatibility = JavaVersion.VERSION_17
