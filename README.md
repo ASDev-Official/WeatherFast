@@ -26,12 +26,12 @@ WeatherFast uses Weblate for localisation. You can help translate the app by vis
 1. Clone and install
 
 ```bash
-git clone https://github.com/aadishsamir123/asdev-weatherfast.git
-cd asdev-weatherfast
+git clone https://github.com/ASDev-Official/weatherfast.git
+cd weatherfast
 flutter pub get
 ```
 
-1. Run
+2. Run
 
 ```bash
 flutter run
@@ -90,7 +90,7 @@ WeatherFast also supports platform home screen widgets, powered by `home_widget`
 
 ## Contributing
 
-Issues and PRs are welcome. Please run `flutter analyze` and `flutter test` before submitting.
+Issues and PRs are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for setup, conventions, and PR guidelines, and follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
