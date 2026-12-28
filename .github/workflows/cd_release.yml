@@ -177,17 +177,27 @@ jobs:
           path: release-assets
 
       - name: Rename APK with version
+        working-directory: release-assets
         run: |
-          mv release-assets/app-release.apk "release-assets/WeatherFast-${{ needs.build-and-verify.outputs.tag }}.apk"
+          mv app-release.apk "WeatherFast-${{ needs.build-and-verify.outputs.tag }}.apk"
 
-      - name: Create Draft GitHub Release & Upload APK
+      - name: Generate SHA-256 checksum
+        working-directory: release-assets
+        run: |
+          APK_FILE="WeatherFast-${{ needs.build-and-verify.outputs.tag }}.apk"
+          sha256sum "$APK_FILE" > "${APK_FILE}.sha256"
+          cat "${APK_FILE}.sha256"
+
+      - name: Create Draft GitHub Release & Upload APK and SHA-256
+        working-directory: release-assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.build-and-verify.outputs.tag }}
           VERSION: ${{ needs.build-and-verify.outputs.version }}
         run: |
-          APK_FILE="release-assets/WeatherFast-${TAG}.apk"
-          gh release create "$TAG" "$APK_FILE" \
+          APK_FILE="WeatherFast-${TAG}.apk"
+          CHECKSUM_FILE="${APK_FILE}.sha256"
+          gh release create "$TAG" "$APK_FILE" "$CHECKSUM_FILE" \
             --repo "${{ github.repository }}" \
             --draft \
             --title "WeatherFast $VERSION" \
@@ -303,7 +313,7 @@ jobs:
           echo "✅ All release steps succeeded:" >> "$GITHUB_STEP_SUMMARY"
           echo "- Flutter analyze & unit tests passed" >> "$GITHUB_STEP_SUMMARY"
           echo "- Signed AAB & APK built" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Draft GitHub release created with \`WeatherFast-${{ needs.build-and-verify.outputs.tag }}.apk\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Draft GitHub release created with \`WeatherFast-${{ needs.build-and-verify.outputs.tag }}.apk\` and \`.sha256\` checksum" >> "$GITHUB_STEP_SUMMARY"
           echo "- Web build (${{ needs.build-and-verify.outputs.web_mode }}) pushed and PR opened to \`web\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- AAB uploaded to Google Play (\`${{ inputs.play_track || 'production' }}\` track)" >> "$GITHUB_STEP_SUMMARY"
 
