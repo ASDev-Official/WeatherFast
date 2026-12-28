@@ -28,8 +28,8 @@ android {
         applicationId = "com.aadishsamir.weatherfast"
         minSdk = 24
         targetSdk = 37
-        versionCode = 47
-        versionName = "3.10.3"
+        versionCode = 48
+        versionName = "3.10.4"
     }
 
     signingConfigs {
