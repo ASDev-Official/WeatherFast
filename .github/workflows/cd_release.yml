@@ -1,0 +1,315 @@
+name: CD - Full Release (Android, GitHub Draft, Web, Play Store)
+
+on:
+  workflow_dispatch:
+    inputs:
+      play_track:
+        description: "Google Play track"
+        required: false
+        default: "production"
+        type: choice
+        options:
+          - production
+          - beta
+          - alpha
+          - internal
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Build & Verify Everything First (zero external side effects)
+  #    If analyze, tests, AAB, signed APK, or Web build fail, nothing deploys.
+  # ---------------------------------------------------------------------------
+  build-and-verify:
+    name: Build & Verify (AAB, Signed APK, Web)
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+      web_mode: ${{ steps.web_mode.outputs.mode }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Extract app version from pubspec.yaml
+        id: version
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d'+' -f1)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Detected WeatherFast version: $VERSION (tag: v$VERSION)"
+
+      - name: Create .env file
+        run: echo "MAPBOX_ACCESS_TOKEN=${{ secrets.MAPBOX_TOKEN }}" > .env
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          cache: true
+
+      - name: Cache Pub packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pub-cache/hosted
+            ~/.pub-cache/git
+            ${{ github.workspace }}/.dart_tool
+          key: pub-cache-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-cache-${{ runner.os }}-
+
+      - name: Cache Android build outputs
+        uses: actions/cache@v4
+        with:
+          path: |
+            android/.gradle
+            android/app/build
+            build/
+            .dart_tool/flutter_build
+          key: android-release-${{ runner.os }}-${{ hashFiles('**/pubspec.lock', '**/build.gradle.kts', '**/gradle.properties') }}
+          restore-keys: |
+            android-release-${{ runner.os }}-
+
+      - name: Decode Keystore
+        working-directory: android
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > app/release-key.jks
+
+      - name: Create key.properties
+        working-directory: android
+        run: |
+          cat <<EOF > key.properties
+          storePassword=${{ secrets.KEYSTORE_PASSWORD }}
+          keyPassword=${{ secrets.KEY_PASSWORD }}
+          keyAlias=${{ secrets.KEY_ALIAS }}
+          storeFile=release-key.jks
+          EOF
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Run analyzer
+        run: flutter analyze
+
+      - name: Run unit tests
+        run: flutter test
+
+      - name: Build signed AAB (Release)
+        run: flutter build appbundle --release
+
+      - name: Build signed APK (Release)
+        run: flutter build apk --release
+
+      - name: Build Web (with --wasm)
+        id: build_wasm
+        run: flutter build web --wasm
+        continue-on-error: true
+
+      - name: Build Web (fallback without --wasm)
+        if: steps.build_wasm.outcome == 'failure'
+        run: flutter build web
+
+      - name: Record Web build mode
+        id: web_mode
+        run: |
+          if [ "${{ steps.build_wasm.outcome }}" == "success" ]; then
+            echo "mode=WASM" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=JS (fallback)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Clear .env in Web build output
+        run: echo -n > build/web/.env
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: weatherfast-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload signed APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: weatherfast-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload Web build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: weatherfast-web
+          path: build/web
+          if-no-files-found: error
+          retention-days: 7
+
+  # ---------------------------------------------------------------------------
+  # 2. Create Draft GitHub Release & Upload Signed APK
+  # ---------------------------------------------------------------------------
+  draft-github-release:
+    name: Create Draft Release & Upload Signed APK
+    needs: [build-and-verify]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download signed APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: weatherfast-apk
+          path: release-assets
+
+      - name: Rename APK with version
+        run: |
+          mv release-assets/app-release.apk "release-assets/WeatherFast-${{ needs.build-and-verify.outputs.tag }}.apk"
+
+      - name: Create Draft GitHub Release & Upload APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.build-and-verify.outputs.tag }}
+          VERSION: ${{ needs.build-and-verify.outputs.version }}
+        run: |
+          APK_FILE="release-assets/WeatherFast-${TAG}.apk"
+          gh release create "$TAG" "$APK_FILE" \
+            --repo "${{ github.repository }}" \
+            --draft \
+            --title "WeatherFast $VERSION" \
+            --generate-notes
+
+  # ---------------------------------------------------------------------------
+  # 3. Deploy Web (push build to staging branch & open PR to web)
+  # ---------------------------------------------------------------------------
+  deploy-web:
+    name: Deploy Web Build
+    needs: [build-and-verify, draft-github-release]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download Web build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: weatherfast-web
+          path: /tmp/flutter-web-build
+
+      - name: Configure Git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Push build to staging branch
+        run: |
+          set -e
+          DEPLOY_BRANCH="web-deploy/${{ github.run_number }}"
+
+          git reset --hard
+          git clean -fdx
+
+          if git ls-remote --exit-code --heads origin web; then
+            git fetch origin web --depth=1
+            git checkout --force -B "$DEPLOY_BRANCH" origin/web
+          else
+            echo "web branch does not exist yet — creating orphan"
+            git checkout --orphan "$DEPLOY_BRANCH"
+          fi
+
+          git rm -rf . --quiet || true
+          git clean -fdx --quiet || true
+
+          cp -r /tmp/flutter-web-build/. .
+
+          git add -A
+          git commit -m "chore: web build #${{ github.run_number }} (${{ needs.build-and-verify.outputs.tag }})"
+          git push origin "$DEPLOY_BRANCH" --force
+
+      - name: Open PR from staging branch to web
+        run: |
+          gh pr create \
+            --base web \
+            --head "web-deploy/${{ github.run_number }}" \
+            --title "chore: deploy web build #${{ github.run_number }} (${{ needs.build-and-verify.outputs.tag }})" \
+            --body "## 🚀 Web Deploy
+
+          Automated web build triggered by [@${{ github.actor }}](https://github.com/${{ github.actor }}) via the **CD - Full Release** workflow.
+
+          | Detail | Value |
+          |--------|-------|
+          | Version | \`${{ needs.build-and-verify.outputs.version }}\` |
+          | Run | #${{ github.run_number }} |
+          | Triggered by | @${{ github.actor }} |
+          | Source branch | \`${{ github.ref_name }}\` |
+          | Build mode | ${{ needs.build-and-verify.outputs.web_mode }} |
+
+          > ⚠️ The \`.env\` file has been cleared in this build. Secrets are managed via GitHub Secrets." \
+            --label "web-deploy" \
+            --label "automated"
+
+  # ---------------------------------------------------------------------------
+  # 4. Deploy AAB to Google Play (LAST — runs only if all prior jobs succeed)
+  # ---------------------------------------------------------------------------
+  deploy-google-play:
+    name: Upload AAB to Google Play
+    needs: [build-and-verify, draft-github-release, deploy-web]
+    environment: google-play-deployment
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download AAB artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: weatherfast-aab
+          path: release-bundle
+
+      - name: Upload to Google Play
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.SERVICE_ACCOUNT_JSON }}
+          packageName: com.aadishsamir.weatherfast
+          releaseFiles: release-bundle/app-release.aab
+          track: ${{ inputs.play_track || 'production' }}
+          status: completed
+
+      - name: Release Completion Summary
+        if: success()
+        run: |
+          echo "## WeatherFast ${{ needs.build-and-verify.outputs.tag }} Release" >> "$GITHUB_STEP_SUMMARY"
+          echo "✅ All release steps succeeded:" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Flutter analyze & unit tests passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Signed AAB & APK built" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Draft GitHub release created with \`WeatherFast-${{ needs.build-and-verify.outputs.tag }}.apk\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Web build (${{ needs.build-and-verify.outputs.web_mode }}) pushed and PR opened to \`web\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- AAB uploaded to Google Play (\`${{ inputs.play_track || 'production' }}\` track)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Release Failure Summary
+        if: failure()
+        run: |
+          echo "## WeatherFast ${{ needs.build-and-verify.outputs.tag }} Release" >> "$GITHUB_STEP_SUMMARY"
+          echo "❌ Google Play upload failed" >> "$GITHUB_STEP_SUMMARY"
+          echo "Check logs above for details." >> "$GITHUB_STEP_SUMMARY"
