@@ -814,5 +814,12 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "aqiGood": "좋음",
+    "aqiModerate": "보통",
+    "aqiUnhealthyForSensitive": "민감군 영향",
+    "aqiUnhealthy": "나쁨",
+    "aqiVeryUnhealthy": "매우 나쁨",
+    "aqiHazardous": "위험",
+    "aqiLabel": "AQI"
 }

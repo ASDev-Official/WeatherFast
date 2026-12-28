@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import 'services/global_data.dart';
+import 'services/l10n_helper.dart';
 import 'services/weather_insights_service.dart';
 import 'time_service.dart';
 import 'package:m3e_core/m3e_core.dart';
@@ -44,6 +45,8 @@ class _DetailScreenState extends State<DetailScreen>
   List<Map<String, dynamic>> _hourlyInsights = [];
   Map<String, String> _weekAhead = {};
   Map<String, String> _bestTimes = {};
+  Map<String, dynamic>? _lastForecastData;
+  Locale? _lastLocale;
 
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
@@ -82,6 +85,18 @@ class _DetailScreenState extends State<DetailScreen>
     if (widget.location != oldWidget.location) {
       _attemptFetch();
     }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final currentLocale = Localizations.localeOf(context);
+    if (_lastLocale != null &&
+        _lastLocale != currentLocale &&
+        _lastForecastData != null) {
+      _generateInsights(_lastForecastData!);
+    }
+    _lastLocale = currentLocale;
   }
 
   Future<void> _fetchForecast() async {
@@ -124,16 +139,22 @@ class _DetailScreenState extends State<DetailScreen>
       });
       _controller.forward(from: 0);
 
-      // Generate insights after successful data fetch
+      // Cache forecast data and generate insights for the active locale
+      _lastForecastData = data;
+      _lastLocale = Localizations.localeOf(context);
       _generateInsights(data);
     } catch (e) {
       if (mounted) {
         setState(() {
           _isLoading = false;
         });
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.failedToLoadInsights(e.toString()))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.failedToLoadInsights(e.toString()),
+            ),
+          ),
+        );
       }
     }
   }
@@ -183,108 +204,101 @@ class _DetailScreenState extends State<DetailScreen>
 
   Widget _buildAIInsightsCard() {
     return Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.lightbulb_outlined,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  AppLocalizations.of(context)!.weatherInsights,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          // Summary
+          Text(
+            _insightsSummary.isEmpty
+                ? AppLocalizations.of(context)!.analyzingConditions
+                : _insightsSummary,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+              fontWeight: FontWeight.w600,
+              height: 1.4,
+            ),
+          ),
+          if (_aqi != null && _aqi! > 0) ...[
+            const SizedBox(height: 12),
+            Row(
               children: [
-                Row(
-                  children: [
-                    Icon(
-                      Icons.lightbulb_outlined,
-                      color: Theme.of(context).colorScheme.primary,
+                Icon(
+                  Icons.air_outlined,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  AppLocalizations.of(context)!.airQuality,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    '$_aqi • ${L10nHelper.localizeAqiText(AppLocalizations.of(context)!, _aqiText)}',
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.onPrimaryContainer,
+                      fontWeight: FontWeight.w600,
                     ),
-                    const SizedBox(width: 8),
+                  ),
+                ),
+              ],
+            ),
+          ],
+          if (_recommendations.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            // Recommendations
+            ..._recommendations.map(
+              (rec) => Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Expanded(
                       child: Text(
-                        AppLocalizations.of(context)!.weatherInsights,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: Theme.of(context).colorScheme.onSurface,
-                            ),
+                        rec,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          height: 1.4,
+                        ),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
-                // Summary
-                Text(
-                  _insightsSummary.isEmpty
-                      ? AppLocalizations.of(context)!.analyzingConditions
-                      : _insightsSummary,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.primary,
-                    fontWeight: FontWeight.w600,
-                    height: 1.4,
-                  ),
-                ),
-                if (_aqi != null && _aqi! > 0) ...[
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.air_outlined,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        AppLocalizations.of(context)!.airQuality,
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.primaryContainer,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          '$_aqi • ${_aqiText.isNotEmpty ? _aqiText : 'AQI'}',
-                          style: Theme.of(context).textTheme.labelMedium
-                              ?.copyWith(
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onPrimaryContainer,
-                                fontWeight: FontWeight.w600,
-                              ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-                if (_recommendations.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  // Recommendations
-                  ..._recommendations.map(
-                    (rec) => Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              rec,
-                              style: Theme.of(context).textTheme.bodyMedium
-                                  ?.copyWith(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurfaceVariant,
-                                    height: 1.4,
-                                  ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ],
+              ),
             ),
+          ],
+        ],
+      ),
     );
   }
 
@@ -293,79 +307,79 @@ class _DetailScreenState extends State<DetailScreen>
 
     return Padding(
       padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Icon(
-                    Icons.directions_walk,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    AppLocalizations.of(context)!.activitySuggestions,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
+              Icon(
+                Icons.directions_walk,
+                color: Theme.of(context).colorScheme.primary,
               ),
-              const SizedBox(height: 12),
-              ..._activities.asMap().entries.map((entry) {
-                final idx = entry.key;
-                final activity = entry.value;
-                final isLast = idx == _activities.length - 1;
-                return Column(
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          activity['icon'] ?? '🌤️',
-                          style: const TextStyle(fontSize: 32),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                activity['title'] ?? '',
-                                style: Theme.of(context).textTheme.titleSmall
-                                    ?.copyWith(fontWeight: FontWeight.bold),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                activity['description'] ?? '',
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.onSurfaceVariant,
-                                    ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    if (!isLast) ...[
-                      const SizedBox(height: 12),
-                      Divider(
-                        height: 1,
-                        color: Theme.of(context)
-                            .colorScheme
-                            .surfaceContainerHighest
-                            .withValues(alpha: 0.6),
-                      ),
-                      const SizedBox(height: 12),
-                    ],
-                  ],
-                );
-              }),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  AppLocalizations.of(context)!.activitySuggestions,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
             ],
           ),
+          const SizedBox(height: 12),
+          ..._activities.asMap().entries.map((entry) {
+            final idx = entry.key;
+            final activity = entry.value;
+            final isLast = idx == _activities.length - 1;
+            return Column(
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      activity['icon'] ?? '🌤️',
+                      style: const TextStyle(fontSize: 32),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            activity['title'] ?? '',
+                            style: Theme.of(context).textTheme.titleSmall
+                                ?.copyWith(fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            activity['description'] ?? '',
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurfaceVariant,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                if (!isLast) ...[
+                  const SizedBox(height: 12),
+                  Divider(
+                    height: 1,
+                    color: Theme.of(context).colorScheme.surfaceContainerHighest
+                        .withValues(alpha: 0.6),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+              ],
+            );
+          }),
+        ],
+      ),
     );
   }
 
@@ -374,97 +388,96 @@ class _DetailScreenState extends State<DetailScreen>
 
     return Padding(
       padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Icon(
-                    Icons.health_and_safety,
-                    color: Theme.of(context).colorScheme.primary,
+              Icon(
+                Icons.health_and_safety,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  AppLocalizations.of(context)!.healthAndSafety,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
                   ),
-                  const SizedBox(width: 8),
-                  Text(
-                    AppLocalizations.of(context)!.healthAndSafety,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          ..._healthTips.asMap().entries.map((entry) {
+            final index = entry.key;
+            final tip = entry.value;
+            final total = _healthTips.length;
+            final severity = tip['severity'] ?? 'low';
+            Color indicatorColor;
+            if (severity == 'high') {
+              indicatorColor = Theme.of(context).colorScheme.error;
+            } else if (severity == 'medium') {
+              indicatorColor = Colors.orange;
+            } else {
+              indicatorColor = Colors.green;
+            }
+
+            M3ECardPosition position;
+            if (total == 1) {
+              position = M3ECardPosition.single;
+            } else if (index == 0) {
+              position = M3ECardPosition.first;
+            } else if (index == total - 1) {
+              position = M3ECardPosition.last;
+            } else {
+              position = M3ECardPosition.middle;
+            }
+
+            return M3ECard(
+              index: index,
+              position: position,
+              outerRadius: 12.0,
+              innerRadius: 4.0,
+              gap: 3.0,
+              color: indicatorColor.withValues(alpha: 0.15),
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(tip['icon'] ?? '', style: const TextStyle(fontSize: 24)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          tip['title'] ?? '',
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: indicatorColor,
+                              ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          tip['description'] ?? '',
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
+                              ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
-              ..._healthTips.asMap().entries.map((entry) {
-                final index = entry.key;
-                final tip = entry.value;
-                final total = _healthTips.length;
-                final severity = tip['severity'] ?? 'low';
-                Color indicatorColor;
-                if (severity == 'high') {
-                  indicatorColor = Theme.of(context).colorScheme.error;
-                } else if (severity == 'medium') {
-                  indicatorColor = Colors.orange;
-                } else {
-                  indicatorColor = Colors.green;
-                }
-
-                M3ECardPosition position;
-                if (total == 1) {
-                  position = M3ECardPosition.single;
-                } else if (index == 0) {
-                  position = M3ECardPosition.first;
-                } else if (index == total - 1) {
-                  position = M3ECardPosition.last;
-                } else {
-                  position = M3ECardPosition.middle;
-                }
-
-                return M3ECard(
-                  index: index,
-                  position: position,
-                  outerRadius: 12.0,
-                  innerRadius: 4.0,
-                  gap: 3.0,
-                  color: indicatorColor.withValues(alpha: 0.15),
-                  padding: const EdgeInsets.all(12),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        tip['icon'] ?? '',
-                        style: const TextStyle(fontSize: 24),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              tip['title'] ?? '',
-                              style: Theme.of(context).textTheme.titleSmall
-                                  ?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color: indicatorColor,
-                                  ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              tip['description'] ?? '',
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurfaceVariant,
-                                  ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              }),
-            ],
-          ),
+            );
+          }),
+        ],
+      ),
     );
   }
 
@@ -473,45 +486,47 @@ class _DetailScreenState extends State<DetailScreen>
 
     return Padding(
       padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Icon(
-                    Icons.checkroom,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    AppLocalizations.of(context)!.whatToWear,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
+              Icon(
+                Icons.checkroom,
+                color: Theme.of(context).colorScheme.primary,
               ),
-              const SizedBox(height: 12),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(
-                    _clothingAdvice['icon'] ?? '👕',
-                    style: const TextStyle(fontSize: 40),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  AppLocalizations.of(context)!.whatToWear,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
                   ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Text(
-                      _clothingAdvice['advice'] ?? '',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ],
           ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                _clothingAdvice['icon'] ?? '👕',
+                style: const TextStyle(fontSize: 40),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  _clothingAdvice['advice'] ?? '',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -520,86 +535,85 @@ class _DetailScreenState extends State<DetailScreen>
 
     return Padding(
       padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Icon(
-                    Icons.access_time,
-                    color: Theme.of(context).colorScheme.primary,
+              Icon(
+                Icons.access_time,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  AppLocalizations.of(context)!.todaysTimeline,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
                   ),
-                  const SizedBox(width: 8),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          ..._hourlyInsights.map((insight) {
+            final tempC = (insight['temp'] as num?)?.toDouble() ?? 0;
+            final displayTemp = GlobalData.useFahrenheit
+                ? ((tempC * 9 / 5) + 32).round()
+                : tempC.round();
+            final unit = GlobalData.useFahrenheit ? 'F' : 'C';
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                children: [
+                  Container(
+                    width: 80,
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 8,
+                      horizontal: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        insight['time'] ?? '',
+                        style: Theme.of(context).textTheme.labelMedium
+                            ?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onPrimaryContainer,
+                            ),
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
                   Text(
-                    AppLocalizations.of(context)!.todaysTimeline,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
+                    '$displayTemp°$unit',
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      insight['insight'] ?? '',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
-              ..._hourlyInsights.map((insight) {
-                final tempC = (insight['temp'] as num?)?.toDouble() ?? 0;
-                final displayTemp = GlobalData.useFahrenheit
-                    ? ((tempC * 9 / 5) + 32).round()
-                    : tempC.round();
-                final unit = GlobalData.useFahrenheit ? 'F' : 'C';
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 80,
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 8,
-                          horizontal: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.primaryContainer,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            insight['time'] ?? '',
-                            style: Theme.of(context).textTheme.labelMedium
-                                ?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onPrimaryContainer,
-                                ),
-                            textAlign: TextAlign.center,
-                            maxLines: 1,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Text(
-                        '$displayTemp°$unit',
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          insight['insight'] ?? '',
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onSurfaceVariant,
-                              ),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              }),
-            ],
-          ),
+            );
+          }),
+        ],
+      ),
     );
   }
 
@@ -608,35 +622,37 @@ class _DetailScreenState extends State<DetailScreen>
 
     return Padding(
       padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Icon(
-                    Icons.calendar_month,
+              Icon(
+                Icons.calendar_month,
+                color: Theme.of(context).colorScheme.onTertiaryContainer,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  AppLocalizations.of(context)!.weekAhead,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
                     color: Theme.of(context).colorScheme.onTertiaryContainer,
                   ),
-                  const SizedBox(width: 8),
-                  Text(
-                    AppLocalizations.of(context)!.weekAhead,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: Theme.of(context).colorScheme.onTertiaryContainer,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Text(
-                _weekAhead['summary'] ?? '',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onTertiaryContainer,
-                  height: 1.5,
                 ),
               ),
             ],
           ),
+          const SizedBox(height: 12),
+          Text(
+            _weekAhead['summary'] ?? '',
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onTertiaryContainer,
+              height: 1.5,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -645,51 +661,51 @@ class _DetailScreenState extends State<DetailScreen>
 
     return Padding(
       padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Icon(
-                    Icons.timer,
-                    color: Theme.of(context).colorScheme.primary,
+              Icon(Icons.timer, color: Theme.of(context).colorScheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  _bestTimes['title'] ??
+                      AppLocalizations.of(context)!.bestTimesTitle,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
                   ),
-                  const SizedBox(width: 8),
-                  Text(
-                    _bestTimes['title'] ?? AppLocalizations.of(context)!.bestTimesTitle,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.primaryContainer,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.wb_sunny,
-                      color: Theme.of(context).colorScheme.onPrimaryContainer,
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Text(
-                      _bestTimes['description'] ?? '',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ],
           ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primaryContainer,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.wb_sunny,
+                  color: Theme.of(context).colorScheme.onPrimaryContainer,
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  _bestTimes['description'] ?? '',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -740,7 +756,9 @@ class _DetailScreenState extends State<DetailScreen>
 
     if (widget.location == null || widget.location!.isEmpty) {
       return Scaffold(
-        appBar: animatedAppBar(child: Text(AppLocalizations.of(context)!.weatherInsights)),
+        appBar: animatedAppBar(
+          child: Text(AppLocalizations.of(context)!.weatherInsights),
+        ),
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -812,7 +830,10 @@ class _DetailScreenState extends State<DetailScreen>
                         slivers: [
                           SliverToBoxAdapter(
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16.0,
+                                vertical: 8.0,
+                              ),
                               child: M3ECardColumn(
                                 innerRadius: 12.0,
                                 color: cardColor,
@@ -842,7 +863,10 @@ class _DetailScreenState extends State<DetailScreen>
                           // AI Insights only - no duplicate home page content
                           SliverToBoxAdapter(
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16.0,
+                                vertical: 8.0,
+                              ),
                               child: M3ECardColumn(
                                 innerRadius: 12.0,
                                 color: cardColor,

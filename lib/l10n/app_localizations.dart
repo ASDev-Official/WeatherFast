@@ -2396,6 +2396,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weather notifications are working perfectly for {location}!'**
   String alertTestBody(String location);
+
+  /// No description provided for @aqiGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get aqiGood;
+
+  /// No description provided for @aqiModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get aqiModerate;
+
+  /// No description provided for @aqiUnhealthyForSensitive.
+  ///
+  /// In en, this message translates to:
+  /// **'Unhealthy for Sensitive'**
+  String get aqiUnhealthyForSensitive;
+
+  /// No description provided for @aqiUnhealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Unhealthy'**
+  String get aqiUnhealthy;
+
+  /// No description provided for @aqiVeryUnhealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Very Unhealthy'**
+  String get aqiVeryUnhealthy;
+
+  /// No description provided for @aqiHazardous.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazardous'**
+  String get aqiHazardous;
+
+  /// No description provided for @aqiLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'AQI'**
+  String get aqiLabel;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

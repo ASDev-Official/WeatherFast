@@ -429,6 +429,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   const SizedBox(height: 8),
                   M3ECardColumn(
+                    padding: EdgeInsets.zero,
                     innerRadius: 12.0,
                     color: cardColor,
                     children: [
@@ -634,6 +635,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   const SizedBox(height: 8),
                   M3ECardColumn(
+                    padding: EdgeInsets.zero,
                     innerRadius: 12.0,
                     color: cardColor,
                     children: [
@@ -698,6 +700,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     const SizedBox(height: 8),
                     M3ECardColumn(
+                      padding: EdgeInsets.zero,
                       innerRadius: 12.0,
                       color: cardColor,
                       children: [
@@ -854,6 +857,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   const SizedBox(height: 8),
                   M3ECardColumn(
+                    padding: EdgeInsets.zero,
                     innerRadius: 12.0,
                     color: cardColor,
                     children: [

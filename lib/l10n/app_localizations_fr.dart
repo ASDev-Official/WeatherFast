@@ -1253,4 +1253,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String alertTestBody(String location) {
     return 'Weather notifications are working perfectly for $location!';
   }
+
+  @override
+  String get aqiGood => 'Good';
+
+  @override
+  String get aqiModerate => 'Moderate';
+
+  @override
+  String get aqiUnhealthyForSensitive => 'Unhealthy for Sensitive';
+
+  @override
+  String get aqiUnhealthy => 'Unhealthy';
+
+  @override
+  String get aqiVeryUnhealthy => 'Very Unhealthy';
+
+  @override
+  String get aqiHazardous => 'Hazardous';
+
+  @override
+  String get aqiLabel => 'AQI';
 }

@@ -11,6 +11,7 @@ import 'l10n/app_localizations.dart';
 import 'notifications_screen.dart';
 import 'saved_locations_screen.dart';
 import 'services/global_data.dart';
+import 'services/l10n_helper.dart';
 import 'services/preferences_service.dart';
 import 'services/rating_service.dart';
 import 'services/weather_cache_service.dart';
@@ -1873,7 +1874,7 @@ class _WeatherPageContentState extends State<_WeatherPageContent>
       _MetricTile(
         label: AppLocalizations.of(context)!.airQuality,
         value: current['aqi'] != null && current['aqi'] > 0
-            ? '${current['aqi']} - ${current['air_quality_text'] ?? ''}'
+            ? '${current['aqi']} - ${L10nHelper.localizeAqiText(AppLocalizations.of(context)!, current['air_quality_text']?.toString() ?? '')}'
             : AppLocalizations.of(context)!.notAvailable,
         icon: Icons.air_outlined,
       ),

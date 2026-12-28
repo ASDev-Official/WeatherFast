@@ -1253,4 +1253,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String alertTestBody(String location) {
     return 'Weather notifications are working perfectly for $location!';
   }
+
+  @override
+  String get aqiGood => '좋음';
+
+  @override
+  String get aqiModerate => '보통';
+
+  @override
+  String get aqiUnhealthyForSensitive => '민감군 영향';
+
+  @override
+  String get aqiUnhealthy => '나쁨';
+
+  @override
+  String get aqiVeryUnhealthy => '매우 나쁨';
+
+  @override
+  String get aqiHazardous => '위험';
+
+  @override
+  String get aqiLabel => 'AQI';
 }

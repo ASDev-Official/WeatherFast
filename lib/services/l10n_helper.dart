@@ -34,4 +34,28 @@ class L10nHelper {
 
     return lookupAppLocalizations(const Locale('en'));
   }
+
+  /// Localizes AQI/PSI category strings returned by weather services.
+  static String localizeAqiText(AppLocalizations l10n, String rawAqiText) {
+    switch (rawAqiText.trim().toLowerCase()) {
+      case 'good':
+        return l10n.aqiGood;
+      case 'moderate':
+        return l10n.aqiModerate;
+      case 'unhealthy for sensitive':
+        return l10n.aqiUnhealthyForSensitive;
+      case 'unhealthy':
+        return l10n.aqiUnhealthy;
+      case 'very unhealthy':
+        return l10n.aqiVeryUnhealthy;
+      case 'hazardous':
+        return l10n.aqiHazardous;
+      case 'unknown':
+        return l10n.unknown;
+      case '':
+        return l10n.aqiLabel;
+      default:
+        return rawAqiText;
+    }
+  }
 }
